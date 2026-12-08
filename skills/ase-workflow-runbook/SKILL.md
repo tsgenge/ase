@@ -1,6 +1,6 @@
 ---
 name: ase-workflow-runbook
-description: Author or extend a Workflow Runbook (Agentic Software Engineering, Ahmed E. Hassan), the execution SOP for agent work. It covers the entry gate, stages and gates, deterministic checks, exploration policy, ownership, escalation triggers, required outputs, layered readiness, plan ledger rules, commands and triggers, and traceability. Use when defining how agent work must be executed in a repo, adding gates or consult triggers, wiring packs into CI, hooks, or commands, or when a Mission Brief needs runbook behavior the repo-wide runbook does not cover. Repo-wide runbooks are canonical; mission runbooks are optional deviation files generated per mission.
+description: Author or extend a Workflow Runbook (Agentic Software Engineering, Ahmed E. Hassan) — the execution SOP for agent work, covering entry gates, stages, deterministic checks, escalation triggers, and required outputs. Use when defining how agent work must run in a repo, adding gates or consult triggers, wiring packs into CI or hooks, or when a Mission Brief needs behavior the repo runbook does not cover.
 ---
 
 # Workflow Runbook

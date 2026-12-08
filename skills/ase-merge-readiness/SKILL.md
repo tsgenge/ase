@@ -1,6 +1,6 @@
 ---
 name: ase-merge-readiness
-description: Assemble or review a Merge-Readiness Pack (Agentic Software Engineering, Ahmed E. Hassan), the evidence bundle proving that delivered work meets its Mission Brief. It covers the scope-to-proof map, verification bundle, engineering hygiene, rationale, plan ledger, exploration archive, manifest, audit trail, risk and rollout, compliance, and integration readiness. Use when an agent finishes a mission or PR, before requesting review or merge, or when a human reviewer wants proof rather than a raw diff.
+description: Assemble or review a Merge-Readiness Pack (Agentic Software Engineering, Ahmed E. Hassan) — the evidence bundle that proves delivered work meets its Mission Brief by mapping every acceptance criterion to verification evidence. Use when an agent finishes a mission or PR, before requesting review or merge, or when a reviewer wants proof rather than a raw diff.
 ---
 
 # Merge-Readiness Pack

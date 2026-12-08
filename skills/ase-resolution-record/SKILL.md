@@ -1,6 +1,6 @@
 ---
 name: ase-resolution-record
-description: Record a Resolution Record (Agentic Software Engineering, Ahmed E. Hassan), the durable, version-controlled decision that closes a Consultation Request Pack or a Merge-Readiness Pack review. It contains the decision outcome, rationale, constraints and follow-on rules, approvals, linked evidence, roll-back into Mentorship Packs, Workflow Runbooks, and Mission Briefs, and supersession. Use when a human answers a consult, accepts or rejects merge-ready work, makes a decision that should outlive the chat, or supersedes an earlier decision.
+description: Record a Resolution Record (Agentic Software Engineering, Ahmed E. Hassan) — the durable version-controlled decision that closes a Consultation Request Pack or a merge review, capturing outcome, rationale, approvals, linked evidence, and roll-back. Use when a human answers a consult, accepts or rejects merge-ready work, makes a decision that should outlive the chat, or supersedes an earlier decision.
 ---
 
 # Resolution Record

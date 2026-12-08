@@ -5,7 +5,7 @@ description: Write, update, or resume from a Continuity Pack (Agentic Software E
 
 # Continuity Pack
 
-Template: [template.md](template.md). Use one file per mission, at `ase/missions/MB-NNNN/continuity/CP-MB-NNNN.md`, overwritten in place (git keeps the history). The number matches the mission. If the Mission Brief sets `continuity_pack: inline`, maintain a `## Current State` section in the brief instead, using the same sections.
+Template: [template.md](references/template.md). Use one file per mission, at `ase/missions/MB-NNNN/continuity/CP-MB-NNNN.md`, overwritten in place (git keeps the history). The number matches the mission. If the Mission Brief sets `continuity_pack: inline`, maintain a `## Current State` section in the brief instead, using the same sections.
 
 ## When to update
 

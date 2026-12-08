@@ -91,6 +91,21 @@ Copy-Item -Recurse c:/source/ase/skills/* <repo>/.cursor/skills/
 
 The skills are auto-invocable. To load them only on explicit request, add `disable-model-invocation: true` to the frontmatter.
 
+## Repo options
+
+Each skill can carry per-repo options in `references/options.json` inside its own folder, so options travel with the repo's skill install and stay out of personal skill stores. On first invoke, `ase-mission-brief` and `ase-merge-readiness` check their own file; if options are unset they invoke `ase-set-options`, which prompts the human one question at a time and writes each answer into the owning skill's `references/options.json` (creating the skill folder with only `references/` if the skill is not installed yet).
+
+| Option | Owned by | Effect |
+|---|---|---|
+| `commitAfterAseAction` | `ase-mission-brief` | Commit after each stage / ASE action |
+| `mentorshipPackPath` | `ase-mission-brief` | Repo-relative path to source Mentorship Packs (default `docs/constitution`) |
+| `workflowRunbookPath` | `ase-mission-brief` | Repo-relative path to repo Workflow Runbooks (default `docs/runbooks`) |
+| `createPrAtMergeReadiness` | `ase-merge-readiness` | Open the PR automatically at merge readiness |
+
+`ase-mentorship-pack`, `ase-workflow-runbook`, and `ase-resolution-record` honor the two path options from `ase-mission-brief`'s file.
+
+Skills are validated in CI (`.github/workflows/validate-skills.yml`): [skill-validator](https://github.com/agent-ecosystem/skill-validator) checks spec conformance, internal links, and content quality, and `scripts/validate_options.py` checks every `references/options.json` against its skill's schema.
+
 ## Conventions in a target repo
 
 ```

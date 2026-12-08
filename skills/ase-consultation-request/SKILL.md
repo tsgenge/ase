@@ -5,7 +5,7 @@ description: Raise a Consultation Request Pack (Agentic Software Engineering, Ah
 
 # Consultation Request Pack
 
-Template: [template.md](template.md). Save to `ase/missions/MB-NNNN/consults/CRP-NNNN-<slug>.md`, under the mission it belongs to. Allocate `NNNN` repo-wide: search `ase/missions/**/consults/` for the highest existing `CRP-` number and add one. Do not restart numbering inside a mission folder.
+Template: [template.md](references/template.md). Save to `ase/missions/MB-NNNN/consults/CRP-NNNN-<slug>.md`, under the mission it belongs to. Allocate `NNNN` repo-wide: search `ase/missions/**/consults/` for the highest existing `CRP-` number and add one. Do not restart numbering inside a mission folder.
 
 ## When to raise one
 

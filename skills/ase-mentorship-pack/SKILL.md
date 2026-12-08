@@ -9,10 +9,12 @@ Two kinds of pack:
 
 | Kind | Template | Location | Authored by | Holds |
 |---|---|---|---|---|
-| Source pack | [template.md](template.md) | `docs/constitution/MP-<slug>.md` | Human (agent drafts and proposes) | Canonical rules |
-| Mission pack | [mission-template.md](mission-template.md) | `ase/missions/MB-NNNN/mentorship/MP-MB-NNNN.md` | Agent, derived from source packs | Verbatim excerpts with references, nothing original |
+| Source pack | [template.md](references/template.md) | `<mentorshipPackPath>/MP-<slug>.md` (default `docs/constitution/`) | Human (agent drafts and proposes) | Canonical rules |
+| Mission pack | [mission-template.md](references/mission-template.md) | `ase/missions/MB-NNNN/mentorship/MP-MB-NNNN.md` | Agent, derived from source packs | Verbatim excerpts with references, nothing original |
 
 Agents executing a mission load the mission pack, not the source packs. Source packs are where rules change.
+
+**Repo paths.** If this repo's `ase-mission-brief` skill has `references/options.json` with `mentorshipPackPath` set, use it wherever this skill says `docs/constitution`; otherwise use the default.
 
 ## Source pack scopes
 
@@ -63,7 +65,7 @@ Run this while drafting a Mission Brief, once its touch set (section 4 key files
 - [ ] 5. Link and approve with the brief
 ```
 
-1. **Select from frontmatter.** Read only the frontmatter of each pack in `docs/constitution/` with `status: active`. Include:
+1. **Select from frontmatter.** Read only the frontmatter of each pack in `<mentorshipPackPath>` (see "Repo paths") with `status: active`. Include:
    - the `cross-cutting` pack, always;
    - each `folder` pack whose `applies_to` globs match a path in the touch set;
    - each `domain` pack whose domain the brief names or whose area the touch set enters;

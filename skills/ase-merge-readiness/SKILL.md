@@ -5,11 +5,18 @@ description: Assemble or review a Merge-Readiness Pack (Agentic Software Enginee
 
 # Merge-Readiness Pack
 
-Template: [template.md](template.md). Save to `ase/missions/MB-NNNN/merge-readiness/MRP-NNNN-<slug>.md`, under the mission it belongs to, and link it from the PR description. Put the pack's Summary in the PR body. Allocate `NNNN` repo-wide: search `ase/missions/**/merge-readiness/` for the highest existing `MRP-` number and add one. Do not restart numbering inside a mission folder.
+Template: [template.md](references/template.md). Save to `ase/missions/MB-NNNN/merge-readiness/MRP-NNNN-<slug>.md`, under the mission it belongs to, and link it from the PR description. Put the pack's Summary in the PR body. Allocate `NNNN` repo-wide: search `ase/missions/**/merge-readiness/` for the highest existing `MRP-` number and add one. Do not restart numbering inside a mission folder.
+
+## Repo options
+
+On first invoke in a repo, read this skill's own `references/options.json` (the file beside this `SKILL.md`). If `createPrAtMergeReadiness` is unset (`null`), invoke `ase-set-options` to prompt the human and write the value before proceeding; if `ase-set-options` is not installed locally, fetch `skills/ase-set-options/` from `https://github.com/tsgenge/ase` into this repo's `skills/` folder first.
+
+- `createPrAtMergeReadiness: true` — follow "Raising the PR" and open the PR without waiting to be asked.
+- `createPrAtMergeReadiness: false` — assemble the pack and stop at step 7's pack completion; give the human the branch and the ready-to-paste PR body, and record `pr: pending` until they confirm a PR exists.
 
 ## Raising the PR (agent)
 
-Once the pack exists, raise the pull request without waiting to be asked — use whatever is available, in this order:
+When `createPrAtMergeReadiness` is `true`, raise the pull request without waiting to be asked — use whatever is available, in this order:
 
 1. **GitHub CLI:** `gh pr create --base <target> --head <branch>` (body per "PR body" below).
 2. **GitHub MCP server** if configured.
@@ -54,7 +61,7 @@ Do not paste pack sections other than Summary — link to the pack instead. If `
 - [ ] 4. Plan ledger
 - [ ] 5. Remaining sections
 - [ ] 6. Readiness level and summary
-- [ ] 7. Raise the PR; record URL in pack frontmatter
+- [ ] 7. Raise the PR when `createPrAtMergeReadiness` is `true` (otherwise hand branch + PR body to the human); record URL in pack frontmatter
 ```
 
 1. **Load governing artifacts:** the Mission Brief at its current version, the repo Workflow Runbook (`runbook:`) and the mission runbook (`mission_runbook:`) if one exists, together with their required outputs, the mission mentorship pack with its source pack versions, and all Resolution Records for the mission. Verify every post-brief decision has a linked RR — scan the diff for changes not covered by an AC or RR.

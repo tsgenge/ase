@@ -1,0 +1,42 @@
+name: Validate skills
+
+on:
+  pull_request:
+    paths:
+      - "skills/**"
+      - "scripts/validate_options.py"
+      - ".github/workflows/validate-skills.yml"
+  push:
+    branches: [main]
+    paths:
+      - "skills/**"
+      - "scripts/validate_options.py"
+      - ".github/workflows/validate-skills.yml"
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install skill-validator v1.8.0
+        run: |
+          curl -sL -o /tmp/skill-validator.tar.gz \
+            https://github.com/agent-ecosystem/skill-validator/releases/download/v1.8.0/skill-validator_1.8.0_linux_amd64.tar.gz
+          tar -xzf /tmp/skill-validator.tar.gz -C /tmp skill-validator
+          sudo install -m 0755 /tmp/skill-validator /usr/local/bin/skill-validator
+
+      # Spec conformance, internal links, content and contamination checks.
+      # Not --strict: pre-existing style warnings (description phrasing) are
+      # intentional; errors still fail the job.
+      - name: Validate skills
+        run: |
+          set -euo pipefail
+          skill-validator check --emit-annotations skills/ \
+            | tee /tmp/skill-validator.txt
+          skill-validator check -o markdown skills/ \
+            >> "$GITHUB_STEP_SUMMARY" || true
+
+      # Repo policy: per-skill resources/options.json schema and path checks.
+      - name: Validate skill options
+        run: python3 scripts/validate_options.py

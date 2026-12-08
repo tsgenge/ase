@@ -9,10 +9,12 @@ Two kinds of runbook:
 
 | Kind | Template | Location | Authored by | Holds |
 |---|---|---|---|---|
-| Repo runbook | [template.md](template.md) | `docs/runbooks/WR-<slug>.md` | Human (agent drafts and proposes) | Canonical stages, gates, checks, triggers |
-| Mission runbook | [template.md](template.md) | `ase/missions/MB-NNNN/WR-MB-NNNN.md` | Agent, deviations only | Overrides, additions, and mission-specific gates; never restates the parent |
+| Repo runbook | [template.md](references/template.md) | `<workflowRunbookPath>/WR-<slug>.md` (default `docs/runbooks/`) | Human (agent drafts and proposes) | Canonical stages, gates, checks, triggers |
+| Mission runbook | [template.md](references/template.md) | `ase/missions/MB-NNNN/WR-MB-NNNN.md` | Agent, deviations only | Overrides, additions, and mission-specific gates; never restates the parent |
 
 A mission needs a mission runbook only when it deviates from every applicable repo runbook. Otherwise the Mission Brief's `runbook:` field points at the repo runbook directly and no `WR-MB-NNNN` is created.
+
+**Repo paths.** If this repo's `ase-mission-brief` skill has `references/options.json` with `workflowRunbookPath` set, use it wherever this skill says `docs/runbooks`; otherwise use the default.
 
 ## Roles
 

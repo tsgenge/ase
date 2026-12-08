@@ -4,13 +4,13 @@ on:
   pull_request:
     paths:
       - "skills/**"
-      - "scripts/validate_options.py"
+      - "build/validate_options.py"
       - ".github/workflows/validate-skills.yml"
   push:
     branches: [main]
     paths:
       - "skills/**"
-      - "scripts/validate_options.py"
+      - "build/validate_options.py"
       - ".github/workflows/validate-skills.yml"
 
 jobs:
@@ -44,4 +44,4 @@ jobs:
 
       # Repo policy: per-skill resources/options.json schema and path checks.
       - name: Validate skill options
-        run: python3 scripts/validate_options.py
+        run: python3 build/validate_options.py

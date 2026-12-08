@@ -104,7 +104,7 @@ Each skill can carry per-repo options in `references/options.json` inside its ow
 
 `ase-mentorship-pack`, `ase-workflow-runbook`, and `ase-resolution-record` honor the two path options from `ase-mission-brief`'s file.
 
-Skills are validated in CI (`.github/workflows/validate-skills.yml`): [skill-validator](https://github.com/agent-ecosystem/skill-validator) checks spec conformance, internal links, and content quality, and `scripts/validate_options.py` checks every `references/options.json` against its skill's schema.
+Skills are validated in CI (`.github/workflows/validate-skills.yml`): [skill-validator](https://github.com/agent-ecosystem/skill-validator) checks spec conformance, internal links, and content quality, and `build/validate_options.py` checks every `references/options.json` against its skill's schema.
 
 ## Conventions in a target repo
 

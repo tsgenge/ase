@@ -4,6 +4,15 @@ Templates and agent skills for the structured artifacts defined in Ahmed E. Hass
 
 Schemas follow the book's Appendix A reference tables. This repo covers **what** goes in each artifact and **how** to use it. For **why**, read the book.
 
+## SpecKit vs ASE
+
+[SpecKit](https://github.com/ase-spec/speckit) is a framework for building and maintaining software specifications. It provides a structured approach to defining, managing, and evolving software specifications. However, it absolutely sucks at handling unknown unknowns; the process of feedback, dealing with those spanners and 11th hour cock ups that define engineering in complex systems. It smells of waterfall, grounded in a fiction of how non-engineers *think software* should be built, and engineers intuit this (correctly in the authors view).
+ASE provides a feedback orientated, bounded mechanism that builds reliable trust at scale. More importantly (probably), its actually engaging for the engineer to take part in the process. Agents are given autonomy and freedom (unless speckit tasks) while providing clear constraints and validations, that are checked throughout. Engineers are involved when it matters and are key players in critical mission breaking decisions. They aren't sidelined.
+
+Read [Spec Kit PDLC](./background/Spec%20Kit%20PDLC.md.md) for a quick comparison between ASE and Spec Kit.
+Read [Paradoxes](./background/Paradoxes.md) for a deeper dive into the paradoxes of agent driven software engineering.
+Read [Clusters](./background/Clusters.md) for an overview of the powers of agents and how we can use them.
+
 ## Artifacts
 
 | Artifact | ID | Authored by | Approved by | Produced when | Skill |
@@ -41,23 +50,24 @@ flowchart LR
 ```
 
 1. **Once per repo/team:** author a cross-cutting Mentorship Pack and one Workflow Runbook. Add domain, folder, or change-class Mentorship Packs as areas need their own rules.
-2. **Per task:** write a Mission Brief. While drafting it, form the mission's focused Mentorship Pack from the source packs its touch set needs. Get both approved together.
+2. **Per task:** write a Mission Brief. While drafting it, form the mission's focused Mentorship Pack from the source packs its touch set needs. If mission specific workflow runbooks are needed, create them from the core runbook. Get all approved together.
 3. **During execution:** the agent updates the Continuity Pack at reset points and raises a Consultation Request Pack at decision boundaries. Each decision is closed with a Resolution Record.
-4. **At delivery:** the agent assembles a Merge-Readiness Pack. The human's merge decision is recorded as a Resolution Record.
-5. **Roll-back:** each Resolution Record either updates a source Mentorship Pack, the Workflow Runbook, or Mission Brief templates, or states "none". Mission packs are refreshed from the updated source; they are never the target of a roll-back.
+4. **At review:** the engineer looks at output locally or in remote branch. Adhoc judgements and decisions are raised as retrospective consultation packs and resolution records.
+5. **At delivery:** the agent assembles a Merge-Readiness Pack and the optional PR.
+6. **Roll-back:** each Resolution Record either updates a source Mentorship Pack, the Workflow Runbook, or Mission Brief templates, or states "none". Mission packs are refreshed from the updated source; they are never the target of a roll-back.
 
 ## Mentorship at scale
 
 Loading every rule for a large system into each mission is expensive and dilutes attention. Mentorship is split in two:
 
-- **Source packs** (`ase/mentorship/`) are canonical and human-approved. One `cross-cutting` pack holds system-wide rules and governance. `domain`, `folder`, and `change-class` packs hold rules that only matter when that area or kind of change is in play. Each pack's frontmatter (`scope`, `applies_to`, `summary`) is enough to decide relevance without reading its body.
+- **Source packs** (`ase/mentorship/`) are canonical and human-approved. One `cross-cutting` pack holds system-wide rules and governance. `domain`, `folder`, and `change-class` packs hold rules that only matter when that area or kind of change is in play. Each pack's frontmatter (`scope`, `applies_to`, `summary`) is enough to decide relevance without reading its body. Mission specific packs are created as needed.
 - **Mission packs** (`ase/missions/MB-NNNN/mentorship/MP-MB-NNNN.md`) are what the agent loads during execution. They copy only the rules and sections that bind the mission, verbatim, each with a reference back to its source (`MP-<slug>@<v>#R-n`). They list what was excluded and what to load on demand.
 
 Corrections flow to the source rule through its reference, are approved there, and reach mission packs by refresh.
 
 ## Mailboxes
 
-- **Human mailbox** (needs human judgment): Mission Briefs to approve, Continuity Packs at handoff, Consultation Request Packs to decide, Merge-Readiness Packs to judge, Resolution Records to approve, proposed Mentorship Pack updates.
+- **Human mailbox** (needs human judgment): Mission Briefs to approve, Continuity Packs at handoff, Consultation Request Packs to decide, Merge-Readiness Packs to judge, Resolution Records to approve, Adhoc decision post execution, proposed Mentorship Pack updates.
 - **Agent mailbox** (governs execution): Mission Briefs, Workflow Runbooks, mission Mentorship Packs, Resolution Records, Continuity Packs, required pack outputs.
 
 ## Starting prompts
@@ -90,6 +100,22 @@ Copy-Item -Recurse c:/source/ase/skills/* <repo>/.cursor/skills/
 ```
 
 The skills are auto-invocable. To load them only on explicit request, add `disable-model-invocation: true` to the frontmatter.
+
+## Repo options
+
+Each skill can carry per-repo options in `references/options.json` inside its own folder, so options travel with the repo's skill install and stay out of personal skill stores. The standalone skills (`ase-mission-brief`, `ase-mentorship-pack`, `ase-workflow-runbook`) check their own file on first invoke — `ase-mission-brief` checks every declaring skill's file — and invoke `ase-set-options` when anything is unset. `ase-set-options` prompts the human one question at a time (hitting return accepts the proposed default) and writes each answer into every declaring skill's `references/options.json` (creating the skill folder with only `references/` if the skill is not installed yet). Mission-scoped skills (`ase-continuity-pack`, `ase-consultation-request`, `ase-merge-readiness`, `ase-resolution-record`) never run without a Mission Brief, so they read their options passively and never prompt.
+
+| Option | Declared by | Effect |
+|---|---|---|
+| `commitAfterAseAction` | `ase-mission-brief` | Commit after each stage / ASE action |
+| `mentorshipPackPath` | `ase-mission-brief`, `ase-mentorship-pack` | Repo-relative path to source Mentorship Packs (default `docs/constitution`) |
+| `workflowRunbookPath` | `ase-mission-brief`, `ase-workflow-runbook` | Repo-relative path to repo Workflow Runbooks (default `docs/runbooks`) |
+| `missionsPath` | all artifact skills | Repo-relative root for `MB-NNNN/` mission folders (default `ase/missions`) |
+| `createPrAtMergeReadiness` | `ase-merge-readiness` | Open the PR automatically at merge readiness |
+
+`ase-resolution-record` resolves the two pack/runbook paths from the `ase-mentorship-pack` and `ase-workflow-runbook` files.
+
+Skills are validated in CI (`.github/workflows/validate-skills.yml`): [skill-validator](https://github.com/agent-ecosystem/skill-validator) checks spec conformance, internal links, and content quality, and `build/validate_options.py` checks every `references/options.json` against its skill's schema.
 
 ## Conventions in a target repo
 

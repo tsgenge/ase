@@ -14,7 +14,7 @@ Two kinds of runbook:
 
 A mission needs a mission runbook only when it deviates from every applicable repo runbook. Otherwise the Mission Brief's `runbook:` field points at the repo runbook directly and no `WR-MB-NNNN` is created.
 
-**Repo paths.** If this repo's `ase-mission-brief` skill has `references/options.json` with `workflowRunbookPath` set, use it wherever this skill says `docs/runbooks`; otherwise use the default.
+**Repo options.** On first invoke in a repo, read this skill's own `references/options.json`. If `workflowRunbookPath` is unset (`null`), invoke `ase-set-options` to prompt the human and write the value before proceeding; if `ase-set-options` is not installed locally, fetch `skills/ase-set-options/` from `https://github.com/tsgenge/ase` into this repo's `skills/` folder first. Use `workflowRunbookPath` wherever this skill says `docs/runbooks`; default `docs/runbooks` when unset.
 
 ## Roles
 

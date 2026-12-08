@@ -20,6 +20,12 @@ SCHEMAS = {
         "mentorshipPackPath": "path",
         "workflowRunbookPath": "path",
     },
+    "ase-mentorship-pack": {
+        "mentorshipPackPath": "path",
+    },
+    "ase-workflow-runbook": {
+        "workflowRunbookPath": "path",
+    },
     "ase-merge-readiness": {
         "createPrAtMergeReadiness": "bool",
     },

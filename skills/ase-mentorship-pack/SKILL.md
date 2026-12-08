@@ -14,7 +14,7 @@ Two kinds of pack:
 
 Agents executing a mission load the mission pack, not the source packs. Source packs are where rules change.
 
-**Repo paths.** If this repo's `ase-mission-brief` skill has `references/options.json` with `mentorshipPackPath` set, use it wherever this skill says `docs/constitution`; otherwise use the default.
+**Repo options.** On first invoke in a repo, read this skill's own `references/options.json`. If `mentorshipPackPath` is unset (`null`), invoke `ase-set-options` to prompt the human and write the value before proceeding; if `ase-set-options` is not installed locally, fetch `skills/ase-set-options/` from `https://github.com/tsgenge/ase` into this repo's `skills/` folder first. Use `mentorshipPackPath` wherever this skill says `docs/constitution`; default `docs/constitution` when unset.
 
 ## Source pack scopes
 

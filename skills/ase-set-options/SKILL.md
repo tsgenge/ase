@@ -1,6 +1,6 @@
 ---
 name: ase-set-options
-description: Set or update per-repo options for the Agentic Software Engineering skills. It prompts the human for each unset option, one at a time, and writes the answers into each skill's own references/options.json inside the repo's skills folder. Use when ase-mission-brief finds missing or incomplete options, or when a human wants to change how the ASE skills behave in this repo.
+description: Set or update per-repo options for the Agentic Software Engineering skills. It prompts the human for each unset option, one at a time, and writes the answers into each skill's own references/options.json inside the repo's skills folder. Use when any ASE skill finds missing or incomplete options, or when a human wants to change how the ASE skills behave in this repo.
 ---
 
 # Set Options
@@ -11,14 +11,16 @@ Options belong to the repo where the agent is working. Resolve each skill folder
 
 ## Options
 
-| Option | Owned by | File | Values |
-|---|---|---|---|
-| Commit after each stage / ASE action | `ase-mission-brief` | `skills/ase-mission-brief/references/options.json` | `true` \| `false` |
-| Path for core mentorship packs | `ase-mission-brief` | same | repo-relative path, e.g. `docs/constitution` |
-| Path for core workflow runbooks | `ase-mission-brief` | same | repo-relative path, e.g. `docs/runbooks` |
-| Create PRs at merge readiness | `ase-merge-readiness` | `skills/ase-merge-readiness/references/options.json` | `true` \| `false` |
+| Option | Declared by | Values |
+|---|---|---|
+| Commit after each stage / ASE action (`commitAfterAseAction`) | `ase-mission-brief` | `true` \| `false` |
+| Path for core mentorship packs (`mentorshipPackPath`) | `ase-mission-brief`, `ase-mentorship-pack` | repo-relative path, e.g. `docs/constitution` |
+| Path for core workflow runbooks (`workflowRunbookPath`) | `ase-mission-brief`, `ase-workflow-runbook` | repo-relative path, e.g. `docs/runbooks` |
+| Create PRs at merge readiness (`createPrAtMergeReadiness`) | `ase-merge-readiness` | `true` \| `false` |
 
 Default paths when the human has no preference: `docs/constitution` and `docs/runbooks`.
+
+Path options are repo-level settings declared by more than one skill so each skill works standalone. Prompt once per option and write the same value into every declaring skill's `references/options.json` so they cannot drift apart.
 
 ## Workflow
 
@@ -30,13 +32,13 @@ Default paths when the human has no preference: `docs/constitution` and `docs/ru
 - [ ] 5. Confirm
 ```
 
-1. **Read current options.** For each skill in the table above, read `skills/<skill-name>/references/options.json` if it exists. Treat a missing file, a missing key, or an invalid value (wrong type, empty path, path that does not exist in the repo) as unset.
+1. **Read current options.** For each skill that declares options (`ase-mission-brief`, `ase-mentorship-pack`, `ase-workflow-runbook`, `ase-merge-readiness`), read `<skill-folder>/references/options.json` if the skill is installed. Treat a missing file, a missing key, or an invalid value (wrong type, empty path, path that does not exist in the repo) as unset. A skill that is not installed counts as fully unset for the options it declares.
 2. **Identify unset options.** List every option that is unset. If the human invoked this skill directly to change values, treat named options as unset even if files exist.
 3. **Prompt for each unset option, in turn.** Ask one question at a time; do not batch. For booleans offer Yes/No. For paths, propose the default and ask the human to confirm or supply a different repo-relative path; verify the directory exists before accepting it. Do not guess answers. If the human skips an option, leave it unset and report it at the end.
 4. **Write options files.** For each skill, group its options into one `references/options.json` inside that skill's folder:
    - If the skill folder already exists, write `references/options.json` inside it, preserving any existing keys the human did not change.
    - If the skill folder does not exist in the repo, create it under the repo's skills directory (e.g. `skills/`) containing only `references/options.json`. Do not create `SKILL.md` or other skill files; the options file pre-seeds the skill for whenever it is installed. When installing the skill later, merge its folder contents without deleting `references/`.
-   - Option keys: `commitAfterAseAction`, `mentorshipPackPath`, `workflowRunbookPath` (MB); `createPrAtMergeReadiness` (MRP).
+   - Option keys: `commitAfterAseAction` (MB); `mentorshipPackPath` (MB + mentorship-pack); `workflowRunbookPath` (MB + workflow-runbook); `createPrAtMergeReadiness` (MRP).
 5. **Confirm.** Show the human the final contents of every file written and list any options still unset.
 
 ## Notes

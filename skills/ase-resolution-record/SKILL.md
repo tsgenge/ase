@@ -7,6 +7,8 @@ description: Record a Resolution Record — the durable version-controlled decis
 
 Template: [template.md](references/template.md). Save to `ase/missions/MB-NNNN/resolutions/RR-NNNN-<slug>.md`, under the mission it belongs to. Allocate `NNNN` repo-wide: search `ase/missions/**/resolutions/` for the highest existing `RR-` number and add one. Do not restart numbering inside a mission folder.
 
+**Repo paths.** Resolve `<mentorshipPackPath>` from this repo's `ase-mentorship-pack` skill `references/options.json` and `<workflowRunbookPath>` from `ase-workflow-runbook`'s; use the defaults (`docs/constitution/`, `docs/runbooks/`) when unset.
+
 ## Authorship (risk-tiered)
 
 The default policy below applies unless the Mentorship Pack's governance section defines its own:

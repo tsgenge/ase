@@ -1,0 +1,119 @@
+# Agentic SE Packs
+
+Templates and agent skills for the structured artifacts defined in Ahmed E. Hassan's *Agentic Software Engineering: Building Trustworthy Software with Stochastic Teammates at Unprecedented Scale* ([free PDF and site](https://agenticse-book.github.io/)).
+
+Schemas follow the book's Appendix A reference tables. This repo covers **what** goes in each artifact and **how** to use it. For **why**, read the book.
+
+## Artifacts
+
+| Artifact | ID | Authored by | Approved by | Produced when | Skill |
+|---|---|---|---|---|---|
+| Mission Brief | `MB-NNNN` | Human (agent may draft) | Human | Starting a task | [ase-mission-brief](skills/ase-mission-brief/SKILL.md) |
+| Continuity Pack | `CP-MB-NNNN` | Agent, human-defined structure | Mission owner reviews | Reset points: handoff, compaction, agent swap, end of day | [ase-continuity-pack](skills/ase-continuity-pack/SKILL.md) |
+| Mentorship Pack (source) | `MP-<slug>` | Human (agent proposes updates) | Human | Once per repo (cross-cutting), plus per domain, folder, or change class as needed; updated after corrections | [ase-mentorship-pack](skills/ase-mentorship-pack/SKILL.md) |
+| Mentorship Pack (mission) | `MP-MB-NNNN` | Agent, derived from source packs | Human, with the Mission Brief | Drafting a Mission Brief; refreshed when a source pack or the touch set changes | [ase-mentorship-pack](skills/ase-mentorship-pack/SKILL.md) |
+| Workflow Runbook | `WR-<slug>` | Human (agent may propose) | Human | Once per repo / workflow | [ase-workflow-runbook](skills/ase-workflow-runbook/SKILL.md) |
+| Consultation Request Pack | `CRP-NNNN` | Agent | Target role decides | Decision boundary or consult trigger hit | [ase-consultation-request](skills/ase-consultation-request/SKILL.md) |
+| Merge-Readiness Pack | `MRP-NNNN` | Agent | Human merge judgment | Delivery | [ase-merge-readiness](skills/ase-merge-readiness/SKILL.md) |
+| Resolution Record | `RR-NNNN` | Agent drafts; risk-tiered human approval | Human | Consult answered or merge review concluded | [ase-resolution-record](skills/ase-resolution-record/SKILL.md) |
+
+Each skill folder holds `SKILL.md` (usage) and `template.md` (schema). Humans can fill templates by hand. Agents use the skills.
+
+## Lifecycle
+
+```mermaid
+flowchart LR
+  MP[Source Mentorship Packs] -->|select + excerpt| MMP[Mission Mentorship Pack]
+  MMP --> MB
+  WR[Workflow Runbook] --> MB
+  H((Human intent)) --> MB[Mission Brief]
+  MB --> X[Agent execution]
+  MMP --> X
+  X <-->|reset points| CP[Continuity Pack]
+  X -->|boundary hit| CRP[Consultation Request Pack]
+  CRP -->|human decides| RR[Resolution Record]
+  RR -->|unblocks| X
+  X -->|delivery| MRP[Merge-Readiness Pack]
+  MRP -->|merge judgment| RR
+  RR -.->|roll-back| MP
+  RR -.->|roll-back| WR
+  RR -.->|roll-back| MB
+```
+
+1. **Once per repo/team:** author a cross-cutting Mentorship Pack and one Workflow Runbook. Add domain, folder, or change-class Mentorship Packs as areas need their own rules.
+2. **Per task:** write a Mission Brief. While drafting it, form the mission's focused Mentorship Pack from the source packs its touch set needs. Get both approved together.
+3. **During execution:** the agent updates the Continuity Pack at reset points and raises a Consultation Request Pack at decision boundaries. Each decision is closed with a Resolution Record.
+4. **At delivery:** the agent assembles a Merge-Readiness Pack. The human's merge decision is recorded as a Resolution Record.
+5. **Roll-back:** each Resolution Record either updates a source Mentorship Pack, the Workflow Runbook, or Mission Brief templates, or states "none". Mission packs are refreshed from the updated source; they are never the target of a roll-back.
+
+## Mentorship at scale
+
+Loading every rule for a large system into each mission is expensive and dilutes attention. Mentorship is split in two:
+
+- **Source packs** (`ase/mentorship/`) are canonical and human-approved. One `cross-cutting` pack holds system-wide rules and governance. `domain`, `folder`, and `change-class` packs hold rules that only matter when that area or kind of change is in play. Each pack's frontmatter (`scope`, `applies_to`, `summary`) is enough to decide relevance without reading its body.
+- **Mission packs** (`ase/missions/MB-NNNN/mentorship/MP-MB-NNNN.md`) are what the agent loads during execution. They copy only the rules and sections that bind the mission, verbatim, each with a reference back to its source (`MP-<slug>@<v>#R-n`). They list what was excluded and what to load on demand.
+
+Corrections flow to the source rule through its reference, are approved there, and reach mission packs by refresh.
+
+## Mailboxes
+
+- **Human mailbox** (needs human judgment): Mission Briefs to approve, Continuity Packs at handoff, Consultation Request Packs to decide, Merge-Readiness Packs to judge, Resolution Records to approve, proposed Mentorship Pack updates.
+- **Agent mailbox** (governs execution): Mission Briefs, Workflow Runbooks, mission Mentorship Packs, Resolution Records, Continuity Packs, required pack outputs.
+
+## Starting prompts
+
+| You want to | Say |
+|---|---|
+| Set up team norms | "Use ase-mentorship-pack to create a cross-cutting Mentorship Pack for this repo from AGENTS.md, rules, and CI config." |
+| Codify an area | "Use ase-mentorship-pack to create a folder Mentorship Pack for `src/billing/**`." |
+| Refresh mission mentorship | "Refresh the mission Mentorship Pack for MB-0003." |
+| Define the delivery process | "Use ase-workflow-runbook to draft a runbook for this repo." |
+| Start a task | "Use ase-mission-brief to draft a Mission Brief for: <goal>." |
+| Hand off / pause | "Update the Continuity Pack for MB-0003." |
+| Answer a consult | "Decision on CRP-0007: option B. Record it." |
+| Review delivered work | "Assemble the Merge-Readiness Pack for MB-0003." |
+| Turn a correction into a norm | "Propose a Mentorship Pack update from my review comments." |
+
+Name the artifact and the outcome. The agent must ask when either is ambiguous, and must not treat "looks good" as an approval or a decision.
+
+## Installing the skills
+
+Copy (or symlink) the folders under `skills/` into one of:
+
+| Tool | Project scope | Personal scope |
+|---|---|---|
+| Cursor | `<repo>/.cursor/skills/` | Your user skills store |
+| Claude Code | `<repo>/.claude/skills/` | `~/.claude/skills/` |
+
+```powershell
+Copy-Item -Recurse c:/source/ase/skills/* <repo>/.cursor/skills/
+```
+
+The skills are auto-invocable. To load them only on explicit request, add `disable-model-invocation: true` to the frontmatter.
+
+## Conventions in a target repo
+
+```
+ase/
+  mentorship/                          MP-<slug>.md
+  runbooks/                            WR-<slug>.md
+  missions/
+    MB-NNNN/
+      MB-NNNN-<slug>.md
+      mentorship/                      MP-MB-NNNN.md (derived from ase/mentorship/)
+      continuity/                      CP-MB-NNNN.md
+      consults/                        CRP-NNNN-<slug>.md
+      resolutions/                     RR-NNNN-<slug>.md
+      merge-readiness/                 MRP-NNNN-<slug>.md
+```
+
+Source Mentorship Packs and Workflow Runbooks stay at the top level: they are repo-wide, not bounded by one mission. Everything else, including the mission's focused Mentorship Pack, lives under the mission it belongs to.
+
+- **IDs:** numbered artifacts (`MB`, `CRP`, `MRP`, `RR`; a Continuity Pack uses its mission's number) are unique **repo-wide**, not per mission folder. Before allocating, search `ase/missions/**` for the highest existing number of that prefix and add one. Named artifacts (`MP`, `WR`) use a stable slug. Two branches started together can pick the same number; that collision is independent of folder layout. Resolve it on merge by renumbering the later pack and updating every link to it.
+- **Frontmatter:** YAML. It carries ID, version, status, owner, and links, and is what makes packs routable.
+- **References:** use `ID@version` for governing artifacts (`MP-backend@3`) and relative paths for files. Cite a Mentorship rule as `MP-backend@3#R-7` and a section as `MP-backend@3§2`. Rule IDs are stable across versions.
+- **Versions:** integer, bumped on every approved change. Git history is the revision log; the in-file version table records meaning.
+- **Version control:** all artifacts are committed and reviewed like code.
+- **Section tags:** sections are tagged `[core]` (start here) or `[extend]` (harden later). The book recommends starting with a minimum viable subset. Which sections count as core is this repo's choice, not the book's.
+
+See [GLOSSARY.md](GLOSSARY.md) for terms.

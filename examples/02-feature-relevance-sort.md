@@ -1,0 +1,330 @@
+# Scenario 2 — Feature: sort catalog by relevance
+
+**Team:** Same catalog squad. Alex = tech lead, Sam = implementer (pairs with Cursor), Priya = product.
+**Prerequisite:** [Scenario 1](01-bootstrap-substrate.md) packs are active.
+**Story:** Priya wants the catalog list endpoint to support `?sort=relevance` for the storefront search results page. Relevance is underspecified; shipping the wrong shape is expensive.
+
+This scenario walks the full pack loop inside Cursor: brief → experiments → escalate → resolve → continue → merge evidence → review → roll a lesson into governance.
+
+---
+
+## Cast and tools
+
+| Actor | Role |
+|---|---|
+| Priya | Product intent; answers "what good looks like" |
+| Sam | Mission owner; approves brief; drives Cursor |
+| Alex | Tech lead; decides schema/escalations; merge judgment |
+| Cursor Agent | Drafts packs, runs experiments, implements, escalates, assembles MRP |
+
+Skills used in order: `ase-mission-brief` → `ase-continuity-pack` → `ase-consultation-request` → `ase-resolution-record` → (execution) → `ase-merge-readiness` → `ase-resolution-record` → `ase-mentorship-pack` (proposed update).
+
+---
+
+## Step 1 — Capture messy intent as a Mission Brief
+
+**Where:** Cursor Agent chat.
+**Who:** Sam (+ Priya on a short call / Slack paste).
+**Skill:** `ase-mission-brief`
+**Creates:** `ase/missions/MB-0001/MB-0001-catalog-relevance-sort.md` (`status: draft`)
+
+### Interaction
+
+Sam pastes Priya's notes and says:
+
+> Use ase-mission-brief to draft a Mission Brief for: add `sort=relevance` to `GET /catalog/items`. Notes below are messy on purpose. Load MP-catalog-general and WR-catalog-default. Highlight inferences. Do not execute.
+
+```
+want relevance sort for search results page
+maybe use existing popularity? or click-through?
+don't break default created_at sort
+perf matters on 2M row catalog
+mobile clients already ship next week so API shape should be stable
+```
+
+Agent:
+
+1. Allocates `MB-0001` (searches `ase/missions/` for highest `MB-`).
+2. Loads `WR-catalog-default@1` and the cross-cutting `MP-catalog-general@1` for owners and risk tiers.
+3. Fills `[core]` sections; marks inferences vs stated facts.
+4. Forms `ase/missions/MB-0001/mentorship/MP-MB-0001.md` with `ase-mentorship-pack`: matches the touch set against each source pack's `applies_to`, excerpts the binding rules with `MP-catalog-general@1#R-n` references, and lists exclusions.
+5. Asks ≤5 questions that change scope, risk, or verification — e.g. definition of relevance, backwards compatibility of default sort, latency budget, whether a new column is in play.
+
+### Human refinement (Sloppy In, Clean Out)
+
+Priya + Sam answer in chat:
+
+- Relevance v1 = weighted blend of recency + purchase count (weights product-owned).
+- Default sort unchanged when `sort` omitted.
+- p95 latency budget: +5ms over current list endpoint on staging data.
+- Schema change allowed only with Alex's approval (already a Mentorship invariant / runbook `T-1`).
+
+Sam:
+
+> Reissue MB-0001 with those answers. Leave status draft. I will approve or reject the reissue explicitly.
+
+Agent revises: objective, non-goals (no personalization, no ML ranker), ACs with check methods, curated context pointers (not pasted schemas), autonomy envelope (allowed: add query param + indexes on existing columns; must-escalate: new columns / backfills → Alex; forbidden: breaking default sort, touching billing). It does not change `status`.
+
+Sam reviews the file in the editor:
+
+> Looks good, let's go.
+
+Agent:
+
+> MB-0001 is still draft. I need you to name it and say whether to approve it, and whether to set it active. "Looks good" is not an approval.
+
+Sam:
+
+> Approve MB-0001. Set status to approved, not active. Owner Sam, approver Sam, risk_tier medium. I will set it active when implementation starts.
+
+**Artifact state:** `MB-0001@1`, `status: approved` → Sam sets `active` when work starts.
+
+---
+
+## Step 2 — Disposable bets before committing to a design
+
+**Where:** Same mission chat (or a focused Agent session on branch `mb-0001/relevance-bets`).
+**Who:** Sam ↔ Agent.
+**Skill:** Mission Brief exploration policy from `WR-catalog-default` (no new pack yet — bets are evidence that will land in Continuity + later MRP exploration archive).
+**Creates:** evidence under `ase/missions/MB-0001/` (notes + benchmark outputs); updates Continuity Pack.
+
+### Interaction (Disposable Bets, Evidence Decides)
+
+Sam:
+
+> Per the runbook exploration policy: give me three independent approaches for relevance v1. One must argue against a new indexed column. Define the discriminating check first. Do not implement production code.
+
+Agent proposes:
+
+| Bet | Approach | Discriminating check |
+|---|---|---|
+| A | New `relevance_score` column + backfill + index | Migration time + p95 on staging dump |
+| B | Compute on read from `purchases` + `updated_at` with cache | p95 and CPU on staging dump |
+| C | Materialized view refreshed async | Staleness vs p95; ops complexity |
+
+Discriminating check (agreed first): run B and a simulated A-index probe against anonymized staging snapshot; success = p95 within +5ms and no default-sort regression in existing tests.
+
+Agent runs the disposable probes in an isolated worktree, returns an evidence pack (commands + result paths).
+
+### Continuity update
+
+**Skill:** `ase-continuity-pack`
+**Creates:** `ase/missions/MB-0001/continuity/CP-MB-0001.md`
+
+Sam:
+
+> Update the Continuity Pack for MB-0001. Reset reason: end of exploration. Record dead ends.
+
+Agent writes snapshot: bets run, B missed latency budget under load, A looks viable but needs schema — which is outside the envelope. Next step: raise consult for schema change. Dead ends: pure on-read compute without cache (failed check); cache-only B (fails cold-cache AC budget).
+
+---
+
+## Step 3 — Escalate the schema decision
+
+**Where:** Agent stops production path; notifies Sam.
+**Who:** Agent → Sam → Alex.
+**Skill:** `ase-consultation-request`
+**Creates:** `ase/missions/MB-0001/consults/CRP-0001-relevance-schema.md` (`status: open`)
+
+### Interaction
+
+Agent (auto, because envelope + `WR-catalog-default T-1`):
+
+1. Stops schema work.
+2. Fills CRP: one-sentence decision, options A (column + phased backfill) vs B' (on-read + stricter cache + accept cold-path deferral), evidence table pointing at benchmark files, blast radius, rollback, crisp question.
+3. Updates Continuity Pack: `pending_consult`, `reset_reason: consult-pending`, owner → Alex.
+4. Notifies Sam in three lines:
+
+> CRP-0001 for Alex (blocking). Schema change for relevance_score vs compute-on-read with cache. Question: Approve A with phased rollout and backfill, or require B' until next release window?
+
+### Human decision path
+
+Sam forwards the CRP path (or opens it in the PR draft) to Alex. Alex reads the pack alone — no thread archaeology.
+
+Alex in Cursor chat (or PR comment Sam pastes back):
+
+> Decision on CRP-0001: option A. Phased rollout, backfill behind flag, dual-read for one release. Record it.
+
+---
+
+## Step 4 — Record the resolution and unblock
+
+**Where:** Cursor Agent chat.
+**Who:** Sam confirms; Agent drafts `RR-0001` as `status: draft`; Alex accepts it.
+**Skill:** `ase-resolution-record`
+**Creates:** `ase/missions/MB-0001/resolutions/RR-0001-relevance-schema.md`
+
+A Resolution Record has three statuses: `draft`, `active`, and `superseded`. There is no completed state. `active` means the decision is in force. It stays `active` for the life of that decision. A later record replaces it by setting this one to `superseded`.
+
+`CRP-0001` is medium risk, so the agent may draft the record and Alex must review it before it becomes `active`. The consult stays open until then.
+
+### Interaction
+
+Sam:
+
+> Use ase-resolution-record for CRP-0001. Decision: option A as Alex stated. Propose Mentorship roll-back only if something new became a norm. Leave the record draft until Alex accepts it.
+
+Agent creates `RR-0001` with `status: draft`:
+
+1. Captures decision in Alex's words.
+2. Links CRP-0001; rationale; constraints (`MUST` dual-read one release; `MUST` feature-flag backfill; `SHOULD` drop dual-read after metrics green).
+3. Roll-back section: Mentorship `none` (schema escalation already invariant); Runbook `none`; Mission Brief change proposed, not applied yet.
+
+Alex:
+
+> Accept RR-0001. Set status active.
+
+Agent then sets `RR-0001` to `status: active` and closes the loop:
+
+1. Sets CRP-0001 → `resolved`, `resolution: RR-0001`.
+2. Updates the Continuity Pack: clear `pending_consult`, add the decision, next steps = implement option A under the RR constraints.
+3. Bumps the Mission Brief to `@2` with a section 8 changelog row and appends `RR-0001` to `resolutions`. The proposed brief edit is now applied.
+
+Sam commits `MB-0001` at version 2, `RR-0001`, the resolved `CRP-0001`, and the updated Continuity Pack onto `mb-0001/relevance-impl`. Step 5 cuts stream branches from that commit. Uncommitted files in Sam's folder are not visible to the other worktrees.
+
+**Artifact state:** mission unblocked on `mb-0001/relevance-impl`; agents may touch schema within RR constraints.
+
+---
+
+## Step 5 — Execute with bounded parallelism
+
+**Where:** Agent on branch `mb-0001/relevance-impl`.
+**Who:** Sam supervises; Agent executes.
+**Skills:** Mission Brief + Continuity; runbook stages/gates. Optional parallel streams per Cluster D.
+
+### Interaction (Parallel Decomposition)
+
+Sam:
+
+> Split remaining work into streams with allowed surface area and verification. Cap at three. Merge one at a time.
+
+Agent proposes:
+
+| Stream | Surface | Acceptance | Verification |
+|---|---|---|---|
+| 1 | Migration + dual-read repo layer | Flag off → behavior unchanged | `C-2` tests + migration dry-run |
+| 2 | Query param + ranking SQL | `sort=relevance` matches AC scoring fixture | unit + contract tests |
+| 3 | Backfill job + runbook notes | Job idempotent; dry-run on sample | job unit tests + dry-run log |
+
+Sam approves the stream plan. Each stream gets its own branch, cut from that commit on `mb-0001/relevance-impl`, and its own worktree. Git will not check the same branch out in two worktrees, so the stream agents commit only to their own branches. Sam merges those branches back one at a time, with verification after each merge. One owner updates the Continuity Pack on `mb-0001/relevance-impl` after each merge, and again at end of day (see also [Scenario 3](03-handoff-resume-and-hotfix.md) for a deeper handoff).
+
+During implementation, Agent makes an **within-envelope** decision (index column order) and notes it in Continuity as `within envelope` — no CRP.
+
+---
+
+## Step 6 — Assemble merge evidence
+
+**Where:** Agent when code is ready for review.
+**Who:** Agent → Sam → Alex (reviewer).
+**Skill:** `ase-merge-readiness`
+**Creates:** `ase/missions/MB-0001/merge-readiness/MRP-0001-catalog-relevance-sort.md`  
+**Also:** PR opened; MRP Summary pasted into PR body; pack path linked.
+
+### Interaction
+
+Sam:
+
+> Assemble the Merge-Readiness Pack for MB-0001. Run every required check now. Include exploration archive from the bets.
+
+Agent:
+
+1. Loads MB@2, WR, MP, RR-0001.
+2. Runs lint/tests/migration checks; records command + result paths (never claims unrun checks).
+3. Scope-to-proof map: each `AC-n` → pass/fail/partial.
+4. Plan ledger: conceptual checkpoints vs executed; schema path divergence justified by RR-0001.
+5. Exploration archive: bets A/B/C summaries + pointers.
+6. Readiness level per runbook (e.g. merge-ready; integration-ready pending staging backfill flag exercise).
+7. Five-line Summary for the PR.
+
+### Human review (post-plan review over code review)
+
+Alex reads: Summary → scope-to-proof → Risk and rollout. Drills into dual-read and migration diff only. Asks for one missing contract test; Sam/Agent push fix; Agent updates MRP verification bundle.
+
+Alex:
+
+> Accept MRP-0001 with the dual-read constraint from RR-0001. Record merge judgment. Propose a Mentorship update: staging latency probes required before schema-affecting relevance changes.
+
+---
+
+## Step 7 — Close the loop and encode the lesson
+
+**Where:** Cursor Agent chat after merge approval.
+**Who:** Agent drafts; Alex approves governance edits.
+**Skill:** `ase-resolution-record` (merge judgment), then `ase-mentorship-pack` (proposed update)
+
+### Interaction
+
+Agent creates `RR-0002-merge-mb-0001.md`:
+
+- Decision: accept merge of MB-0001 / MRP-0001.
+- Links MRP-0001, RR-0001.
+- Roll-back:
+  - Mentorship: propose new `[preference]` or `[invariant]` — "Before schema-affecting ranking changes, run discriminating latency probe on staging-sized data; attach results to CRP or MRP."
+  - Runbook: propose optional check `C-n` or strengthen exploration policy evidence requirement.
+  - Mission Brief template: `none` (or add a reusable AC pattern later).
+
+Alex:
+
+> Approve Mentorship update as a preference for now. Enforced via: exploration evidence on CRPs for T-1. Apply MP bump to @2. Runbook note in exploration policy — Sam can take WR@2.
+
+Agent applies approved edits, changelog rows, links RR-0002. Sets Mission Brief `status: done`.
+Sam completes the PR and merges into main.
+
+---
+
+## Artifact trail at the end
+
+Filled copies of this tree, in the final statuses, are in [ase/](ase/README.md).
+
+```
+ase/
+  mentorship/MP-catalog-general.md          # @2 (latency-probe preference)
+  runbooks/WR-catalog-default.md            # @2 (exploration evidence note)
+  missions/MB-0001/
+    MB-0001-catalog-relevance-sort.md       # @2, status: done
+    mentorship/MP-MB-0001.md                # @2, refreshed from MP-catalog-general@2, closed
+    continuity/CP-MB-0001.md
+    consults/CRP-0001-relevance-schema.md   # resolved → RR-0001
+    resolutions/
+      RR-0001-relevance-schema.md
+      RR-0002-merge-mb-0001.md
+    merge-readiness/MRP-0001-catalog-relevance-sort.md
+```
+
+## Interaction map (who touches what)
+
+```mermaid
+sequenceDiagram
+  participant Priya
+  participant Sam
+  participant Agent as Cursor Agent
+  participant Alex
+
+  Priya->>Sam: Messy intent
+  Sam->>Agent: ase-mission-brief
+  Agent->>Sam: Draft MB-0001
+  Sam->>Agent: Answers / approve
+  Sam->>Agent: Disposable bets
+  Agent->>Agent: ase-continuity-pack
+  Agent->>Sam: CRP-0001 (T-1 schema)
+  Sam->>Alex: Route CRP
+  Alex->>Sam: Option A
+  Sam->>Agent: ase-resolution-record RR-0001
+  Agent->>Agent: Implement streams
+  Agent->>Sam: ase-merge-readiness MRP-0001
+  Sam->>Alex: PR + MRP
+  Alex->>Agent: Accept + mentorship lesson
+  Agent->>Alex: RR-0002 + MP/WR bumps
+```
+
+## Paradoxes exercised
+
+| Moment | Paradox | Pack interrupt |
+|---|---|---|
+| Vague "relevance" → structured ACs | Eagerness | Mission Brief |
+| Three bets before coding | Eagerness / Learning | Exploration evidence → Continuity + MRP archive |
+| Schema temptation | Eagerness at boundary | CRP + RR |
+| Local ranking vs default sort / latency | Tunnel vision | ACs + MRP readiness |
+| Next ranking change remembers the probe | Learning | Mentorship / Runbook roll-back |
+
+Next: [Scenario 3](03-handoff-resume-and-hotfix.md) zooms into handoff mid-mission and a hotfix that updates governance under time pressure.

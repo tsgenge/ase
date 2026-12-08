@@ -5,17 +5,18 @@ description: Draft, refine, and approve a Mission Brief, the unit of delegation 
 
 # Mission Brief
 
-Template: [template.md](references/template.md). Save to `ase/missions/MB-NNNN/MB-NNNN-<slug>.md`. Allocate `NNNN` repo-wide: search `ase/missions/` for the highest existing `MB-` number and add one. Do not restart numbering inside a new mission folder. Alternatively, use the number provided by the human if they specify one.
+Template: [template.md](references/template.md). Save to `<missionsPath>/MB-NNNN/MB-NNNN-<slug>.md`. Allocate `NNNN` repo-wide: search `<missionsPath>/` for the highest existing `MB-` number and add one. Do not restart numbering inside a new mission folder. Alternatively, use the number provided by the human if they specify one.
 
 ## Repo options
 
-On first invoke in a repo, read this skill's own `references/options.json` (the file beside this `SKILL.md`, wherever the skill is installed in the repo). If the file is missing or any of `commitAfterAseAction`, `mentorshipPackPath`, or `workflowRunbookPath` is unset (`null`), invoke `ase-set-options` to prompt the human and write the values before proceeding. If `ase-set-options` is not installed locally, fetch it first: download `skills/ase-set-options/` from `https://github.com/tsgenge/ase` into this repo's `skills/` folder, then invoke it.
+On first invoke in a repo, read this skill's own `references/options.json` (the file beside this `SKILL.md`, wherever the skill is installed in the repo). If the file is missing or any of `commitAfterAseAction`, `mentorshipPackPath`, `workflowRunbookPath`, or `missionsPath` is unset (`null`), invoke `ase-set-options` to prompt the human and write the values before proceeding. If `ase-set-options` is not installed locally, fetch it first: download `skills/ase-set-options/` from `https://github.com/tsgenge/ase` into this repo's `skills/` folder, then invoke it.
 
 Once set, apply the options throughout:
 
 - `commitAfterAseAction: true` — commit after each completed workflow step and each ASE action (draft saved, pack formed, approval recorded, stage gate passed), with a message naming the artifact. `false` — leave changes uncommitted unless the human asks.
 - `mentorshipPackPath` — the directory holding source Mentorship Packs; replaces `docs/constitution` everywhere below.
 - `workflowRunbookPath` — the directory holding repo Workflow Runbooks; replaces `docs/runbooks` everywhere below.
+- `missionsPath` — the directory holding mission folders (`MB-NNNN/`); replaces `ase/missions` everywhere below. Default `ase/missions`.
 
 ## Roles
 
@@ -35,8 +36,8 @@ Once set, apply the options throughout:
 
 1. **Collect intent.** Brainstorm with the human: objective, user value, non-goals, constraints, risks, candidate approaches. Ask at most 5 questions per round. Stop once every `[core]` section can be filled.
 2. **Load governing artifacts.** Read the cross-cutting Mentorship Packs in `<mentorshipPackPath>` for owners and risk tiers, and the applicable Workflow Runbook(s) in `<workflowRunbookPath>/`. If no active repo runbook covers this work, create one first with `ase-workflow-runbook` ("Create a repo runbook") and get it activated before drafting sections 6 and 7. Record the runbook as `ID@version` in the frontmatter. Reference its checks and triggers from sections 6 and 7; do not copy them. Do not read every source pack; step 4 selects them.
-3. **Draft.** Fill every `[core]` section. Fill `[extend]` sections only with content the human supplied. Write unknowns as `OPEN: <question>`. Never invent rules, owners, roles, or thresholds. If the mission needs gates, checks, triggers, or stage behavior the repo runbook does not provide, create a mission runbook `ase/missions/MB-NNNN/WR-MB-NNNN.md` with `ase-workflow-runbook` ("Create a mission runbook") and set `mission_runbook:` in the frontmatter. If the repo runbook covers everything, set `mission_runbook: none` and create no file.
-4. **Form the mission mentorship pack.** Once section 4 names the touch set, use `ase-mentorship-pack` ("Form a mission pack") to write `ase/missions/MB-NNNN/mentorship/MP-MB-NNNN.md`. Set `mentorship:` to its path and list its `sources` under `mentorship_packs`. Cite mentorship rules from sections 5 and 7 by reference (`MP-<slug>@<v>#R-n`); do not copy them into the brief.
+3. **Draft.** Fill every `[core]` section. Fill `[extend]` sections only with content the human supplied. Write unknowns as `OPEN: <question>`. Never invent rules, owners, roles, or thresholds. If the mission needs gates, checks, triggers, or stage behavior the repo runbook does not provide, create a mission runbook `<missionsPath>/MB-NNNN/WR-MB-NNNN.md` with `ase-workflow-runbook` ("Create a mission runbook") and set `mission_runbook:` in the frontmatter. If the repo runbook covers everything, set `mission_runbook: none` and create no file.
+4. **Form the mission mentorship pack.** Once section 4 names the touch set, use `ase-mentorship-pack` ("Form a mission pack") to write `<missionsPath>/MB-NNNN/mentorship/MP-MB-NNNN.md`. Set `mentorship:` to its path and list its `sources` under `mentorship_packs`. Cite mentorship rules from sections 5 and 7 by reference (`MP-<slug>@<v>#R-n`); do not copy them into the brief.
 5. **Completeness check.**
    - Every acceptance property has an ID (`AC-n`), a check method, and the evidence it requires.
    - Every must-escalate item names a target role.

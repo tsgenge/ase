@@ -5,7 +5,9 @@ description: Raise a Consultation Request Pack, a structured, routable escalatio
 
 # Consultation Request Pack
 
-Template: [template.md](references/template.md). Save to `ase/missions/MB-NNNN/consults/CRP-NNNN-<slug>.md`, under the mission it belongs to. Allocate `NNNN` repo-wide: search `ase/missions/**/consults/` for the highest existing `CRP-` number and add one. Do not restart numbering inside a mission folder.
+Template: [template.md](references/template.md). Save to `<missionsPath>/MB-NNNN/consults/CRP-NNNN-<slug>.md`, under the mission it belongs to. Allocate `NNNN` repo-wide: search `<missionsPath>/**/consults/` for the highest existing `CRP-` number and add one. Do not restart numbering inside a mission folder.
+
+**Repo options.** On first invoke in a repo, read this skill's own `references/options.json`. If `missionsPath` is unset (`null`), invoke `ase-set-options` to prompt the human and write the value before proceeding; if `ase-set-options` is not installed locally, fetch `skills/ase-set-options/` from `https://github.com/tsgenge/ase` into this repo's `skills/` folder first. Use `missionsPath` wherever this skill says `ase/missions` (default `ase/missions`).
 
 ## When to raise one
 

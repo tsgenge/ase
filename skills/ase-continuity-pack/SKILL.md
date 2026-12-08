@@ -5,7 +5,9 @@ description: Write, update, or resume from a Continuity Pack, the bounded, resum
 
 # Continuity Pack
 
-Template: [template.md](references/template.md). Use one file per mission, at `ase/missions/MB-NNNN/continuity/CP-MB-NNNN.md`, overwritten in place (git keeps the history). The number matches the mission. If the Mission Brief sets `continuity_pack: inline`, maintain a `## Current State` section in the brief instead, using the same sections.
+Template: [template.md](references/template.md). Use one file per mission, at `<missionsPath>/MB-NNNN/continuity/CP-MB-NNNN.md`, overwritten in place (git keeps the history). The number matches the mission. If the Mission Brief sets `continuity_pack: inline`, maintain a `## Current State` section in the brief instead, using the same sections.
+
+**Repo options.** On first invoke in a repo, read this skill's own `references/options.json`. If `missionsPath` is unset (`null`), invoke `ase-set-options` to prompt the human and write the value before proceeding; if `ase-set-options` is not installed locally, fetch `skills/ase-set-options/` from `https://github.com/tsgenge/ase` into this repo's `skills/` folder first. Use `missionsPath` wherever this skill says `ase/missions` (default `ase/missions`).
 
 ## When to update
 

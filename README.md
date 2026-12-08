@@ -103,16 +103,17 @@ The skills are auto-invocable. To load them only on explicit request, add `disab
 
 ## Repo options
 
-Each skill can carry per-repo options in `references/options.json` inside its own folder, so options travel with the repo's skill install and stay out of personal skill stores. On first invoke, any skill that declares options (`ase-mission-brief`, `ase-mentorship-pack`, `ase-workflow-runbook`, `ase-merge-readiness`) checks its own file; if options are unset it invokes `ase-set-options`, which prompts the human one question at a time and writes each answer into every declaring skill's `references/options.json` (creating the skill folder with only `references/` if the skill is not installed yet).
+Each skill can carry per-repo options in `references/options.json` inside its own folder, so options travel with the repo's skill install and stay out of personal skill stores. On first invoke, any skill that declares options checks its own file; if options are unset it invokes `ase-set-options`, which prompts the human one question at a time (hitting return accepts the proposed default) and writes each answer into every declaring skill's `references/options.json` (creating the skill folder with only `references/` if the skill is not installed yet).
 
 | Option | Declared by | Effect |
 |---|---|---|
 | `commitAfterAseAction` | `ase-mission-brief` | Commit after each stage / ASE action |
 | `mentorshipPackPath` | `ase-mission-brief`, `ase-mentorship-pack` | Repo-relative path to source Mentorship Packs (default `docs/constitution`) |
 | `workflowRunbookPath` | `ase-mission-brief`, `ase-workflow-runbook` | Repo-relative path to repo Workflow Runbooks (default `docs/runbooks`) |
+| `missionsPath` | all artifact skills | Repo-relative root for `MB-NNNN/` mission folders (default `ase/missions`) |
 | `createPrAtMergeReadiness` | `ase-merge-readiness` | Open the PR automatically at merge readiness |
 
-`ase-resolution-record` resolves the two path options from the `ase-mentorship-pack` and `ase-workflow-runbook` files.
+`ase-resolution-record` resolves the two pack/runbook paths from the `ase-mentorship-pack` and `ase-workflow-runbook` files.
 
 Skills are validated in CI (`.github/workflows/validate-skills.yml`): [skill-validator](https://github.com/agent-ecosystem/skill-validator) checks spec conformance, internal links, and content quality, and `build/validate_options.py` checks every `references/options.json` against its skill's schema.
 

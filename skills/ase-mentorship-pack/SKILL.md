@@ -10,11 +10,11 @@ Two kinds of pack:
 | Kind | Template | Location | Authored by | Holds |
 |---|---|---|---|---|
 | Source pack | [template.md](references/template.md) | `<mentorshipPackPath>/MP-<slug>.md` (default `docs/constitution/`) | Human (agent drafts and proposes) | Canonical rules |
-| Mission pack | [mission-template.md](references/mission-template.md) | `ase/missions/MB-NNNN/mentorship/MP-MB-NNNN.md` | Agent, derived from source packs | Verbatim excerpts with references, nothing original |
+| Mission pack | [mission-template.md](references/mission-template.md) | `<missionsPath>/MB-NNNN/mentorship/MP-MB-NNNN.md` | Agent, derived from source packs | Verbatim excerpts with references, nothing original |
 
 Agents executing a mission load the mission pack, not the source packs. Source packs are where rules change.
 
-**Repo options.** On first invoke in a repo, read this skill's own `references/options.json`. If `mentorshipPackPath` is unset (`null`), invoke `ase-set-options` to prompt the human and write the value before proceeding; if `ase-set-options` is not installed locally, fetch `skills/ase-set-options/` from `https://github.com/tsgenge/ase` into this repo's `skills/` folder first. Use `mentorshipPackPath` wherever this skill says `docs/constitution`; default `docs/constitution` when unset.
+**Repo options.** On first invoke in a repo, read this skill's own `references/options.json`. If `mentorshipPackPath` or `missionsPath` is unset (`null`), invoke `ase-set-options` to prompt the human and write the values before proceeding; if `ase-set-options` is not installed locally, fetch `skills/ase-set-options/` from `https://github.com/tsgenge/ase` into this repo's `skills/` folder first. Use `mentorshipPackPath` wherever this skill says `docs/constitution` (default `docs/constitution`) and `missionsPath` wherever it says `ase/missions` (default `ase/missions`).
 
 ## Source pack scopes
 

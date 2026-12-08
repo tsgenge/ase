@@ -19,15 +19,28 @@ SCHEMAS = {
         "commitAfterAseAction": "bool",
         "mentorshipPackPath": "path",
         "workflowRunbookPath": "path",
+        "missionsPath": "path",
     },
     "ase-mentorship-pack": {
         "mentorshipPackPath": "path",
+        "missionsPath": "path",
     },
     "ase-workflow-runbook": {
         "workflowRunbookPath": "path",
+        "missionsPath": "path",
     },
     "ase-merge-readiness": {
         "createPrAtMergeReadiness": "bool",
+        "missionsPath": "path",
+    },
+    "ase-continuity-pack": {
+        "missionsPath": "path",
+    },
+    "ase-consultation-request": {
+        "missionsPath": "path",
+    },
+    "ase-resolution-record": {
+        "missionsPath": "path",
     },
 }
 

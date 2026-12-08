@@ -5,11 +5,11 @@ description: Assemble or review a Merge-Readiness Pack — the evidence bundle t
 
 # Merge-Readiness Pack
 
-Template: [template.md](references/template.md). Save to `ase/missions/MB-NNNN/merge-readiness/MRP-NNNN-<slug>.md`, under the mission it belongs to, and link it from the PR description. Put the pack's Summary in the PR body. Allocate `NNNN` repo-wide: search `ase/missions/**/merge-readiness/` for the highest existing `MRP-` number and add one. Do not restart numbering inside a mission folder.
+Template: [template.md](references/template.md). Save to `<missionsPath>/MB-NNNN/merge-readiness/MRP-NNNN-<slug>.md`, under the mission it belongs to, and link it from the PR description. Put the pack's Summary in the PR body. Allocate `NNNN` repo-wide: search `<missionsPath>/**/merge-readiness/` for the highest existing `MRP-` number and add one. Do not restart numbering inside a mission folder.
 
 ## Repo options
 
-On first invoke in a repo, read this skill's own `references/options.json` (the file beside this `SKILL.md`). If `createPrAtMergeReadiness` is unset (`null`), invoke `ase-set-options` to prompt the human and write the value before proceeding; if `ase-set-options` is not installed locally, fetch `skills/ase-set-options/` from `https://github.com/tsgenge/ase` into this repo's `skills/` folder first.
+On first invoke in a repo, read this skill's own `references/options.json` (the file beside this `SKILL.md`). If `createPrAtMergeReadiness` or `missionsPath` is unset (`null`), invoke `ase-set-options` to prompt the human and write the values before proceeding; if `ase-set-options` is not installed locally, fetch `skills/ase-set-options/` from `https://github.com/tsgenge/ase` into this repo's `skills/` folder first. Use `missionsPath` wherever this skill says `ase/missions` (default `ase/missions`).
 
 - `createPrAtMergeReadiness: true` — follow "Raising the PR" and open the PR without waiting to be asked.
 - `createPrAtMergeReadiness: false` — assemble the pack and stop at step 7's pack completion; give the human the branch and the ready-to-paste PR body, and record `pr: pending` until they confirm a PR exists.

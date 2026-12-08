@@ -1,6 +1,6 @@
 ---
 name: ase-mentorship-pack
-description: Create, maintain, and propose updates to Mentorship Packs (Agentic Software Engineering, Ahmed E. Hassan) — reusable human-approved rulebooks that scope agent behavior across the system, a domain, a folder, or a change class, plus the focused mission pack derived from them for one Mission Brief. Use when setting up team norms for agents, codifying how an area is worked, converting AGENTS.md or rules files into packs, drafting a Mission Brief, or proposing a rule after a human corrects agent work.
+description: Create, maintain, and propose updates to Mentorship Packs — reusable human-approved rulebooks that scope agent behavior across the system, a domain, a folder, or a change class, plus the focused mission pack derived from them for one Mission Brief. Use when setting up team norms for agents, codifying how an area is worked, converting AGENTS.md or rules files into packs, drafting a Mission Brief, or proposing a rule after a human corrects agent work.
 ---
 
 # Mentorship Pack

@@ -1,6 +1,6 @@
 ---
 name: ase-consultation-request
-description: Raise a Consultation Request Pack (Agentic Software Engineering, Ahmed E. Hassan), a structured, routable escalation that asks a human or role to decide at a decision boundary. It contains routing metadata, a one-sentence decision statement, options and trade-offs, evidence, blast radius and rollback, and a crisp question. Use when an agent hits a must-escalate decision, a Workflow Runbook escalation trigger, or anything outside the Mission Brief autonomy envelope, or when a human wants a decision framed for someone else.
+description: Raise a Consultation Request Pack, a structured, routable escalation that asks a human or role to decide at a decision boundary. It contains routing metadata, a one-sentence decision statement, options and trade-offs, evidence, blast radius and rollback, and a crisp question. Use when an agent hits a must-escalate decision, a Workflow Runbook escalation trigger, or anything outside the Mission Brief autonomy envelope, or when a human wants a decision framed for someone else.
 ---
 
 # Consultation Request Pack

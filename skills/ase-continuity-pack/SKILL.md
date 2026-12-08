@@ -1,6 +1,6 @@
 ---
 name: ase-continuity-pack
-description: Write, update, or resume from a Continuity Pack (Agentic Software Engineering, Ahmed E. Hassan), the bounded, resumable state of a mission. It covers the current snapshot, decisions and constraints, next steps, dead ends, evidence pointers, and handoff metadata. Use at handoffs, before context compaction, on agent swap, at end of day, when pausing for a consult, or when resuming work on an existing Mission Brief.
+description: Write, update, or resume from a Continuity Pack, the bounded, resumable state of a mission. It covers the current snapshot, decisions and constraints, next steps, dead ends, evidence pointers, and handoff metadata. Use at handoffs, before context compaction, on agent swap, at end of day, when pausing for a consult, or when resuming work on an existing Mission Brief.
 ---
 
 # Continuity Pack

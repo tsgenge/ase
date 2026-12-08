@@ -35,8 +35,8 @@ jobs:
           # Exit 0 = clean, 1 = errors, 2 = warnings only, 3 = usage error.
           # Warnings (exit 2) are tolerated: remaining ones are intentional
           # description-style choices. Errors still fail the job.
-          skill-validator check --emit-annotations skills/ > /tmp/skill-validator.txt
-          code=$?
+          code=0
+          skill-validator check --emit-annotations skills/ > /tmp/skill-validator.txt || code=$?
           cat /tmp/skill-validator.txt
           if [ "$code" -ne 0 ] && [ "$code" -ne 2 ]; then exit "$code"; fi
           skill-validator check -o markdown skills/ \

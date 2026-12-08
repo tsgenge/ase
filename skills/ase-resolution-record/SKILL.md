@@ -7,7 +7,7 @@ description: Record a Resolution Record — the durable version-controlled decis
 
 Template: [template.md](references/template.md). Save to `<missionsPath>/MB-NNNN/resolutions/RR-NNNN-<slug>.md`, under the mission it belongs to. Allocate `NNNN` repo-wide: search `<missionsPath>/**/resolutions/` for the highest existing `RR-` number and add one. Do not restart numbering inside a mission folder.
 
-**Repo options.** On first invoke in a repo, read this skill's own `references/options.json`. If `missionsPath` is unset (`null`), invoke `ase-set-options` to prompt the human and write the value before proceeding; if `ase-set-options` is not installed locally, fetch `skills/ase-set-options/` from `https://github.com/tsgenge/ase` into this repo's `skills/` folder first. Use `missionsPath` wherever this skill says `ase/missions` (default `ase/missions`).
+**Repo options.** This skill runs only inside a mission, so it never prompts for options itself. Read `missionsPath` from this skill's `references/options.json` (written by `ase-set-options` when the mission was set up) and use it wherever this skill says `ase/missions`; default `ase/missions` when unset.
 
 **Repo paths.** Resolve `<mentorshipPackPath>` from this repo's `ase-mentorship-pack` skill `references/options.json` and `<workflowRunbookPath>` from `ase-workflow-runbook`'s; use the defaults (`docs/constitution/`, `docs/runbooks/`) when unset.
 

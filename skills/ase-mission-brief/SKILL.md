@@ -9,7 +9,7 @@ Template: [template.md](references/template.md). Save to `<missionsPath>/MB-NNNN
 
 ## Repo options
 
-On first invoke in a repo, read this skill's own `references/options.json` (the file beside this `SKILL.md`, wherever the skill is installed in the repo). If the file is missing or any of `commitAfterAseAction`, `mentorshipPackPath`, `workflowRunbookPath`, or `missionsPath` is unset (`null`), invoke `ase-set-options` to prompt the human and write the values before proceeding. If `ase-set-options` is not installed locally, fetch it first: download `skills/ase-set-options/` from `https://github.com/tsgenge/ase` into this repo's `skills/` folder, then invoke it.
+On first invoke in a repo, read this skill's own `references/options.json` (the file beside this `SKILL.md`, wherever the skill is installed in the repo), then check the `references/options.json` of every other installed ASE skill that declares options (`ase-mentorship-pack`, `ase-workflow-runbook`, `ase-merge-readiness`, `ase-continuity-pack`, `ase-consultation-request`, `ase-resolution-record`). If any file is missing or any declared option is unset (`null`), invoke `ase-set-options` once to prompt the human and write all values before proceeding — mission-scoped skills (CRP, CP, MRP, RR) never prompt on their own. If `ase-set-options` is not installed locally, fetch it first: download `skills/ase-set-options/` from `https://github.com/tsgenge/ase` into this repo's `skills/` folder, then invoke it.
 
 Once set, apply the options throughout:
 

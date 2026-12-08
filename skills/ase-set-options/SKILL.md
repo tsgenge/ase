@@ -1,6 +1,6 @@
 ---
 name: ase-set-options
-description: Set or update per-repo options for the Agentic Software Engineering skills. It prompts the human for each unset option, one at a time, and writes the answers into each skill's own references/options.json inside the repo's skills folder. Use when any ASE skill finds missing or incomplete options, or when a human wants to change how the ASE skills behave in this repo.
+description: Set or update per-repo options for the Agentic Software Engineering skills. It prompts the human for each unset option, one at a time, and writes the answers into each skill's own references/options.json inside the repo's skills folder. Use when ase-mission-brief, ase-mentorship-pack, or ase-workflow-runbook finds missing or incomplete options, or when a human wants to change how the ASE skills behave in this repo. Mission-scoped skills (continuity-pack, consultation-request, merge-readiness, resolution-record) only read options; they never invoke this skill.
 ---
 
 # Set Options

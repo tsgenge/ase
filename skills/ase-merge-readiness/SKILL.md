@@ -9,9 +9,9 @@ Template: [template.md](references/template.md). Save to `<missionsPath>/MB-NNNN
 
 ## Repo options
 
-On first invoke in a repo, read this skill's own `references/options.json` (the file beside this `SKILL.md`). If `createPrAtMergeReadiness` or `missionsPath` is unset (`null`), invoke `ase-set-options` to prompt the human and write the values before proceeding; if `ase-set-options` is not installed locally, fetch `skills/ase-set-options/` from `https://github.com/tsgenge/ase` into this repo's `skills/` folder first. Use `missionsPath` wherever this skill says `ase/missions` (default `ase/missions`).
+This skill runs only inside a mission, so it never prompts for options itself. Read `createPrAtMergeReadiness` and `missionsPath` from this skill's `references/options.json` (written by `ase-set-options` when the mission was set up). Use `missionsPath` wherever this skill says `ase/missions` (default `ase/missions`).
 
-- `createPrAtMergeReadiness: true` — follow "Raising the PR" and open the PR without waiting to be asked.
+- `createPrAtMergeReadiness: true` — follow "Raising the PR" and open the PR without waiting to be asked. Unset (`null`) behaves as `true`, matching the original always-raise behavior.
 - `createPrAtMergeReadiness: false` — assemble the pack and stop at step 7's pack completion; give the human the branch and the ready-to-paste PR body, and record `pr: pending` until they confirm a PR exists.
 
 ## Raising the PR (agent)

@@ -103,7 +103,7 @@ The skills are auto-invocable. To load them only on explicit request, add `disab
 
 ## Repo options
 
-Each skill can carry per-repo options in `references/options.json` inside its own folder, so options travel with the repo's skill install and stay out of personal skill stores. On first invoke, any skill that declares options checks its own file; if options are unset it invokes `ase-set-options`, which prompts the human one question at a time (hitting return accepts the proposed default) and writes each answer into every declaring skill's `references/options.json` (creating the skill folder with only `references/` if the skill is not installed yet).
+Each skill can carry per-repo options in `references/options.json` inside its own folder, so options travel with the repo's skill install and stay out of personal skill stores. The standalone skills (`ase-mission-brief`, `ase-mentorship-pack`, `ase-workflow-runbook`) check their own file on first invoke — `ase-mission-brief` checks every declaring skill's file — and invoke `ase-set-options` when anything is unset. `ase-set-options` prompts the human one question at a time (hitting return accepts the proposed default) and writes each answer into every declaring skill's `references/options.json` (creating the skill folder with only `references/` if the skill is not installed yet). Mission-scoped skills (`ase-continuity-pack`, `ase-consultation-request`, `ase-merge-readiness`, `ase-resolution-record`) never run without a Mission Brief, so they read their options passively and never prompt.
 
 | Option | Declared by | Effect |
 |---|---|---|

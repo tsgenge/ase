@@ -71,7 +71,7 @@ Do not paste pack sections other than Summary — link to the pack instead. If `
 3. **Build the scope-to-proof map.** Every `AC-n` → check → evidence → status (`pass` | `fail` | `partial` | `not verified`). Do not omit an AC that failed. Each row's acceptance-property cell must restate the brief's AC text (verbatim or faithful condensation) — never the check method alone; the pack must be reviewable without opening the brief.
 4. **Fill the plan ledger.** Compare conceptual plan checkpoints with what was executed. Give every divergence a rationale, plus a Resolution Record if the runbook requires approval for it.
 5. **Fill the remaining sections.** Always fill `[core]`. Fill `[extend]` where the runbook requires it or risk tier is high.
-6. **Set the readiness level** using the runbook definitions (repo runbook as modified by the mission runbook). Any `fail` or unapproved divergence means not merge-ready; say so in the Summary.
+6. **Set the readiness level** using the runbook definitions (repo runbook as modified by the mission runbook). Any `fail` or unapproved divergence means not merge-ready; say so in the Summary. Check the continuity pack for `pending_execution` status; any unfinished work indicates we are not ready to merge. Advise the human, referencing the outstanding work or decisions required.
 7. **Raise the PR** and record its URL in the pack frontmatter (see "Raising the PR" and "PR body").
 
 Summary rules: five lines at most, covering readiness level, AC status counts, open risks, and decisions needed from the reviewer.
@@ -82,8 +82,9 @@ Summary rules: five lines at most, covering readiness level, AC status counts, o
 2. Drill into the verification bundle, plan ledger, and audit trail only as needed. Open the diff for the areas the pack flags or that you doubt.
 3. Decide `accept`, `changes required`, or `reject`. The reviewer's message must name this pack and one of those outcomes. If it does not, ask before recording anything. Record it with `ase-resolution-record`, linking this MRP. If `changes required` leads to code changes, each decision-bearing change needs its own CRP+RR (retrospective packs allowed) before re-review; the agent must not apply review feedback silently.
 4. If the review revealed a reusable lesson, propose a source Mentorship Pack update (not a mission pack edit) or a repo Workflow Runbook gate or trigger through the Resolution Record's roll-back section. Mission-runbook deviations that proved generally useful are promotion candidates for the repo runbook; record them as such in the RR.
-5. **On `accept`:** record the merge judgment with `ase-resolution-record`, linking this MRP — then handle the merge per `mergePrOnAccept`:
-   - `true` — merge the PR yourself: `gh pr merge` on the recorded `pr:` URL, using the merge method the repo allows (merge commit, squash, or rebase). If `gh` is unavailable or the merge fails, stop and hand the merge back to the human.
-   - `false` or unset — do not merge. Tell the human the pack was accepted and the PR is ready; ask them to complete the merge in the repo. Wait for their confirmation (merged PR URL or merge commit) before closing anything.
+5. **On `accept`:** close the mission artifacts — Continuity Pack `status: closed` with the merge reference, Mission Brief `status: done` (see `ase-mission-brief` "Closing a mission"), mission mentorship pack `status: closed`. Do not delete any of them. Do a final commit and push of these artifacts to the remote repository.
+   
+Finally, handle the repo PR merge per `mergePrOnAccept` option:
+- `true` — merge the PR yourself: `gh pr merge` on the recorded `pr:` URL, using the merge method the repo allows (merge commit, squash, or rebase). If `gh` is unavailable or the merge fails, stop and hand the merge back to the human.
+- `false` or unset — do not merge. Tell the human the pack was accepted and the PR is ready; ask them to complete the merge in the repo. Wait for their confirmation (merged PR URL or merge commit) before closing anything.
 
-   **On merge confirmed:** close the mission artifacts — Continuity Pack `status: closed` with the merge reference, Mission Brief `status: done` (see `ase-mission-brief` "Closing a mission"), mission mentorship pack `status: closed`. Do not delete any of them.

@@ -18,13 +18,13 @@ Read [Clusters](./background/Clusters.md) for an overview of the powers of agent
 | Artifact | ID | Authored by | Approved by | Produced when | Skill |
 |---|---|---|---|---|---|
 | Mission Brief | `MB-NNNN` | Human (agent may draft) | Human | Starting a task | [ase-mission-brief](skills/ase-mission-brief/SKILL.md) |
-| Continuity Pack | `CP-MB-NNNN` | Agent, human-defined structure | Mission owner reviews | Reset points: handoff, compaction, agent swap, end of day | [ase-continuity-pack](skills/ase-continuity-pack/SKILL.md) |
 | Mentorship Pack (source) | `MP-<slug>` | Human (agent proposes updates) | Human | Once per repo (cross-cutting), plus per domain, folder, or change class as needed; updated after corrections | [ase-mentorship-pack](skills/ase-mentorship-pack/SKILL.md) |
 | Mentorship Pack (mission) | `MP-MB-NNNN` | Agent, derived from source packs | Human, with the Mission Brief | Drafting a Mission Brief; refreshed when a source pack or the touch set changes | [ase-mentorship-pack](skills/ase-mentorship-pack/SKILL.md) |
 | Workflow Runbook | `WR-<slug>` | Human (agent may propose) | Human | Once per repo / workflow | [ase-workflow-runbook](skills/ase-workflow-runbook/SKILL.md) |
+| Continuity Pack | `CP-MB-NNNN` | Agent, human-defined structure | Mission owner reviews | Reset points: handoff, compaction, agent swap, end of day | [ase-continuity-pack](skills/ase-continuity-pack/SKILL.md) |
 | Consultation Request Pack | `CRP-MB-NNNN-NN` | Agent | Target role decides | Decision boundary or consult trigger hit | [ase-consultation-request](skills/ase-consultation-request/SKILL.md) |
-| Merge-Readiness Pack | `MRP-MB-NNNN` | Agent | Human merge judgment | Delivery | [ase-merge-readiness](skills/ase-merge-readiness/SKILL.md) |
 | Resolution Record | `RR-MB-NNNN-NN` | Agent drafts; risk-tiered human approval | Human | Consult answered or merge review concluded | [ase-resolution-record](skills/ase-resolution-record/SKILL.md) |
+| Merge-Readiness Pack | `MRP-MB-NNNN` | Agent | Human merge judgment | Delivery | [ase-merge-readiness](skills/ase-merge-readiness/SKILL.md) |
 
 Each skill folder holds `SKILL.md` (usage) and `template.md` (schema). Humans can fill templates by hand. Agents use the skills.
 

@@ -1,10 +1,10 @@
 ---
-id: RR-0000
+id: RR-MB-0000-01
 title: <short decision title>
 status: draft            # draft | active | superseded
 risk_tier: medium        # low | medium | high
 triggered_by:            # CRP and/or MRP IDs
-  - CRP-0000
+  - CRP-MB-0000-01
 mission: MB-0000@<version>
 decided_by: <name, role>
 approved_by: <name, role> # required for medium/high
@@ -13,7 +13,7 @@ supersedes: none
 superseded_by: none
 ---
 
-# RR-0000: <title>
+# RR-MB-0000-01: <title>
 
 ## 1. Decision outcome [core]
 

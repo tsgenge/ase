@@ -23,7 +23,7 @@ pending_execution: []     # RR IDs decided but whose consequences are not yet ap
 
 | Decision / constraint | Basis |
 |---|---|
-| | RR-#### / within envelope / discovered |
+| | RR-MB-NNNN-NN / within envelope / discovered |
 
 ## Open questions and next steps [core]
 

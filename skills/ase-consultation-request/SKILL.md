@@ -5,7 +5,7 @@ description: Raise a Consultation Request Pack, a structured, routable escalatio
 
 # Consultation Request Pack
 
-Template: [template.md](references/template.md). Save to `<missionsPath>/MB-NNNN/consults/CRP-NNNN-<slug>.md`, under the mission it belongs to. Allocate `NNNN` repo-wide: search `<missionsPath>/**/consults/` for the highest existing `CRP-` number and add one. Do not restart numbering inside a mission folder.
+Template: [template.md](references/template.md). Save to `<missionsPath>/MB-NNNN/consults/CRP-MB-NNNN-NN-<slug>.md`, under the mission it belongs to. The ID embeds the mission number, so consults in different missions never collide. Allocate `NN` within the mission only: search `<missionsPath>/MB-NNNN/consults/` for the highest existing `CRP-MB-NNNN-` sequence and add one, starting at `01`.
 
 **Repo options.** This skill runs only inside a mission, so it never prompts for options itself. Read `missionsPath` from this skill's `references/options.json` (written by `ase-set-options` when the mission was set up) and use it wherever this skill says `ase/missions`; default `ase/missions` when unset.
 
@@ -38,13 +38,13 @@ Do not raise one for decisions inside the envelope. Make those decisions and not
 
 ## After the decision
 
-The human's answer must name this pack and the option or outcome. A question, a new constraint, or an unclear choice is not a decision: ask, or set `status: answered`, add the reply under **Follow-up**, and revise the pack. Use `ase-resolution-record` only after the decision is explicit. Then set this pack to `status: resolved` and `resolution: RR-NNNN`.
+The human's answer must name this pack and the option or outcome. A question, a new constraint, or an unclear choice is not a decision: ask, or set `status: answered`, add the reply under **Follow-up**, and revise the pack. Use `ase-resolution-record` only after the decision is explicit. Then set this pack to `status: resolved` and `resolution:` to the new RR's full ID (for example `RR-MB-0001-01`).
 
-Resolving the pack closes the **decision loop** only — it does not execute the decision. The Resolution Record must leave the Continuity Pack's `pending_execution` set (and `Execute RR-NNNN` as a next action) unless the human explicitly directed immediate execution. A separate agent resuming from the pack should find the remaining work there.
+Resolving the pack closes the **decision loop** only — it does not execute the decision. The Resolution Record must leave the Continuity Pack's `pending_execution` set (and `Execute <RR ID>` as a next action) unless the human explicitly directed immediate execution. A separate agent resuming from the pack should find the remaining work there.
 
 ## Retrospective packs
 
-When a decision boundary is discovered *after* the decision was already made (post-implementation review, PR comments, verbal direction), you may still raise a pack: set `status: resolved`, `resolution: RR-NNNN` at creation, note "raised retrospectively" under **Follow-up**, and set `created` to the date the boundary was identified. The pack exists to make the decision auditable and routable — do not skip it because the decision already happened.
+When a decision boundary is discovered *after* the decision was already made (post-implementation review, PR comments, verbal direction), you may still raise a pack: set `status: resolved`, `resolution:` to the RR's full ID at creation, note "raised retrospectively" under **Follow-up**, and set `created` to the date the boundary was identified. The pack exists to make the decision auditable and routable — do not skip it because the decision already happened.
 
 ## Example (abridged)
 

@@ -22,9 +22,9 @@ Read [Clusters](./background/Clusters.md) for an overview of the powers of agent
 | Mentorship Pack (source) | `MP-<slug>` | Human (agent proposes updates) | Human | Once per repo (cross-cutting), plus per domain, folder, or change class as needed; updated after corrections | [ase-mentorship-pack](skills/ase-mentorship-pack/SKILL.md) |
 | Mentorship Pack (mission) | `MP-MB-NNNN` | Agent, derived from source packs | Human, with the Mission Brief | Drafting a Mission Brief; refreshed when a source pack or the touch set changes | [ase-mentorship-pack](skills/ase-mentorship-pack/SKILL.md) |
 | Workflow Runbook | `WR-<slug>` | Human (agent may propose) | Human | Once per repo / workflow | [ase-workflow-runbook](skills/ase-workflow-runbook/SKILL.md) |
-| Consultation Request Pack | `CRP-NNNN` | Agent | Target role decides | Decision boundary or consult trigger hit | [ase-consultation-request](skills/ase-consultation-request/SKILL.md) |
-| Merge-Readiness Pack | `MRP-NNNN` | Agent | Human merge judgment | Delivery | [ase-merge-readiness](skills/ase-merge-readiness/SKILL.md) |
-| Resolution Record | `RR-NNNN` | Agent drafts; risk-tiered human approval | Human | Consult answered or merge review concluded | [ase-resolution-record](skills/ase-resolution-record/SKILL.md) |
+| Consultation Request Pack | `CRP-MB-NNNN-NN` | Agent | Target role decides | Decision boundary or consult trigger hit | [ase-consultation-request](skills/ase-consultation-request/SKILL.md) |
+| Merge-Readiness Pack | `MRP-MB-NNNN` | Agent | Human merge judgment | Delivery | [ase-merge-readiness](skills/ase-merge-readiness/SKILL.md) |
+| Resolution Record | `RR-MB-NNNN-NN` | Agent drafts; risk-tiered human approval | Human | Consult answered or merge review concluded | [ase-resolution-record](skills/ase-resolution-record/SKILL.md) |
 
 Each skill folder holds `SKILL.md` (usage) and `template.md` (schema). Humans can fill templates by hand. Agents use the skills.
 
@@ -41,9 +41,12 @@ flowchart LR
   X <-->|reset points| CP[Continuity Pack]
   X -->|boundary hit| CRP[Consultation Request Pack]
   CRP -->|human decides| RR[Resolution Record]
-  RR -->|unblocks| X
+  RR -->|STOP: pending_execution| CP
+  CP -->|resume: Execute RR| X
   X -->|delivery| MRP[Merge-Readiness Pack]
   MRP -->|merge judgment| RR
+  RR -.->|changes required| X
+  RR -.->|accept + merge| CLS([Mission closed<br/>MB done · CP closed · MP-MB closed])
   RR -.->|roll-back| MP
   RR -.->|roll-back| WR
   RR -.->|roll-back| MB
@@ -51,10 +54,11 @@ flowchart LR
 
 1. **Once per repo/team:** author a cross-cutting Mentorship Pack and one Workflow Runbook. Add domain, folder, or change-class Mentorship Packs as areas need their own rules.
 2. **Per task:** write a Mission Brief. While drafting it, form the mission's focused Mentorship Pack from the source packs its touch set needs. If mission specific workflow runbooks are needed, create them from the core runbook. Get all approved together.
-3. **During execution:** the agent updates the Continuity Pack at reset points and raises a Consultation Request Pack at decision boundaries. Each decision is closed with a Resolution Record.
-4. **At review:** the engineer looks at output locally or in remote branch. Adhoc judgements and decisions are raised as retrospective consultation packs and resolution records.
+3. **During execution:** the agent updates the Continuity Pack at reset points and raises a Consultation Request Pack at decision boundaries. Each decision is closed with a Resolution Record — then the agent **stops**. A resolution records a decision; it does not authorize executing it. The record's consequences wait in the Continuity Pack's `pending_execution` until a separate instruction resumes the work (`Execute RR-…`).
+4. **At review:** the engineer looks at output locally or in remote branch. Adhoc judgements and decisions are raised as retrospective consultation packs and resolution records; the same stop rule applies.
 5. **At delivery:** the agent assembles a Merge-Readiness Pack and the optional PR.
-6. **Roll-back:** each Resolution Record either updates a source Mentorship Pack, the Workflow Runbook, or Mission Brief templates, or states "none". Mission packs are refreshed from the updated source; they are never the target of a roll-back.
+6. **On `accept` + merge:** the mission closes — Mission Brief `status: done`, Continuity Pack `status: closed`, mission Mentorship Pack `status: closed`. All artifacts are kept as the audit trail.
+7. **Roll-back:** each Resolution Record either updates a source Mentorship Pack, the Workflow Runbook, or Mission Brief templates, or states "none". Mission packs are refreshed from the updated source; they are never the target of a roll-back.
 
 ## Mentorship at scale
 
@@ -80,7 +84,7 @@ Corrections flow to the source rule through its reference, are approved there, a
 | Define the delivery process | "Use ase-workflow-runbook to draft a runbook for this repo." |
 | Start a task | "Use ase-mission-brief to draft a Mission Brief for: <goal>." |
 | Hand off / pause | "Update the Continuity Pack for MB-0003." |
-| Answer a consult | "Decision on CRP-0007: option B. Record it." |
+| Answer a consult | "Decision on CRP-MB-0003-01: option B. Record it." |
 | Review delivered work | "Assemble the Merge-Readiness Pack for MB-0003." |
 | Turn a correction into a norm | "Propose a Mentorship Pack update from my review comments." |
 
@@ -112,6 +116,7 @@ Each skill can carry per-repo options in `references/options.json` inside its ow
 | `workflowRunbookPath` | `ase-mission-brief`, `ase-workflow-runbook` | Repo-relative path to repo Workflow Runbooks (default `docs/runbooks`) |
 | `missionsPath` | all artifact skills | Repo-relative root for `MB-NNNN/` mission folders (default `ase/missions`) |
 | `createPrAtMergeReadiness` | `ase-merge-readiness` | Open the PR automatically at merge readiness |
+| `mergePrOnAccept` | `ase-merge-readiness` | Merge the PR automatically when the MRP is accepted (default: human merges) |
 
 `ase-resolution-record` resolves the two pack/runbook paths from the `ase-mentorship-pack` and `ase-workflow-runbook` files.
 
@@ -128,14 +133,14 @@ ase/
       MB-NNNN-<slug>.md
       mentorship/                      MP-MB-NNNN.md (derived from ase/mentorship/)
       continuity/                      CP-MB-NNNN.md
-      consults/                        CRP-NNNN-<slug>.md
-      resolutions/                     RR-NNNN-<slug>.md
-      merge-readiness/                 MRP-NNNN-<slug>.md
+      consults/                        CRP-MB-NNNN-NN-<slug>.md
+      resolutions/                     RR-MB-NNNN-NN-<slug>.md
+      merge-readiness/                 MRP-MB-NNNN-<slug>.md
 ```
 
 Source Mentorship Packs and Workflow Runbooks stay at the top level: they are repo-wide, not bounded by one mission. Everything else, including the mission's focused Mentorship Pack, lives under the mission it belongs to.
 
-- **IDs:** numbered artifacts (`MB`, `CRP`, `MRP`, `RR`; a Continuity Pack uses its mission's number) are unique **repo-wide**, not per mission folder. Before allocating, search `ase/missions/**` for the highest existing number of that prefix and add one. Named artifacts (`MP`, `WR`) use a stable slug. Two branches started together can pick the same number; that collision is independent of folder layout. Resolve it on merge by renumbering the later pack and updating every link to it.
+- **IDs:** `MB-NNNN` is unique **repo-wide**: before allocating, search `ase/missions/` for the highest existing `MB-` number and add one. Mission-scoped packs embed the mission number in the ID — `CRP-MB-NNNN-NN`, `RR-MB-NNNN-NN`, `MRP-MB-NNNN` — so they are unique by construction and are allocated by searching only that mission's folder (`NN` is a per-mission sequence starting at `01`; `MRP` is one per mission and takes no sequence). A Continuity Pack, mission Mentorship Pack, and mission runbook use their mission's number (`CP-MB-NNNN`, `MP-MB-NNNN`, `WR-MB-NNNN`). Named artifacts (`MP-<slug>`, `WR-<slug>`) are repo-level and use a stable slug. Two branches started together can still pick the same `MB` number or the same sequence inside one mission; resolve on merge by renumbering the later pack and updating every link to it.
 - **Frontmatter:** YAML. It carries ID, version, status, owner, and links, and is what makes packs routable.
 - **References:** use `ID@version` for governing artifacts (`MP-backend@3`) and relative paths for files. Cite a Mentorship rule as `MP-backend@3#R-7` and a section as `MP-backend@3§2`. Rule IDs are stable across versions.
 - **Versions:** integer, bumped on every approved change. Git history is the revision log; the in-file version table records meaning.

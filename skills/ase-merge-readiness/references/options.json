@@ -1,4 +1,5 @@
 {
   "createPrAtMergeReadiness": null,
+  "mergePrOnAccept": null,
   "missionsPath": null
 }

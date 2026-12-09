@@ -1,5 +1,5 @@
 ---
-id: CRP-0000
+id: CRP-MB-0000-01
 title: <short decision title>
 status: open             # open | answered | resolved | withdrawn
 owner: <agent/session or human raising it>
@@ -13,7 +13,7 @@ resolution: none         # RR ID once resolved
 created: <YYYY-MM-DD>
 ---
 
-# CRP-0000: <title>
+# CRP-MB-0000-01: <title>
 
 ## Decision statement
 

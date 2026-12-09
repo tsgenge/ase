@@ -1,10 +1,10 @@
 ---
-id: RR-0001
+id: RR-MB-0001-01
 title: Store relevance_score with flagged backfill
 status: active
 risk_tier: medium
 triggered_by:
-  - CRP-0001
+  - CRP-MB-0001-01
 mission: MB-0001@1
 decided_by: Alex, tech lead
 approved_by: Alex, tech lead
@@ -13,12 +13,12 @@ supersedes: none
 superseded_by: none
 ---
 
-# RR-0001: Store relevance_score with flagged backfill
+# RR-MB-0001-01: Store relevance_score with flagged backfill
 
 ## 1. Decision outcome [core]
 
 - **Decision:** Add a stored `relevance_score` with a phased rollout, a backfill behind a feature flag, and dual-read for one release.
-- **Approved option:** Option A from CRP-0001.
+- **Approved option:** Option A from CRP-MB-0001-01.
 - **Scope of approval:** The catalog items table and the list query for `sort=relevance`. This does not approve changing the default sort, changing product weights, or enabling the backfill flag in production.
 
 ## 2. Rationale and trade-offs [core]
@@ -40,12 +40,12 @@ superseded_by: none
 |---|---|---|---|
 | Alex | Tech lead, decision-maker | medium | 2026-10-29 |
 
-Accepted with "Accept RR-0001. Set status active." The record was `draft` until that sentence.
+Accepted with "Accept RR-MB-0001-01. Set status active." The record was `draft` until that sentence.
 
 ## 5. Linked artifacts and evidence [core]
 
-- **Triggering pack(s):** CRP-0001
-- **Evidence relied on:** CRP-0001 evidence bundle. Probes under `bench/mb-0001/`.
+- **Triggering pack(s):** CRP-MB-0001-01
+- **Evidence relied on:** CRP-MB-0001-01 evidence bundle. Probes under `bench/mb-0001/`.
 - **Tool outputs:** `scripts/bench/catalog-list.sh` against the staging snapshot.
 
 ## 6. Roll-back into the system [core]
@@ -60,4 +60,4 @@ Accepted with "Accept RR-0001. Set status active." The record was `draft` until 
 
 - **Supersedes:** none
 - **Superseded by:** none
-- **Notes:** Still in force after merge. RR-0002 accepts the delivery; it does not replace this schema decision.
+- **Notes:** Still in force after merge. RR-MB-0001-02 accepts the delivery; it does not replace this schema decision.

@@ -32,7 +32,7 @@ Agent rewrites (not appends):
 | Section | Content (abridged) |
 |---|---|
 | Current snapshot | Branch `mb-0001/relevance-impl`; Stream 1 merged; Stream 2 adds `sort=relevance` parsing — tests red on tie-breaking; dual-read flag default off |
-| Decisions | RR-0001 schema path; within-envelope: B-tree on `(relevance_score, id)` for stable ties |
+| Decisions | RR-MB-0001-01 schema path; within-envelope: B-tree on `(relevance_score, id)` for stable ties |
 | Next steps | 1) Fix tie-break test fixture 2) Finish contract tests for default sort unchanged 3) Only then start Stream 3 backfill job |
 | Dead ends | On-read compute without cache (bench fail); sorting in app memory (rejected — cardinality) |
 | Evidence pointers | `tmp/bench-bets/`, CI run URL, failing test name |
@@ -57,7 +57,7 @@ Agent:
 3. Notes any drift under Current snapshot (e.g. Sam pushed one more commit).
 4. Starts at **Next steps** — fixes tie-break, continues Stream 2.
 
-No new Mission Brief. No re-discovery of why schema was chosen — RR-0001 and Continuity carry that.
+No new Mission Brief. No re-discovery of why schema was chosen — RR-MB-0001-01 and Continuity carry that.
 
 **Paradox interrupt:** Learning (session amnesia) → Continuity Pack + Resolution Records as engineered memory.
 
@@ -106,7 +106,7 @@ Agent reproduces, tries composite index `(vendor_id, relevance_score, id)` vs re
 
 If the "easy" fix is changing score weights:
 
-Agent raises `CRP-0002` (`trigger: MB-0002 envelope: score formula`), Continuity `pending_consult`, three-line notify to Alex. Alex rejects weight changes during incident → `RR-0003` (`MUST NOT` retune relevance in hotfix missions; `SHOULD` open a follow-up MB). Brief stays on index path.
+Agent raises `CRP-MB-0002-01` (`trigger: MB-0002 envelope: score formula`), Continuity `pending_consult`, three-line notify to Alex. Alex rejects weight changes during incident → `RR-MB-0002-01` (`MUST NOT` retune relevance in hotfix missions; `SHOULD` open a follow-up MB). Brief stays on index path. Recording the RR ends the turn — the agent stops with `pending_execution` set on the Continuity Pack, and the index path resumes on the next instruction.
 
 If the index fix stays in envelope, skip CRP; note decision in Continuity as `within envelope`.
 
@@ -118,17 +118,17 @@ Riley:
 
 > Assemble MRP for MB-0002. Include explain plans before/after and canary plan.
 
-Agent produces `MRP-0002` with scope-to-proof, verification commands actually run, rollout/canary, and link to incident ticket. PR is small; Alex reviews Summary + explain diff, not the whole repo history.
+Agent produces `MRP-MB-0002` with scope-to-proof, verification commands actually run, rollout/canary, and link to incident ticket. PR is small; Alex reviews Summary + explain diff, not the whole repo history.
 
 Alex:
 
-> Accept MRP-0002. Record the merge judgment. Mentorship roll-back: add an invariant that combined filter+relevance queries need an explicit query-plan acceptance property on ranking missions.
+> Accept MRP-MB-0002. Record the merge judgment. Mentorship roll-back: add an invariant that combined filter+relevance queries need an explicit query-plan acceptance property on ranking missions.
 
 ### Step B5 — Resolution and governance roll-back
 
 **Skills:** `ase-resolution-record`, then approved `ase-mentorship-pack` / `ase-workflow-runbook` edits
 
-Agent drafts `RR-0004-merge-mb-0002.md`:
+Agent drafts `RR-MB-0002-02-merge-mb-0002.md`:
 
 | Roll-back target | Proposal |
 |---|---|
@@ -136,7 +136,7 @@ Agent drafts `RR-0004-merge-mb-0002.md`:
 | Workflow Runbook | Add brief completeness reminder or `C-n` doc check: ranking missions list filter combinations under validation plan. |
 | Mission Brief (template / future) | Example AC snippet for EXPLAIN budgets. |
 
-Alex approves Mentorship `@3` and a small WR `@3` note. Incident closed with packs, not only a Slack "we added an index."
+Alex approves Mentorship `@3` and a small WR `@3` note. The human merges the PR (default; `mergePrOnAccept: true` would let the agent run `gh pr merge`). On `accept` + merge, MB-0002's artifacts close with it — brief `status: done`, Continuity Pack and mission pack `status: closed`. Incident closed with packs, not only a Slack "we added an index."
 
 ---
 
@@ -148,8 +148,8 @@ Alex approves Mentorship `@3` and a small WR `@3` note. Incident closed with pac
 | Resume | Incoming human → Agent | `ase-continuity-pack` | Snapshot verified vs reality | Next steps started; dead ends skipped |
 | Hotfix brief | Human → Agent → Approver | `ase-mission-brief` | MB approved, tight envelope | Execution allowed |
 | Boundary hit | Agent | `ase-consultation-request` | CRP open + Continuity pending | Decision-maker has one question |
-| Decision | Human → Agent | `ase-resolution-record` | RR active; CRP/MB/CP updated | Work unblocked or deferred |
-| Deliver | Agent → Reviewer | `ase-merge-readiness` | MRP + PR Summary | Accept / changes / reject recorded |
+| Decision | Human → Agent | `ase-resolution-record` | RR active; CRP/MB/CP updated; `pending_execution` set | Work unblocked or deferred; agent stopped |
+| Deliver | Agent → Reviewer | `ase-merge-readiness` | MRP + PR Summary | Accept / changes / reject recorded; on accept+merge MB/CP/MP-MB closed |
 | Learn | Reviewer → Agent → Approver | RR roll-back + MP/WR | Version bumps | Class of failure addressed |
 
 ---
@@ -159,7 +159,7 @@ Alex approves Mentorship `@3` and a small WR `@3` note. Incident closed with pac
 **Human mailbox during handoff**
 
 - Continuity Pack at handoff (Riley confirms owner/next steps).
-- Later: MRP-0002, any CRP, RR approvals, Mentorship update proposal.
+- Later: MRP-MB-0002, any CRP, RR approvals, Mentorship update proposal.
 
 **Agent mailbox during resume / hotfix**
 
@@ -179,7 +179,7 @@ flowchart LR
   end
   subgraph incident [Later incident]
     MB2[MB-0002 hotfix brief]
-    MRP2[MRP-0002]
+    MRP2[MRP-MB-0002]
     RR[RR + MP/WR bump]
     MB2 --> MRP2 --> RR
   end

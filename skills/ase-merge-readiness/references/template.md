@@ -1,5 +1,5 @@
 ---
-id: MRP-0000
+id: MRP-MB-0000
 title: <short title>
 mission: MB-0000@<version>
 runbook: WR-<slug>@<version>
@@ -15,7 +15,7 @@ created: <YYYY-MM-DD>
 review_outcome: pending  # pending | accepted | changes-required | rejected (RR ID once recorded)
 ---
 
-# MRP-0000: <title>
+# MRP-MB-0000: <title>
 
 ## Summary [core]
 

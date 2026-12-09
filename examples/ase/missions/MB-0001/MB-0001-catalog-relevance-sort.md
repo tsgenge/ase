@@ -13,8 +13,8 @@ mentorship_packs:
 runbook: WR-catalog-default@2
 continuity_pack: ase/missions/MB-0001/continuity/CP-MB-0001.md
 resolutions:
-  - RR-0001
-  - RR-0002
+  - RR-MB-0001-01
+  - RR-MB-0001-02
 created: 2026-10-28
 ---
 
@@ -61,12 +61,12 @@ created: 2026-10-28
 - **Mentorship rules relied on:** `MP-catalog-general@2#R-2` (schema escalation), `#R-3` (default sort), `#R-5` (latency probe).
 - **Workflow Runbook entry point:** `WR-catalog-default@2` entry gate, then S-1.
 - **Examples to follow:** None at the time this brief was approved. This mission is the example.
-- **Data model notes:** `items.created_at`, `items.purchase_count`. Version 2 adds `items.relevance_score`, written by dual-read and the flagged backfill. See RR-0001.
+- **Data model notes:** `items.created_at`, `items.purchase_count`. Version 2 adds `items.relevance_score`, written by dual-read and the flagged backfill. See RR-MB-0001-01.
 - **Resuming from:** `ase/missions/MB-0001/continuity/CP-MB-0001.md`
 
 ## 5. Implementation guidance [extend]
 
-- **Preferred patterns:** Feature flag for the backfill. Dual-read for one release. B-tree supporting stable ties, chosen inside the envelope after RR-0001.
+- **Preferred patterns:** Feature flag for the backfill. Dual-read for one release. B-tree supporting stable ties, chosen inside the envelope after RR-MB-0001-01.
 - **Areas to avoid:** Computing relevance only on read. Materialized views refreshed out of band. Sorting the full list in application memory.
 - **Do-not-touch APIs:** Billing. The omitted-`sort` response.
 - **Compatibility constraints:** `sort=relevance` is optional. Unknown `sort` values keep today's error behavior.
@@ -93,7 +93,7 @@ created: 2026-10-28
 - **Forbidden actions:** Breaking the omitted-`sort` contract. Touching billing. Enabling relevance as the default sort. Retuning weights during implementation.
 - **Stop conditions:** Staging p95 over budget. A migration that cannot dry-run. Any `T-n` condition.
 - **Consult triggers:** `WR-catalog-default` T-1, T-2, T-5.
-- **Acceptable risk thresholds:** Medium. Additive column behind a flag is in bounds only after RR-0001. A locking migration is not.
+- **Acceptable risk thresholds:** Medium. Additive column behind a flag is in bounds only after RR-MB-0001-01. A locking migration is not.
 
 ## 8. Version management [extend]
 
@@ -102,4 +102,4 @@ Clarifications land as deltas linked to a Resolution Record. This file is the ro
 | Version | Date | Change | Resolution Record |
 |---|---|---|---|
 | 1 | 2026-10-28 | Initial brief. Relevance v1 defined as recency plus purchase count. Schema left undecided pending a probe. | — |
-| 2 | 2026-10-29 | Stored `relevance_score`, phased backfill behind a flag, dual-read for one release. AC-4 added. Status set to `done` on 2026-11-02 without a further version bump. | RR-0001 |
+| 2 | 2026-10-29 | Stored `relevance_score`, phased backfill behind a flag, dual-read for one release. AC-4 added. Status set to `done` on 2026-11-02 without a further version bump. | RR-MB-0001-01 |

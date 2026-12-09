@@ -1,10 +1,10 @@
 ---
-id: RR-0002
+id: RR-MB-0001-02
 title: Accept merge of catalog relevance sort
 status: active
 risk_tier: medium
 triggered_by:
-  - MRP-0001
+  - MRP-MB-0001
 mission: MB-0001@2
 decided_by: Alex, tech lead
 approved_by: Alex, tech lead
@@ -13,17 +13,17 @@ supersedes: none
 superseded_by: none
 ---
 
-# RR-0002: Accept merge of catalog relevance sort
+# RR-MB-0001-02: Accept merge of catalog relevance sort
 
 ## 1. Decision outcome [core]
 
-- **Decision:** Accept the merge of MB-0001 under the dual-read constraint already recorded in RR-0001.
+- **Decision:** Accept the merge of MB-0001 under the dual-read constraint already recorded in RR-MB-0001-01.
 - **Approved option:** accept
-- **Scope of approval:** The change set covered by MRP-0001, including the contract test added after review. This does not approve enabling the backfill flag in production or removing dual-read.
+- **Scope of approval:** The change set covered by MRP-MB-0001, including the contract test added after review. This does not approve enabling the backfill flag in production or removing dual-read.
 
 ## 2. Rationale and trade-offs [core]
 
-- **Why chosen:** AC-1 through AC-5 are `pass`. The schema path matches RR-0001. The missing tie-break contract test was added before accept.
+- **Why chosen:** AC-1 through AC-5 are `pass`. The schema path matches RR-MB-0001-01. The missing tie-break contract test was added before accept.
 - **Key trade-offs accepted:** Integration-ready still depends on exercising the backfill flag on staging. That is rollout work, not a reason to reject the merge.
 - **Rejected and why:** Rejecting the merge was not proposed. A second round of review was not required after the contract test landed and the verification bundle was updated.
 
@@ -39,12 +39,12 @@ superseded_by: none
 |---|---|---|---|
 | Alex | Tech lead, merge judgment | medium | 2026-11-02 |
 
-Alex: "Accept MRP-0001 with the dual-read constraint from RR-0001. Record merge judgment."
+Alex: "Accept MRP-MB-0001 with the dual-read constraint from RR-MB-0001-01. Record merge judgment."
 
 ## 5. Linked artifacts and evidence [core]
 
-- **Triggering pack(s):** MRP-0001. Also relies on RR-0001.
-- **Evidence relied on:** MRP-0001 scope-to-proof map and verification bundle, including the tie-break contract test added during review.
+- **Triggering pack(s):** MRP-MB-0001. Also relies on RR-MB-0001-01.
+- **Evidence relied on:** MRP-MB-0001 scope-to-proof map and verification bundle, including the tie-break contract test added during review.
 - **Tool outputs:** CI for C-1 through C-5. `bench/mb-0001/final-p95.txt`.
 
 ## 6. Roll-back into the system [core]
@@ -59,4 +59,4 @@ Alex: "Accept MRP-0001 with the dual-read constraint from RR-0001. Record merge 
 
 - **Supersedes:** none
 - **Superseded by:** none
-- **Notes:** Does not supersede RR-0001. Both stay `active`.
+- **Notes:** Does not supersede RR-MB-0001-01. Both stay `active`.

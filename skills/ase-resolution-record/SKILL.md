@@ -7,7 +7,7 @@ description: Record a Resolution Record — the durable version-controlled decis
 
 Template: [template.md](references/template.md). Save to `<missionsPath>/MB-NNNN/resolutions/RR-MB-NNNN-NN-<slug>.md`, under the mission it belongs to. The ID embeds the mission number, so records in different missions never collide. Allocate `NN` within the mission only: search `<missionsPath>/MB-NNNN/resolutions/` for the highest existing `RR-MB-NNNN-` sequence and add one, starting at `01`.
 
-**Repo options.** This skill runs only inside a mission, so it never prompts for options itself. Read `missionsPath` from this skill's `references/options.json` (written by `ase-set-options` when the mission was set up) and use it wherever this skill says `ase/missions`; default `ase/missions` when unset.
+**Repo options.** This skill runs only inside a mission, so it never prompts for options itself. Read `missionsPath` and `commitAfterAseAction` from this skill's `references/options.json` (written by `ase-set-options` when the mission was set up) and use `missionsPath` wherever this skill says `ase/missions`; default `ase/missions` when unset. When `commitAfterAseAction` is `true`, commit each record write and loop-closure update with a message naming the artifact; when `false` or unset, leave changes uncommitted.
 
 **Repo paths.** Resolve `<mentorshipPackPath>` from this repo's `ase-mentorship-pack` skill `references/options.json` and `<workflowRunbookPath>` from `ase-workflow-runbook`'s; use the defaults (`docs/constitution/`, `docs/runbooks/`) when unset.
 

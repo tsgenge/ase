@@ -7,7 +7,7 @@ description: Raise a Consultation Request Pack, a structured, routable escalatio
 
 Template: [template.md](references/template.md). Save to `<missionsPath>/MB-NNNN/consults/CRP-MB-NNNN-NN-<slug>.md`, under the mission it belongs to. The ID embeds the mission number, so consults in different missions never collide. Allocate `NN` within the mission only: search `<missionsPath>/MB-NNNN/consults/` for the highest existing `CRP-MB-NNNN-` sequence and add one, starting at `01`.
 
-**Repo options.** This skill runs only inside a mission, so it never prompts for options itself. Read `missionsPath` from this skill's `references/options.json` (written by `ase-set-options` when the mission was set up) and use it wherever this skill says `ase/missions`; default `ase/missions` when unset.
+**Repo options.** This skill runs only inside a mission, so it never prompts for options itself. Read `missionsPath` and `commitAfterAseAction` from this skill's `references/options.json` (written by `ase-set-options` when the mission was set up) and use `missionsPath` wherever this skill says `ase/missions`; default `ase/missions` when unset. When `commitAfterAseAction` is `true`, commit each pack create, update, or resolution with a message naming the artifact; when `false` or unset, leave changes uncommitted.
 
 ## When to raise one
 

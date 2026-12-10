@@ -1,5 +1,5 @@
 ---
-id: WR-<slug>
+id: WR-<slug>            # repo runbooks; mission runbooks use WR-MB-NNNN (id = filename stem)
 title: <workflow name>
 version: 1
 status: draft            # draft | active | deprecated
@@ -31,7 +31,7 @@ risk_tiers:              # definitions used by Mission Briefs and packs
 
 ## 1. Entry gate [core]
 
-- [ ] Mission Brief approved (`status: approved|active`)
+- [ ] Mission Brief active (`status: active`)
 - [ ] Mission mentorship pack loaded, and its `sources` versions match the current source packs (refresh if not)
 - [ ] Resolution Records listed on the brief loaded
 - [ ] Continuity Pack read (if resuming)

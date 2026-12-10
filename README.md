@@ -44,21 +44,21 @@ flowchart LR
   RR -->|STOP: pending_execution| CP
   CP -->|resume: Execute RR| X
   X -->|delivery| MRP[Merge-Readiness Pack]
-  MRP -->|STOP: approved| CLS
+  MRP -->|STOP: accept| CLS
   MRP -->|STOP: changes required | CRP
   RR -.->|changes required| X
-  RR -.->|accept + merge| CLS([Mission closed<br/>MB done · CP closed · MP-MB closed])
+  RR -.->|accept| CLS([Mission closed<br/>MB done · CP closed · MP-MB closed])
   RR -.->|roll-back| MP
   RR -.->|roll-back| WR
   RR -.->|roll-back| MB
 ```
 
 1. **Once per repo/team:** author a cross-cutting Mentorship Pack and one Workflow Runbook. Add domain, folder, or change-class Mentorship Packs as areas need their own rules.
-2. **Per task:** write a Mission Brief. While drafting it, form the mission's focused Mentorship Pack from the source packs its touch set needs. If mission specific workflow runbooks are needed, create them from the core runbook. Get all approved together.
+2. **Per task:** write a Mission Brief. While drafting it, form the mission's focused Mentorship Pack from the source packs its touch set needs. If mission specific workflow runbooks are needed, create them from the core runbook. Get all approved together. `approved` means cleared but held; execution begins only when the human orders it, which flips the brief to `active`.
 3. **During execution:** the agent updates the Continuity Pack at reset points and raises a Consultation Request Pack at decision boundaries. Each decision is closed with a Resolution Record — then the agent **stops**. A resolution records a decision; it does not authorize executing it. The record's consequences wait in the Continuity Pack's `pending_execution` until a separate instruction resumes the work (`Execute RR-…`).
 4. **At review:** the engineer looks at output locally or in remote branch. Adhoc judgements and decisions are raised as retrospective consultation packs and resolution records; the same stop rule applies.
 5. **At delivery:** the agent assembles a Merge-Readiness Pack and the optional PR.
-6. **On `accept` + merge:** the mission closes — Mission Brief `status: done`, Continuity Pack `status: closed`, mission Mentorship Pack `status: closed`. All artifacts are kept as the audit trail.
+6. **On `accept`:** the mission closes — Mission Brief `status: done`, Continuity Pack `status: closed`, mission Mentorship Pack `status: closed`. All artifacts are kept as the audit trail. Merging the PR is a repo-level step and does not gate mission close; one branch may carry several missions.
 7. **Roll-back:** each Resolution Record either updates a source Mentorship Pack, the Workflow Runbook, or Mission Brief templates, or states "none". Mission packs are refreshed from the updated source; they are never the target of a roll-back.
 
 ## Example Lifecycle
@@ -76,14 +76,14 @@ flowchart LR
 | 10 | Agent | Assemble Merge-Readiness Pack | |
 | 11 | Human | Judge Merge-Readiness Pack | |
 | 11 | Human | | Reject MRP, raise points, return to 7 |
-| 12 | Human | Accept and merge | |
+| 12 | Human | Accept MRP (agent closes mission artifacts; merge per repo policy) | |
 | 13 | Agent | Close mission | |
 
 ## Mentorship at scale
 
 Loading every rule for a large system into each mission is expensive and dilutes attention. Mentorship is split in two:
 
-- **Source packs** (`ase/mentorship/`) are canonical and human-approved. One `cross-cutting` pack holds system-wide rules and governance. `domain`, `folder`, and `change-class` packs hold rules that only matter when that area or kind of change is in play. Each pack's frontmatter (`scope`, `applies_to`, `summary`) is enough to decide relevance without reading its body. Mission specific packs are created as needed.
+- **Source packs** (`docs/constitution/`) are canonical and human-approved. One `cross-cutting` pack holds system-wide rules and governance. `domain`, `folder`, and `change-class` packs hold rules that only matter when that area or kind of change is in play. Each pack's frontmatter (`scope`, `applies_to`, `summary`) is enough to decide relevance without reading its body. Mission specific packs are created as needed.
 - **Mission packs** (`ase/missions/MB-NNNN/mentorship/MP-MB-NNNN.md`) are what the agent loads during execution. They copy only the rules and sections that bind the mission, verbatim, each with a reference back to its source (`MP-<slug>@<v>#R-n`). They list what was excluded and what to load on demand.
 
 Corrections flow to the source rule through its reference, are approved there, and reach mission packs by refresh.
@@ -130,7 +130,7 @@ Each skill can carry per-repo options in `references/options.json` inside its ow
 
 | Option | Declared by | Effect |
 |---|---|---|
-| `commitAfterAseAction` | `ase-mission-brief` | Commit after each stage / ASE action |
+| `commitAfterAseAction` | all artifact skills | Commit after each stage / ASE action (default: off) |
 | `mentorshipPackPath` | `ase-mission-brief`, `ase-mentorship-pack` | Repo-relative path to source Mentorship Packs (default `docs/constitution`) |
 | `workflowRunbookPath` | `ase-mission-brief`, `ase-workflow-runbook` | Repo-relative path to repo Workflow Runbooks (default `docs/runbooks`) |
 | `missionsPath` | all artifact skills | Repo-relative root for `MB-NNNN/` mission folders (default `ase/missions`) |
@@ -142,11 +142,10 @@ Each skill can carry per-repo options in `references/options.json` inside its ow
 Skills are validated in CI (`.github/workflows/validate-skills.yml`): [skill-validator](https://github.com/agent-ecosystem/skill-validator) checks spec conformance, internal links, and content quality, and `build/validate_options.py` checks every `references/options.json` against its skill's schema.
 
 ## Conventions in a target repo
+NB: These are also set on first run of the skill.
 
 ```
 ase/
-  mentorship/                          MP-<slug>.md
-  runbooks/                            WR-<slug>.md
   missions/
     MB-NNNN/
       MB-NNNN-<slug>.md
@@ -155,6 +154,9 @@ ase/
       consults/                        CRP-MB-NNNN-NN-<slug>.md
       resolutions/                     RR-MB-NNNN-NN-<slug>.md
       merge-readiness/                 MRP-MB-NNNN-<slug>.md
+docs/
+  constitution/
+  runbooks/
 ```
 
 Source Mentorship Packs and Workflow Runbooks stay at the top level: they are repo-wide, not bounded by one mission. Everything else, including the mission's focused Mentorship Pack, lives under the mission it belongs to.

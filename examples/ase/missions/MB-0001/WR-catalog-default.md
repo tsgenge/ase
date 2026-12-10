@@ -15,7 +15,7 @@ risk_tiers:
 
 ## 1. Entry gate [core]
 
-- [x] Mission Brief approved (`status: approved|active`)
+- [x] Mission Brief active (`status: active`)
 - [x] Listed Mentorship Packs and Resolution Records loaded
 - [x] Continuity Pack read (if resuming)
 - [x] Environment ready: `npm ci`

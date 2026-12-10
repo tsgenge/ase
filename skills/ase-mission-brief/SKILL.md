@@ -13,7 +13,7 @@ On first invoke in a repo, read this skill's own `references/options.json` (the 
 
 Once set, apply the options throughout:
 
-- `commitAfterAseAction: true` — commit after each completed workflow step and each ASE action (draft saved, pack formed, approval recorded, stage gate passed), with a message naming the artifact. `false` — leave changes uncommitted unless the human asks.
+- `commitAfterAseAction: true` — commit after each completed workflow step and each ASE action (draft saved, pack formed, approval recorded, stage gate passed), with a message naming the artifact. `false` or unset (`null`) — leave changes uncommitted unless the human asks. Every ASE skill reads this option from its own `references/options.json`; `ase-set-options` keeps the values in sync.
 - `mentorshipPackPath` — the directory holding source Mentorship Packs; replaces `docs/constitution` everywhere below.
 - `workflowRunbookPath` — the directory holding repo Workflow Runbooks; replaces `docs/runbooks` everywhere below.
 - `missionsPath` — the directory holding mission folders (`MB-NNNN/`); replaces `ase/missions` everywhere below. Default `ase/missions`.
@@ -21,7 +21,12 @@ Once set, apply the options throughout:
 ## Roles
 
 - The human authors and approves. The agent may draft.
-- Execution starts only against a brief with `status: approved` or `active`.
+- `approved` means cleared to execute but held — work has not started. `active` means the human has ordered execution and work is in flight.
+- Execution starts only against a brief with `status: active`.
+
+## Status lifecycle
+
+`draft` → `approved` (explicit human approval) → `active` (explicit execute order — the agent flips the status and adds a non-decision row to section 8) → `done` (MRP accept) or `superseded`. `active` ↔ `paused` on hold/resume orders. An approve-and-execute instruction in a single message may move `draft` → `approved` → `active` in one pass.
 
 ## Drafting workflow
 
@@ -47,7 +52,7 @@ Once set, apply the options throughout:
    - No `OPEN:` items remain, unless the human explicitly accepts them.
    - The mission pack exists, every touch-set path was matched against source pack `applies_to`, and every excluded invariant has a reason.
    - `runbook:` names an active repo runbook at `ID@version`; `mission_runbook:` is either `none` or a WR-MB-NNNN file whose deviations are listed for approval.
-6. **Approval.** Show the human a summary: objective, ACs, envelope, open items, and the mentorship selection (source packs included, invariants excluded, load-on-demand conditions). Approving the brief approves that selection; set the mission pack `status: active` with the brief. Do not set `status` from "looks good", "go", or "I'll accept or reject". The message must name this brief and say to approve it, and say separately if it should become `active`. If the artifact, the outcome, or any acceptance property is ambiguous, stop and ask. On an explicit approval, set `status: approved`, `approver`, and `approved` date.
+6. **Approval.** Show the human a summary: objective, ACs, envelope, open items, and the mentorship selection (source packs included, invariants excluded, load-on-demand conditions). Approving the brief approves that selection; set the mission pack `status: active` with the brief. Do not set `status` from "looks good", "go", or "I'll accept or reject". The message must name this brief and say to approve it. Approval sets `status: approved` only — `active` requires a separate, explicit execute instruction (see "Status lifecycle"). If the artifact, the outcome, or any acceptance property is ambiguous, stop and ask. On an explicit approval, set `status: approved`, `approver`, and `approved` date.
 
 ## Changing an approved brief
 
@@ -57,6 +62,8 @@ Once set, apply the options throughout:
 - Never change an approved brief silently during execution or review. Post-brief changes require a Resolution Record link in section 8; a version bump alone is not sufficient.
 
 ## Executing against a brief (agent)
+
+**Activation.** When the human orders execution of an `approved` brief, set `status: active` and add a non-decision row to section 8 (`Execution started`) before starting work. Do not start work while the brief is still `approved`.
 
 1. Read the brief, its mission mentorship pack (`mentorship:`), its repo Workflow Runbook (`runbook:`) plus the mission runbook (`mission_runbook:`) if one exists, and the Continuity Pack if resuming. Load source Mentorship Packs only as the mission pack's Load on demand section directs.
 2. Pass the runbook entry gate (repo runbook, then mission runbook if present).
@@ -68,9 +75,9 @@ Once set, apply the options throughout:
 
 ## Closing a mission
 
-When the Merge-Readiness Pack is accepted and the work is merged:
+When the Merge-Readiness Pack is accepted, the mission closes — merging the PR to the default branch is a repo-level step and does not gate mission close (one branch may carry several missions, and an accepted PR may sit unmerged for repo reasons):
 
-1. Set the brief's `status: done` (`draft | approved | active | paused | done | superseded`). Record the merge reference — PR URL or merge commit — in section 8 as a non-decision row; no version bump is needed for a status-only change.
+1. Set the brief's `status: done` (`draft | approved | active | paused | done | superseded`). Record the PR URL as the merge reference in section 8 as a non-decision row; no version bump is needed for a status-only change. The merge commit may be noted too if known, but the PR URL is sufficient.
 2. Close the Continuity Pack per `ase-continuity-pack` (`status: closed`, merge reference in the snapshot).
 3. Close the mission mentorship pack per `ase-mentorship-pack` (`status: closed` — it stays as the record of what governed the mission; do not refresh it).
 

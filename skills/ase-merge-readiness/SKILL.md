@@ -9,12 +9,12 @@ Template: [template.md](references/template.md). Save to `<missionsPath>/MB-NNNN
 
 ## Repo options
 
-This skill runs only inside a mission, so it never prompts for options itself. Read `createPrAtMergeReadiness`, `mergePrOnAccept`, and `missionsPath` from this skill's `references/options.json` (written by `ase-set-options` when the mission was set up). Use `missionsPath` wherever this skill says `ase/missions` (default `ase/missions`).
+This skill runs only inside a mission, so it never prompts for options itself. Read `createPrAtMergeReadiness`, `mergePrOnAccept`, `missionsPath`, and `commitAfterAseAction` from this skill's `references/options.json` (written by `ase-set-options` when the mission was set up). Use `missionsPath` wherever this skill says `ase/missions` (default `ase/missions`). When `commitAfterAseAction` is `true`, commit each pack write with a message naming the artifact; when `false` or unset, leave changes uncommitted (the PR-raise and closure commits in this skill are required regardless — they are part of delivery, not optional bookkeeping).
 
 - `createPrAtMergeReadiness: true` — follow "Raising the PR" and open the PR without waiting to be asked. Unset (`null`) behaves as `true`, matching the original always-raise behavior.
 - `createPrAtMergeReadiness: false` — assemble the pack and stop at step 7's pack completion; give the human the branch and the ready-to-paste PR body, and record `pr: pending` until they confirm a PR exists.
 - `mergePrOnAccept: true` — on an `accept` review outcome, merge the PR yourself (see Review step 5). The option is the standing authorization; no further confirmation is needed.
-- `mergePrOnAccept: false` or unset — never merge the PR. On `accept`, prompt the human to complete the merge in the repo, and close the mission artifacts only after they confirm the merge (PR URL or merge commit). Unset (`null`) behaves as `false`: merging is a human action unless the repo opts in.
+- `mergePrOnAccept: false` or unset — never merge the PR. On `accept`, prompt the human to complete the merge in the repo. Mission artifacts are closed at `accept` regardless (see Review step 5); merging is a repo-level step, not a mission gate. Unset (`null`) behaves as `false`: merging is a human action unless the repo opts in.
 
 ## Raising the PR (agent)
 
@@ -82,9 +82,11 @@ Summary rules: five lines at most, covering readiness level, AC status counts, o
 2. Drill into the verification bundle, plan ledger, and audit trail only as needed. Open the diff for the areas the pack flags or that you doubt.
 3. Decide `accept`, `changes required`, or `reject`. The reviewer's message must name this pack and one of those outcomes. If it does not, ask before recording anything. Record it with `ase-resolution-record`, linking this MRP. If `changes required` leads to code changes, each decision-bearing change needs its own CRP+RR (retrospective packs allowed) before re-review; the agent must not apply review feedback silently.
 4. If the review revealed a reusable lesson, propose a source Mentorship Pack update (not a mission pack edit) or a repo Workflow Runbook gate or trigger through the Resolution Record's roll-back section. Mission-runbook deviations that proved generally useful are promotion candidates for the repo runbook; record them as such in the RR.
-5. **On `accept`:** close the mission artifacts — Continuity Pack `status: closed` with the merge reference, Mission Brief `status: done` (see `ase-mission-brief` "Closing a mission"), mission mentorship pack `status: closed`. Do not delete any of them. Do a final commit and push of these artifacts to the remote repository.
+5. **On `accept`:** close the mission artifacts — Continuity Pack `status: closed` with the PR URL as the merge reference, Mission Brief `status: done` (see `ase-mission-brief` "Closing a mission"), mission mentorship pack `status: closed`. Do not delete any of them. Commit and push these artifacts to the PR branch so the closure lands in the same PR being merged.
    
-Finally, handle the repo PR merge per `mergePrOnAccept` option:
-- `true` — merge the PR yourself: `gh pr merge` on the recorded `pr:` URL, using the merge method the repo allows (merge commit, squash, or rebase). If `gh` is unavailable or the merge fails, stop and hand the merge back to the human.
-- `false` or unset — do not merge. Tell the human the pack was accepted and the PR is ready; ask them to complete the merge in the repo. Wait for their confirmation (merged PR URL or merge commit) before closing anything.
+   If an accepted PR is later closed without merging, that is outside the mission lifecycle — do not silently reopen closed artifacts; raise it as a decision.
+
+Finally, handle the repo PR merge per `mergePrOnAccept` option. This governs only who performs the merge — artifact closure above already happened on `accept`:
+- `true` — after the closure commit is pushed, merge the PR yourself: `gh pr merge` on the recorded `pr:` URL, using the merge method the repo allows (merge commit, squash, or rebase). If `gh` is unavailable or the merge fails, stop and hand the merge back to the human.
+- `false` or unset — do not merge. Tell the human the pack was accepted, the mission artifacts are closed, and the PR is ready; ask them to complete the merge in the repo.
 

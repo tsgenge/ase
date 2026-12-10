@@ -7,7 +7,7 @@ description: Write, update, or resume from a Continuity Pack, the bounded, resum
 
 Template: [template.md](references/template.md). Use one file per mission, at `<missionsPath>/MB-NNNN/continuity/CP-MB-NNNN.md`, overwritten in place (git keeps the history). The number matches the mission. If the Mission Brief sets `continuity_pack: inline`, maintain a `## Current State` section in the brief instead, using the same sections.
 
-**Repo options.** This skill runs only inside a mission, so it never prompts for options itself. Read `missionsPath` from this skill's `references/options.json` (written by `ase-set-options` when the mission was set up) and use it wherever this skill says `ase/missions`; default `ase/missions` when unset.
+**Repo options.** This skill runs only inside a mission, so it never prompts for options itself. Read `missionsPath` and `commitAfterAseAction` from this skill's `references/options.json` (written by `ase-set-options` when the mission was set up) and use `missionsPath` wherever this skill says `ase/missions`; default `ase/missions` when unset. When `commitAfterAseAction` is `true`, commit each pack update with a message naming the artifact; when `false` or unset, leave changes uncommitted.
 
 ## When to update
 
@@ -18,7 +18,7 @@ Template: [template.md](references/template.md). Use one file per mission, at `<
 - Raising a Consultation Request Pack (set `pending_consult`)
 - A Resolution Record arrives (clear `pending_consult`, record the decision, and set `pending_execution` for any RR whose consequences are not yet applied)
 - An ad-hoc decision is made during review or execution outside the envelope — but only record it in **Decisions and constraints** once its Resolution Record is approved (`status: active`); until then note it under Current snapshot as `pending <RR ID>`
-- Mission merge is approved — final update: set `status: closed`, record the merge reference (PR URL / merge commit) in **Current snapshot**, confirm `pending_consult`/`pending_execution` are empty. Do not clear or delete the pack; CRPs and RRs link back to it and git keeps the history.
+- Merge-Readiness Pack accepted — final update: set `status: closed`, record the PR URL as the merge reference in **Current snapshot**, confirm `pending_consult`/`pending_execution` are empty. Do not clear or delete the pack; CRPs and RRs link back to it and git keeps the history.
 
 ## Update workflow
 

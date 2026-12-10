@@ -14,7 +14,7 @@ Two kinds of pack:
 
 Agents executing a mission load the mission pack, not the source packs. Source packs are where rules change.
 
-**Repo options.** On first invoke in a repo, read this skill's own `references/options.json`. If `mentorshipPackPath` or `missionsPath` is unset (`null`), invoke `ase-set-options` to prompt the human and write the values before proceeding; if `ase-set-options` is not installed locally, fetch `skills/ase-set-options/` from `https://github.com/tsgenge/ase` into this repo's `skills/` folder first. Use `mentorshipPackPath` wherever this skill says `docs/constitution` (default `docs/constitution`) and `missionsPath` wherever it says `ase/missions` (default `ase/missions`).
+**Repo options.** On first invoke in a repo, read this skill's own `references/options.json`. If `mentorshipPackPath` or `missionsPath` is unset (`null`), invoke `ase-set-options` to prompt the human and write the values before proceeding; if `ase-set-options` is not installed locally, fetch `skills/ase-set-options/` from `https://github.com/tsgenge/ase` into this repo's `skills/` folder first. Use `mentorshipPackPath` wherever this skill says `docs/constitution` (default `docs/constitution`) and `missionsPath` wherever it says `ase/missions` (default `ase/missions`). Also read `commitAfterAseAction` from the same file: when `true`, commit each completed action (pack drafted, approved, updated, or refreshed) with a message naming the artifact; when `false` or unset, leave changes uncommitted.
 
 ## Source pack scopes
 

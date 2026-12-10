@@ -77,7 +77,7 @@ Sam:
 
 > Approve MB-0001. Set status to approved, not active. Owner Sam, approver Sam, risk_tier medium. I will set it active when implementation starts.
 
-**Artifact state:** `MB-0001@1`, `status: approved` → Sam sets `active` when work starts.
+**Artifact state:** `MB-0001@1`, `status: approved` → agent sets `active` when Sam orders execution to begin.
 
 ---
 

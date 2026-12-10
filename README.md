@@ -40,11 +40,12 @@ flowchart LR
   MMP --> X
   X <-->|reset points| CP[Continuity Pack]
   X -->|boundary hit| CRP[Consultation Request Pack]
-  CRP -->|human decides| RR[Resolution Record]
+  CRP -->|STOP: human decides| RR[Resolution Record]
   RR -->|STOP: pending_execution| CP
   CP -->|resume: Execute RR| X
   X -->|delivery| MRP[Merge-Readiness Pack]
-  MRP -->|merge judgment| RR
+  MRP -->|STOP: approved| CLS
+  MRP -->|STOP: changes required | CRP
   RR -.->|changes required| X
   RR -.->|accept + merge| CLS([Mission closed<br/>MB done · CP closed · MP-MB closed])
   RR -.->|roll-back| MP
@@ -59,6 +60,24 @@ flowchart LR
 5. **At delivery:** the agent assembles a Merge-Readiness Pack and the optional PR.
 6. **On `accept` + merge:** the mission closes — Mission Brief `status: done`, Continuity Pack `status: closed`, mission Mentorship Pack `status: closed`. All artifacts are kept as the audit trail.
 7. **Roll-back:** each Resolution Record either updates a source Mentorship Pack, the Workflow Runbook, or Mission Brief templates, or states "none". Mission packs are refreshed from the updated source; they are never the target of a roll-back.
+
+## Example Lifecycle
+| Step | Owner | Action | Conditional |
+|---|---|---|--|
+| 1 | Human | Author cross-cutting Mentorship Pack and Workflow Runbook | |
+| 2 | Human | Author domain, folder, or change-class Mentorship Packs | |
+| 3 | Human & Agent | Write Mission Brief | |
+| 4 | Agent | Form mission Mentorship Pack from source packs | |
+| 5 | Agent | Execute task | |
+| 6 | Agent | *reset hit -->* | Update Continuity Pack at reset points |
+| 7 | Agent | *boundary hit -->* | Raise Consultation Request Pack |
+| 8 | Human | | Decide on Consultation Request Pack |
+| 9 | Agent |  | Create & Close Resolution Record, return to 5|
+| 10 | Agent | Assemble Merge-Readiness Pack | |
+| 11 | Human | Judge Merge-Readiness Pack | |
+| 11 | Human | | Reject MRP, raise points, return to 7 |
+| 12 | Human | Accept and merge | |
+| 13 | Agent | Close mission | |
 
 ## Mentorship at scale
 

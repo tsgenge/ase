@@ -5,7 +5,7 @@ description: Record a Resolution Record — the durable version-controlled decis
 
 # Resolution Record
 
-Template: [template.md](references/template.md). Save to `<missionsPath>/MB-NNNN/resolutions/RR-NNNN-<slug>.md`, under the mission it belongs to. Allocate `NNNN` repo-wide: search `<missionsPath>/**/resolutions/` for the highest existing `RR-` number and add one. Do not restart numbering inside a mission folder.
+Template: [template.md](references/template.md). Save to `<missionsPath>/MB-NNNN/resolutions/RR-MB-NNNN-NN-<slug>.md`, under the mission it belongs to. The ID embeds the mission number, so records in different missions never collide. Allocate `NN` within the mission only: search `<missionsPath>/MB-NNNN/resolutions/` for the highest existing `RR-MB-NNNN-` sequence and add one, starting at `01`.
 
 **Repo options.** This skill runs only inside a mission, so it never prompts for options itself. Read `missionsPath` from this skill's `references/options.json` (written by `ase-set-options` when the mission was set up) and use it wherever this skill says `ase/missions`; default `ase/missions` when unset.
 
@@ -31,13 +31,16 @@ The default policy below applies unless the Mentorship Pack's governance section
 6. **Supersession:** if this replaces an earlier record, set `supersedes` here, and on the old record set `superseded_by` and `status: superseded`.
 7. **Set `status: active`** once approval matches the tier.
 8. **Close the loop:**
-   - CRP → `status: resolved`, `resolution: RR-NNNN`
-   - MRP → `review_outcome` set to this RR
-   - Mission Brief → if the decision changes it, bump `version`, add a section 8 row, add the RR to `resolutions`
-   - Continuity Pack → clear `pending_consult` and add the decision
+   - CRP → `status: resolved`, `resolution:` set to this RR's full ID
+   - MRP → `review_outcome` set to this RR's full ID
+   - Mission Brief → if the decision changes it, bump `version`, add a section 8 row, add the RR's full ID to `resolutions`
+   - Continuity Pack → clear `pending_consult`, add the RR's full ID to `resolutions`, and set `pending_execution: [<RR ID>]` unless the human explicitly directed immediate execution in the same message. Add `Execute <RR ID>` as the first next action so a fresh agent can pick up the work.
+9. **Stop.** Closing the loop ends the resolution workflow. A resolution records a decision; it does not authorize executing its consequences. Do not change code, docs, config, or tests in the same turn unless the human's message explicitly directs implementation (e.g. "resolve and apply", "implement option A"). Otherwise report the closed-loop state (RR ID, CRP resolved, CP updated, `pending_execution` set) and await instruction.
 
 ## Never
 
 - Record a decision the human did not make.
 - Mark a record `active` without the approval its tier requires.
 - Leave the roll-back section blank. Write `none` explicitly.
+- Treat a resolution as authorization to implement the decided changes — execution is a separate step signalled via the Continuity Pack's `pending_execution`.
+- Leave a resolved RR's consequences unrecorded: if work remains, it must appear in the Continuity Pack (`pending_execution` + next actions) so a separate agent can find it.

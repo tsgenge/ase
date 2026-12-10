@@ -31,6 +31,7 @@ SCHEMAS = {
     },
     "ase-merge-readiness": {
         "createPrAtMergeReadiness": "bool",
+        "mergePrOnAccept": "bool",
         "missionsPath": "path",
     },
     "ase-continuity-pack": {

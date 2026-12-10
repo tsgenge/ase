@@ -124,7 +124,7 @@ Agent writes snapshot: bets run, B missed latency budget under load, A looks via
 **Where:** Agent stops production path; notifies Sam.
 **Who:** Agent → Sam → Alex.
 **Skill:** `ase-consultation-request`
-**Creates:** `ase/missions/MB-0001/consults/CRP-0001-relevance-schema.md` (`status: open`)
+**Creates:** `ase/missions/MB-0001/consults/CRP-MB-0001-01-relevance-schema.md` (`status: open`)
 
 ### Interaction
 
@@ -135,7 +135,7 @@ Agent (auto, because envelope + `WR-catalog-default T-1`):
 3. Updates Continuity Pack: `pending_consult`, `reset_reason: consult-pending`, owner → Alex.
 4. Notifies Sam in three lines:
 
-> CRP-0001 for Alex (blocking). Schema change for relevance_score vs compute-on-read with cache. Question: Approve A with phased rollout and backfill, or require B' until next release window?
+> CRP-MB-0001-01 for Alex (blocking). Schema change for relevance_score vs compute-on-read with cache. Question: Approve A with phased rollout and backfill, or require B' until next release window?
 
 ### Human decision path
 
@@ -143,46 +143,48 @@ Sam forwards the CRP path (or opens it in the PR draft) to Alex. Alex reads the 
 
 Alex in Cursor chat (or PR comment Sam pastes back):
 
-> Decision on CRP-0001: option A. Phased rollout, backfill behind flag, dual-read for one release. Record it.
+> Decision on CRP-MB-0001-01: option A. Phased rollout, backfill behind flag, dual-read for one release. Record it.
 
 ---
 
 ## Step 4 — Record the resolution and unblock
 
 **Where:** Cursor Agent chat.
-**Who:** Sam confirms; Agent drafts `RR-0001` as `status: draft`; Alex accepts it.
+**Who:** Sam confirms; Agent drafts `RR-MB-0001-01` as `status: draft`; Alex accepts it.
 **Skill:** `ase-resolution-record`
-**Creates:** `ase/missions/MB-0001/resolutions/RR-0001-relevance-schema.md`
+**Creates:** `ase/missions/MB-0001/resolutions/RR-MB-0001-01-relevance-schema.md`
 
 A Resolution Record has three statuses: `draft`, `active`, and `superseded`. There is no completed state. `active` means the decision is in force. It stays `active` for the life of that decision. A later record replaces it by setting this one to `superseded`.
 
-`CRP-0001` is medium risk, so the agent may draft the record and Alex must review it before it becomes `active`. The consult stays open until then.
+`CRP-MB-0001-01` is medium risk, so the agent may draft the record and Alex must review it before it becomes `active`. The consult stays open until then.
 
 ### Interaction
 
 Sam:
 
-> Use ase-resolution-record for CRP-0001. Decision: option A as Alex stated. Propose Mentorship roll-back only if something new became a norm. Leave the record draft until Alex accepts it.
+> Use ase-resolution-record for CRP-MB-0001-01. Decision: option A as Alex stated. Propose Mentorship roll-back only if something new became a norm. Leave the record draft until Alex accepts it.
 
-Agent creates `RR-0001` with `status: draft`:
+Agent creates `RR-MB-0001-01` with `status: draft`:
 
 1. Captures decision in Alex's words.
-2. Links CRP-0001; rationale; constraints (`MUST` dual-read one release; `MUST` feature-flag backfill; `SHOULD` drop dual-read after metrics green).
+2. Links CRP-MB-0001-01; rationale; constraints (`MUST` dual-read one release; `MUST` feature-flag backfill; `SHOULD` drop dual-read after metrics green).
 3. Roll-back section: Mentorship `none` (schema escalation already invariant); Runbook `none`; Mission Brief change proposed, not applied yet.
 
 Alex:
 
-> Accept RR-0001. Set status active.
+> Accept RR-MB-0001-01. Set status active.
 
-Agent then sets `RR-0001` to `status: active` and closes the loop:
+Agent then sets `RR-MB-0001-01` to `status: active` and closes the loop:
 
-1. Sets CRP-0001 → `resolved`, `resolution: RR-0001`.
-2. Updates the Continuity Pack: clear `pending_consult`, add the decision, next steps = implement option A under the RR constraints.
-3. Bumps the Mission Brief to `@2` with a section 8 changelog row and appends `RR-0001` to `resolutions`. The proposed brief edit is now applied.
+1. Sets CRP-MB-0001-01 → `resolved`, `resolution: RR-MB-0001-01`.
+2. Updates the Continuity Pack: clear `pending_consult`, add the decision, set `pending_execution: [RR-MB-0001-01]`, next steps = `Execute RR-MB-0001-01` — implement option A under the RR constraints.
+3. Bumps the Mission Brief to `@2` with a section 8 changelog row and appends `RR-MB-0001-01` to `resolutions`. The proposed brief edit is now applied.
 
-Sam commits `MB-0001` at version 2, `RR-0001`, the resolved `CRP-0001`, and the updated Continuity Pack onto `mb-0001/relevance-impl`. Step 5 cuts stream branches from that commit. Uncommitted files in Sam's folder are not visible to the other worktrees.
+Then the resolution workflow **stops**: the agent reports the closed-loop state (RR ID, CRP resolved, CP updated, `pending_execution` set) and awaits instruction. It does not start implementing option A in the same turn — executing a resolution is a separate step.
 
-**Artifact state:** mission unblocked on `mb-0001/relevance-impl`; agents may touch schema within RR constraints.
+Sam commits `MB-0001` at version 2, `RR-MB-0001-01`, the resolved `CRP-MB-0001-01`, and the updated Continuity Pack onto `mb-0001/relevance-impl`. On the next instruction the agent executes `RR-MB-0001-01`; Step 5 cuts stream branches from that commit. Uncommitted files in Sam's folder are not visible to the other worktrees.
+
+**Artifact state:** mission unblocked on `mb-0001/relevance-impl` once `RR-MB-0001-01` is executed; agents may touch schema within RR constraints.
 
 ---
 
@@ -193,6 +195,8 @@ Sam commits `MB-0001` at version 2, `RR-0001`, the resolved `CRP-0001`, and the 
 **Skills:** Mission Brief + Continuity; runbook stages/gates. Optional parallel streams per Cluster D.
 
 ### Interaction (Parallel Decomposition)
+
+Execution resumes from the Continuity Pack — the agent clears `pending_execution` as `RR-MB-0001-01`'s consequences are applied and verified.
 
 Sam:
 
@@ -217,7 +221,7 @@ During implementation, Agent makes an **within-envelope** decision (index column
 **Where:** Agent when code is ready for review.
 **Who:** Agent → Sam → Alex (reviewer).
 **Skill:** `ase-merge-readiness`
-**Creates:** `ase/missions/MB-0001/merge-readiness/MRP-0001-catalog-relevance-sort.md`  
+**Creates:** `ase/missions/MB-0001/merge-readiness/MRP-MB-0001-catalog-relevance-sort.md`  
 **Also:** PR opened; MRP Summary pasted into PR body; pack path linked.
 
 ### Interaction
@@ -228,10 +232,10 @@ Sam:
 
 Agent:
 
-1. Loads MB@2, WR, MP, RR-0001.
+1. Loads MB@2, WR, MP, RR-MB-0001-01.
 2. Runs lint/tests/migration checks; records command + result paths (never claims unrun checks).
 3. Scope-to-proof map: each `AC-n` → pass/fail/partial.
-4. Plan ledger: conceptual checkpoints vs executed; schema path divergence justified by RR-0001.
+4. Plan ledger: conceptual checkpoints vs executed; schema path divergence justified by RR-MB-0001-01.
 5. Exploration archive: bets A/B/C summaries + pointers.
 6. Readiness level per runbook (e.g. merge-ready; integration-ready pending staging backfill flag exercise).
 7. Five-line Summary for the PR.
@@ -242,7 +246,7 @@ Alex reads: Summary → scope-to-proof → Risk and rollout. Drills into dual-re
 
 Alex:
 
-> Accept MRP-0001 with the dual-read constraint from RR-0001. Record merge judgment. Propose a Mentorship update: staging latency probes required before schema-affecting relevance changes.
+> Accept MRP-MB-0001 with the dual-read constraint from RR-MB-0001-01. Record merge judgment. Propose a Mentorship update: staging latency probes required before schema-affecting relevance changes.
 
 ---
 
@@ -254,21 +258,22 @@ Alex:
 
 ### Interaction
 
-Agent creates `RR-0002-merge-mb-0001.md`:
+Agent creates `RR-MB-0001-02-merge-mb-0001.md`:
 
-- Decision: accept merge of MB-0001 / MRP-0001.
-- Links MRP-0001, RR-0001.
+- Decision: accept merge of MB-0001 / MRP-MB-0001.
+- Links MRP-MB-0001, RR-MB-0001-01.
 - Roll-back:
   - Mentorship: propose new `[preference]` or `[invariant]` — "Before schema-affecting ranking changes, run discriminating latency probe on staging-sized data; attach results to CRP or MRP."
   - Runbook: propose optional check `C-n` or strengthen exploration policy evidence requirement.
   - Mission Brief template: `none` (or add a reusable AC pattern later).
 
+As with every resolution, recording it ends the turn — the agent reports the closed loop and awaits instruction.
+
 Alex:
 
 > Approve Mentorship update as a preference for now. Enforced via: exploration evidence on CRPs for T-1. Apply MP bump to @2. Runbook note in exploration policy — Sam can take WR@2.
 
-Agent applies approved edits, changelog rows, links RR-0002. Sets Mission Brief `status: done`.
-Sam completes the PR and merges into main.
+On resume the agent applies the approved edits, changelog rows, and links them in `RR-MB-0001-02`. The agent never merges the PR itself unless the repo sets `mergePrOnAccept: true`; by default it prompts the human, and Sam completes the PR and merges into main. With `accept` + merge the mission closes: `MB-0001` `status: done` (merge reference in section 8), `CP-MB-0001` `status: closed`, `MP-MB-0001` `status: closed`. The packs stay as the audit trail — nothing is deleted.
 
 ---
 
@@ -284,11 +289,11 @@ ase/
     MB-0001-catalog-relevance-sort.md       # @2, status: done
     mentorship/MP-MB-0001.md                # @2, refreshed from MP-catalog-general@2, closed
     continuity/CP-MB-0001.md
-    consults/CRP-0001-relevance-schema.md   # resolved → RR-0001
+    consults/CRP-MB-0001-01-relevance-schema.md   # resolved → RR-MB-0001-01
     resolutions/
-      RR-0001-relevance-schema.md
-      RR-0002-merge-mb-0001.md
-    merge-readiness/MRP-0001-catalog-relevance-sort.md
+      RR-MB-0001-01-relevance-schema.md
+      RR-MB-0001-02-merge-mb-0001.md
+    merge-readiness/MRP-MB-0001-catalog-relevance-sort.md
 ```
 
 ## Interaction map (who touches what)
@@ -306,15 +311,15 @@ sequenceDiagram
   Sam->>Agent: Answers / approve
   Sam->>Agent: Disposable bets
   Agent->>Agent: ase-continuity-pack
-  Agent->>Sam: CRP-0001 (T-1 schema)
+  Agent->>Sam: CRP-MB-0001-01 (T-1 schema)
   Sam->>Alex: Route CRP
   Alex->>Sam: Option A
-  Sam->>Agent: ase-resolution-record RR-0001
+  Sam->>Agent: ase-resolution-record RR-MB-0001-01
   Agent->>Agent: Implement streams
-  Agent->>Sam: ase-merge-readiness MRP-0001
+  Agent->>Sam: ase-merge-readiness MRP-MB-0001
   Sam->>Alex: PR + MRP
   Alex->>Agent: Accept + mentorship lesson
-  Agent->>Alex: RR-0002 + MP/WR bumps
+  Agent->>Alex: RR-MB-0001-02 + MP/WR bumps
 ```
 
 ## Paradoxes exercised

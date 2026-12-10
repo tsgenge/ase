@@ -20,7 +20,7 @@ Project hook on `afterFileEdit` matching `**/consults/CRP-*.md` (and optiona
 
 - Parse frontmatter: `id`, `target_role`, `urgency`, `title`
 - Fire a Windows toast (PowerShell / BurntToast) or [cursor-notify](https://github.com/nathan-folsom/cursor-notify)-style notification
-- Title like `CRP-0001 BLOCKING → Tech lead` so it shows outside Cursor
+- Title like `CRP-MB-0001-01 BLOCKING → Tech lead` so it shows outside Cursor
 
 This is the best “can’t miss accidentally while coding elsewhere” option that stays local to Cursor’s hook system.
 
@@ -33,11 +33,11 @@ That closes the gap where a subagent raises a consult and the parent never puts 
 
 ### 4. Session reopen reminder
 
-`sessionStart` hook: scan `ase/missions/**/consults/` for `status: open` (or Continuity Pack `pending_consult != none`) and inject `additional_context` like “Open consults: CRP-0001 (blocking) for Alex — decide before resuming.” New chats cannot accidentally resume past an open gate.
+`sessionStart` hook: scan `ase/missions/**/consults/` for `status: open` (or Continuity Pack `pending_consult != none`) and inject `additional_context` like “Open consults: CRP-MB-0001-01 (blocking) for Alex — decide before resuming.” New chats cannot accidentally resume past an open gate.
 
 ### 5. Soft gate on further work
 
-`preToolUse` / `beforeShellExecution`: if Continuity Pack has `pending_consult` and urgency is `blocking`, deny (or `ask`) tools that look like continuing the blocked path (migrations, feature implementation). Pair with a clear `user_message`: “CRP-0001 is open; answer it first.” Miss-prevention via friction, not just a toast.
+`preToolUse` / `beforeShellExecution`: if Continuity Pack has `pending_consult` and urgency is `blocking`, deny (or `ask`) tools that look like continuing the blocked path (migrations, feature implementation). Pair with a clear `user_message`: “CRP-MB-0001-01 is open; answer it first.” Miss-prevention via friction, not just a toast.
 
 ### 6. Async mailbox outside the pane (team / away-from-desk)
 

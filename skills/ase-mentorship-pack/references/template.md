@@ -6,7 +6,7 @@ applies_to: all          # cross-cutting: all | domain: [<domain names>] | folde
 summary: <one line used to select this pack without reading its body>
 parent: none             # MP ID this pack narrows, or none
 version: 1
-status: draft            # draft | active | deprecated | retired
+status: draft            # draft | active | deprecated | retired | closed
 owner: <human>
 ---
 

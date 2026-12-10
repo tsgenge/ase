@@ -27,7 +27,7 @@ Rules are tagged `[invariant]` (must hold) or `[preference]` (guides trade-offs)
 
 - **Goals:** List and filter stay correct under load. New sort modes are additive. Default behavior when a new param is omitted stays identical.
 - **Non-functional priorities** (ordered): correctness of the default sort, then p95 latency, then operability of backfills, then code elegance.
-- **Design rationale pointers:** `ase/missions/MB-0001/resolutions/RR-0001-relevance-schema.md` for why relevance v1 is a stored score with dual-read.
+- **Design rationale pointers:** `ase/missions/MB-0001/resolutions/RR-MB-0001-01-relevance-schema.md` for why relevance v1 is a stored score with dual-read.
 - **De-scoped areas:** Personalization, ML ranking, billing, comment-rewrite style nits.
 - **Do-not-touch boundaries:** Billing schema, billing APIs, and the default `created_at` ordering when `sort` is absent.
 
@@ -81,4 +81,4 @@ Rules are tagged `[invariant]` (must hold) or `[preference]` (guides trade-offs)
 | Version | Date | Change | Source (RR / review link) | Approved by |
 |---|---|---|---|---|
 | 1 | 2026-10-27 | Initial pack mined from AGENTS.md, .cursor/rules, CONTRIBUTING.md, and CI. Dropped the comment-rewrite preference. | Scenario 1 bootstrap | Alex |
-| 2 | 2026-11-02 | Preference: discriminating latency probe on staging-sized data before schema-affecting ranking changes; attach results to the CRP or MRP. | RR-0002 | Alex |
+| 2 | 2026-11-02 | Preference: discriminating latency probe on staging-sized data before schema-affecting ranking changes; attach results to the CRP or MRP. | RR-MB-0001-02 | Alex |

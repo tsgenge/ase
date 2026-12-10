@@ -1,5 +1,5 @@
 ---
-id: MRP-0001
+id: MRP-MB-0001
 title: Catalog relevance sort
 mission: MB-0001@2
 runbook: WR-catalog-default@1
@@ -7,19 +7,19 @@ mentorship: MP-MB-0001@1
 mentorship_packs:
   - MP-catalog-general@1
 resolutions:
-  - RR-0001
+  - RR-MB-0001-01
 readiness: merge-ready
 pr: mb-0001/relevance-impl
 risk_tier: medium
 created: 2026-11-02
-review_outcome: RR-0002
+review_outcome: RR-MB-0001-02
 ---
 
-# MRP-0001: Catalog relevance sort
+# MRP-MB-0001: Catalog relevance sort
 
 ## Summary [core]
 
-Merge-ready. AC-1 through AC-5 are `pass` after the tie-break contract test landed. Open operational risk: backfill flag stays off until staging exercise. No further product decision. Reviewer accepted via RR-0002. Integration-ready is the rollout note, not a merge blocker.
+Merge-ready. AC-1 through AC-5 are `pass` after the tie-break contract test landed. Open operational risk: backfill flag stays off until staging exercise. No further product decision. Reviewer accepted via RR-MB-0001-02. Integration-ready is the rollout note, not a merge blocker.
 
 ## 1. Scope-to-proof map [core]
 
@@ -56,7 +56,7 @@ Merge-ready. AC-1 through AC-5 are `pass` after the tie-break contract test land
 ## 4. Rationale and trade-offs [core]
 
 - **What was done:** Optional `sort=relevance`, stored `relevance_score`, B-tree on `(relevance_score, id)`, dual-read, flagged backfill.
-- **Why this approach:** RR-0001. The index probe met AC-5. On-read scoring did not.
+- **Why this approach:** RR-MB-0001-01. The index probe met AC-5. On-read scoring did not.
 - **Alternatives considered and why rejected:** See the exploration archive. Losers were discarded. The winning spike was rewritten as the migration and query that this pack covers.
 
 ## 5. Plan ledger [extend]
@@ -64,7 +64,7 @@ Merge-ready. AC-1 through AC-5 are `pass` after the tie-break contract test land
 | Conceptual plan checkpoint | Executed | Divergence | Rationale / RR |
 |---|---|---|---|
 | Probe before production code | yes | none | Exploration archive |
-| Consult before a new column | yes | none | CRP-0001, RR-0001 |
+| Consult before a new column | yes | none | CRP-MB-0001-01, RR-MB-0001-01 |
 | Migration and dual-read, flag off | yes | none | Stream 1 |
 | Query param and scoring SQL | yes | Index column order `(relevance_score, id)` | within envelope, Continuity Pack |
 | Idempotent backfill job | yes | none | Stream 3 |
@@ -105,10 +105,10 @@ evidence:
 ## 8. Audit trail [extend]
 
 - **Mission Brief:** MB-0001@2
-- **Workflow Runbook:** WR-catalog-default@1 during execution. WR-catalog-default@2 applied afterward by RR-0002.
-- **Mentorship Packs:** MP-catalog-general@1 during execution. MP-catalog-general@2 applied afterward by RR-0002.
-- **Resolution Records:** RR-0001. Merge judgment is RR-0002.
-- **Consultation Request Packs raised:** CRP-0001, resolved by RR-0001.
+- **Workflow Runbook:** WR-catalog-default@1 during execution. WR-catalog-default@2 applied afterward by RR-MB-0001-02.
+- **Mentorship Packs:** MP-catalog-general@1 during execution. MP-catalog-general@2 applied afterward by RR-MB-0001-02.
+- **Resolution Records:** RR-MB-0001-01. Merge judgment is RR-MB-0001-02.
+- **Consultation Request Packs raised:** CRP-MB-0001-01, resolved by RR-MB-0001-01.
 - **Key tool outputs / logs / traces:** Manifest E-1 through E-4.
 
 ## 9. Risk and rollout plan [core]

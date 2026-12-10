@@ -1,5 +1,5 @@
 ---
-id: CRP-0001
+id: CRP-MB-0001-01
 title: Relevance score storage
 status: resolved
 owner: Cursor Agent (Sam's session)
@@ -9,11 +9,11 @@ urgency: blocking
 trigger: WR-catalog-default T-1
 mission: MB-0001@1
 continuity_pack: ase/missions/MB-0001/continuity/CP-MB-0001.md
-resolution: RR-0001
+resolution: RR-MB-0001-01
 created: 2026-10-29
 ---
 
-# CRP-0001: Relevance score storage
+# CRP-MB-0001-01: Relevance score storage
 
 ## Decision statement
 
@@ -67,4 +67,4 @@ Add a stored `relevance_score` column with a phased backfill, or keep computing 
 
 ## Follow-up
 
-Alex answered in chat on 2026-10-29: option A, phased rollout, backfill behind a flag, dual-read for one release. Recorded in RR-0001. No clarifying questions were asked.
+Alex answered in chat on 2026-10-29: option A, phased rollout, backfill behind a flag, dual-read for one release. Recorded in RR-MB-0001-01. No clarifying questions were asked.

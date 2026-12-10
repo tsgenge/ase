@@ -48,7 +48,7 @@ C-1 and C-2 are wired in `.github/workflows/ci.yml`. C-3, C-4, and C-5 run in CI
 - **Alternatives required:** For medium or high risk, at most 3 disposable bets. One bet must argue against the leading option. Skip bets only when the Mission Brief already fixes the approach.
 - **Comparison criteria:** Define the discriminating check before generating options. For ranking changes, include p95 on a staging-sized snapshot and the default-sort contract test.
 - **Decision rule:** The check selects a winner or a hybrid. Record the decision and the evidence pointers. If the winner needs a `T-n` action, raise a Consultation Request Pack and attach the probe results. Discard losing spikes. Rewrite a winning spike under normal acceptance criteria before it becomes production code.
-- **T-1 evidence:** A Consultation Request Pack for a schema-affecting ranking change must point at the discriminating latency probe. This landed in version 2 from RR-0002.
+- **T-1 evidence:** A Consultation Request Pack for a schema-affecting ranking change must point at the discriminating latency probe. This landed in version 2 from RR-MB-0001-02.
 
 ## 5. Decomposition and ownership protocol [extend]
 
@@ -84,7 +84,7 @@ Routing metadata required on every Consultation Request Pack: `id`, `owner`, `ta
 |---|---|
 | Code complete | Implementation matches the brief and the stream acceptance targets. Required tests exist. |
 | Merge-ready | C-1, C-2, C-3, and applicable C-4/C-5 are green. Every AC is `pass` or explicitly deferred by an active RR. Reviewer has accepted the MRP. |
-| Integration-ready | Staging migration dry-run and the feature-flag backfill have been exercised. Dual-read behavior matches RR-0001 when that constraint applies. |
+| Integration-ready | Staging migration dry-run and the feature-flag backfill have been exercised. Dual-read behavior matches RR-MB-0001-01 when that constraint applies. |
 | Right time to land | Mobile client window allows the API shape. On-call has the flag and the rollback note. |
 
 - **Sequencing / timing rules:** Land the migration and dual-read before enabling the backfill flag. Do not enable `sort=relevance` as the default.
@@ -113,4 +113,4 @@ Routing metadata required on every Consultation Request Pack: `id`, `owner`, `ta
 | Version | Date | Change | Source | Approved by |
 |---|---|---|---|---|
 | 1 | 2026-10-27 | Initial runbook from CI, package scripts, and branch protection. T-1 covers schema changes. | Scenario 1 bootstrap | Sam |
-| 2 | 2026-11-02 | Exploration policy: T-1 CRPs for schema-affecting ranking changes must attach the discriminating latency probe. | RR-0002 | Sam |
+| 2 | 2026-11-02 | Exploration policy: T-1 CRPs for schema-affecting ranking changes must attach the discriminating latency probe. | RR-MB-0001-02 | Sam |

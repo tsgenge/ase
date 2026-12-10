@@ -7,7 +7,7 @@ Worked scenarios for using the Agentic Software Engineering packs in an agentic 
 - Skills from this repo are installed under `.cursor/skills/` (or the user skills store).
 - Artifacts live under `ase/` as described in the root [README](../README.md).
 - Humans approve Mission Briefs, Mentorship Packs, Workflow Runbooks, and Resolution Records. Agents draft, escalate, execute, and assemble evidence.
-- Humans name the artifact and the outcome in chat ("Approve MB-0001", "Decision on CRP-0001: option A"). Agents do not infer an approval or a decision. If the artifact, the outcome, or whether the message is an approval is ambiguous, the agent stops and asks.
+- Humans name the artifact and the outcome in chat ("Approve MB-0001", "Decision on CRP-MB-0001-01: option A"). Agents do not infer an approval or a decision. If the artifact, the outcome, or whether the message is an approval is ambiguous, the agent stops and asks.
 - "Agent" means a Cursor Agent / Composer session working against the repo.
 
 ## Skills used

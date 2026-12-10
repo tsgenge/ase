@@ -9,10 +9,10 @@ This is the `ase/` tree from [scenario 2](../02-feature-relevance-sort.md) after
 | [missions/MB-0001/MB-0001-catalog-relevance-sort.md](missions/MB-0001/MB-0001-catalog-relevance-sort.md) | `MB-0001@2`, done |
 | [missions/MB-0001/mentorship/MP-MB-0001.md](missions/MB-0001/mentorship/MP-MB-0001.md) | `MP-MB-0001@2` from `MP-catalog-general@2`, closed |
 | [missions/MB-0001/continuity/CP-MB-0001.md](missions/MB-0001/continuity/CP-MB-0001.md) | Mission closed |
-| [missions/MB-0001/consults/CRP-0001-relevance-schema.md](missions/MB-0001/consults/CRP-0001-relevance-schema.md) | Resolved by RR-0001 |
-| [missions/MB-0001/resolutions/RR-0001-relevance-schema.md](missions/MB-0001/resolutions/RR-0001-relevance-schema.md) | Active |
-| [missions/MB-0001/resolutions/RR-0002-merge-mb-0001.md](missions/MB-0001/resolutions/RR-0002-merge-mb-0001.md) | Active |
-| [missions/MB-0001/merge-readiness/MRP-0001-catalog-relevance-sort.md](missions/MB-0001/merge-readiness/MRP-0001-catalog-relevance-sort.md) | Accepted via RR-0002 |
+| [missions/MB-0001/consults/CRP-MB-0001-01-relevance-schema.md](missions/MB-0001/consults/CRP-MB-0001-01-relevance-schema.md) | Resolved by RR-MB-0001-01 |
+| [missions/MB-0001/resolutions/RR-MB-0001-01-relevance-schema.md](missions/MB-0001/resolutions/RR-MB-0001-01-relevance-schema.md) | Active |
+| [missions/MB-0001/resolutions/RR-MB-0001-02-merge-mb-0001.md](missions/MB-0001/resolutions/RR-MB-0001-02-merge-mb-0001.md) | Active |
+| [missions/MB-0001/merge-readiness/MRP-MB-0001-catalog-relevance-sort.md](missions/MB-0001/merge-readiness/MRP-MB-0001-catalog-relevance-sort.md) | Accepted via RR-MB-0001-02 |
 
 This repo has a single cross-cutting source pack, so the mission pack is only a little smaller than its source. The saving grows with domain and folder packs: a mission loads only the packs its touch set matches.
 

@@ -53,11 +53,14 @@ created: 2026-10-28
 
 ## 4. Curated context [core]
 
-- **Key files / modules:** `src/catalog/items-query.ts`, `src/catalog/items-handler.ts`, `db/migrations/`, `test/items-list.contract.ts`, `scripts/bench/catalog-list.sh`.
+- **Touch set:**
+  - Files / modules: `src/catalog/items-query.ts`, `src/catalog/items-handler.ts`, `db/migrations/`, `test/items-list.contract.ts`, `scripts/bench/catalog-list.sh`.
+  - Domains: Catalog, ranking.
+  - Change classes: Query behavior, additive schema migration, flagged backfill.
+- **Key files / modules:** `src/catalog/items-query.ts`, `src/catalog/items-handler.ts`.
 - **Architectural boundaries:** Catalog schema only. Billing is out of the touch set.
 - **Known gotchas:** About 2M rows. An unindexed sort will miss AC-5. App-memory sorting will not hold the cardinality.
 - **Mentorship Packs in scope:** `ase/missions/MB-0001/mentorship/MP-MB-0001.md`, derived from `MP-catalog-general@2`.
-- **Domains / change classes:** Catalog, ranking. Query behavior, additive schema migration, flagged backfill.
 - **Mentorship rules relied on:** `MP-catalog-general@2#R-2` (schema escalation), `#R-3` (default sort), `#R-5` (latency probe).
 - **Workflow Runbook entry point:** `WR-catalog-default@2` entry gate, then S-1.
 - **Examples to follow:** None at the time this brief was approved. This mission is the example.

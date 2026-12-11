@@ -6,7 +6,7 @@ applies_to: all          # cross-cutting: all | domain: [<domain names>] | folde
 summary: <one line used to select this pack without reading its body>
 parent: none             # MP ID this pack narrows, or none
 version: 1
-status: draft            # draft | active | deprecated | retired | closed
+status: draft            # draft | active | deprecated | retired
 owner: <human>
 ---
 
@@ -71,7 +71,7 @@ Rules are tagged `[invariant]` (must hold) or `[preference]` (guides trade-offs)
 
 ## 6. Lifecycle and references [extend]
 
-- **Precedence:** <!-- org > cross-cutting > domain > folder > change-class, or as defined -->
+- **Precedence:** <!-- org < cross-cutting < domain < folder < change-class, or as defined -->
 - **Deprecations:**
 - **Retirement rules:**
 - **References:** <!-- APIs, runbooks, examples -->

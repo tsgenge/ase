@@ -8,7 +8,7 @@ risk_tier: medium        # low | medium | high (per Workflow Runbook)
 urgency: blocking        # blocking | soon | whenever
 trigger: WR-<slug> T-#   # or "MB-0000 envelope: <item>"
 mission: MB-0000@<version>
-continuity_pack: ase/missions/MB-0000/continuity/CP-MB-0000.md
+continuity_pack: <missionsPath>/MB-0000/continuity/CP-MB-0000.md
 resolution: none         # RR ID once resolved
 created: <YYYY-MM-DD>
 ---

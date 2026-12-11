@@ -7,7 +7,7 @@ description: Raise a Consultation Request Pack, a structured, routable escalatio
 
 Template: [template.md](references/template.md). Save to `<missionsPath>/MB-NNNN/consults/CRP-MB-NNNN-NN-<slug>.md`, under the mission it belongs to. The ID embeds the mission number, so consults in different missions never collide. Allocate `NN` within the mission only: search `<missionsPath>/MB-NNNN/consults/` for the highest existing `CRP-MB-NNNN-` sequence and add one, starting at `01`.
 
-**Repo options.** This skill runs only inside a mission, so it never prompts for options itself. Read `missionsPath` from this skill's `references/options.json` (written by `ase-set-options` when the mission was set up) and use it wherever this skill says `ase/missions`; default `ase/missions` when unset.
+**Repo options.** This skill runs only inside a mission, so it never prompts for options itself. Read `missionsPath` and `commitAfterAseAction` from this skill's `references/options.json` (written by `ase-set-options` when the mission was set up) and use `missionsPath` wherever this skill says `ase/missions`; default `ase/missions` when unset. When `commitAfterAseAction` is `true`, commit each pack create, update, or resolution with a message naming the artifact; when `false` or unset, leave changes uncommitted.
 
 ## When to raise one
 
@@ -26,7 +26,7 @@ Do not raise one for decisions inside the envelope. Make those decisions and not
 4. **Gather evidence by running things:** benchmarks, tests, repro steps, query plans, data volume counts. Label estimates as estimates.
 5. **Write 2–3 viable options.** Include defer or do-nothing only if it is genuinely viable. Give each option its own blast radius and rollback.
 6. **Recommend** one option, then end with a single crisp question that can be answered by naming an option.
-7. **Update the Continuity Pack:** set `pending_consult`, `reset_reason: consult-pending`, and the routing hints.
+7. **Update the Continuity Pack:** add this CRP's ID to `pending_consults` (multiple open CRPs are allowed), set `reset_reason: consult-pending`, and the routing hints.
 8. **Notify the human** in three lines: CRP ID and target role, urgency, the question.
 
 ## Quality check
@@ -40,7 +40,7 @@ Do not raise one for decisions inside the envelope. Make those decisions and not
 
 The human's answer must name this pack and the option or outcome. A question, a new constraint, or an unclear choice is not a decision: ask, or set `status: answered`, add the reply under **Follow-up**, and revise the pack. Use `ase-resolution-record` only after the decision is explicit. Then set this pack to `status: resolved` and `resolution:` to the new RR's full ID (for example `RR-MB-0001-01`).
 
-Resolving the pack closes the **decision loop** only — it does not execute the decision. The Resolution Record must leave the Continuity Pack's `pending_execution` set (and `Execute <RR ID>` as a next action) unless the human explicitly directed immediate execution. A separate agent resuming from the pack should find the remaining work there.
+Resolving the pack closes the **decision loop** only — it does not execute the decision. The Resolution Record workflow removes this pack's ID from the Continuity Pack's `pending_consults` and leaves `pending_execution` set (with `Execute <RR ID>` as a next action) unless the human explicitly directed immediate execution. A separate agent resuming from the pack should find the remaining work there.
 
 ## Retrospective packs
 

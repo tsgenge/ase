@@ -2,11 +2,11 @@
 id: CP-MB-0000
 mission: MB-0000
 mission_version: 1
-status: open             # open | closed (closed on merge approval — final update, do not reopen)
+status: open             # open | closed (closed on MRP accept — final update, do not reopen)
 updated: <YYYY-MM-DDThh:mm>
 reset_reason: handoff     # handoff | compaction | agent-swap | end-of-day | consult-pending | other
 owner: <owner of the next action>
-pending_consult: none     # CRP ID or none
+pending_consults: []     # CRP IDs awaiting a decision; multiple may be open
 resolutions: []           # RR IDs relied on
 pending_execution: []     # RR IDs decided but whose consequences are not yet applied
 ---
@@ -47,4 +47,4 @@ pending_execution: []     # RR IDs decided but whose consequences are not yet ap
 - **Reset reason:**
 - **Owner of next action:**
 - **Risk notes:**
-- **Routing hints:** <!-- if a consult is pending: CRP ID, target role, urgency -->
+- **Routing hints:** <!-- if consults are pending: CRP IDs, target roles, urgency -->

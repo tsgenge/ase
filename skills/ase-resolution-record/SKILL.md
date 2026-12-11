@@ -7,7 +7,7 @@ description: Record a Resolution Record — the durable version-controlled decis
 
 Template: [template.md](references/template.md). Save to `<missionsPath>/MB-NNNN/resolutions/RR-MB-NNNN-NN-<slug>.md`, under the mission it belongs to. The ID embeds the mission number, so records in different missions never collide. Allocate `NN` within the mission only: search `<missionsPath>/MB-NNNN/resolutions/` for the highest existing `RR-MB-NNNN-` sequence and add one, starting at `01`.
 
-**Repo options.** This skill runs only inside a mission, so it never prompts for options itself. Read `missionsPath` from this skill's `references/options.json` (written by `ase-set-options` when the mission was set up) and use it wherever this skill says `ase/missions`; default `ase/missions` when unset.
+**Repo options.** This skill runs only inside a mission, so it never prompts for options itself. Read `missionsPath` and `commitAfterAseAction` from this skill's `references/options.json` (written by `ase-set-options` when the mission was set up) and use `missionsPath` wherever this skill says `ase/missions`; default `ase/missions` when unset. When `commitAfterAseAction` is `true`, commit each record write and loop-closure update with a message naming the artifact; when `false` or unset, leave changes uncommitted.
 
 **Repo paths.** Resolve `<mentorshipPackPath>` from this repo's `ase-mentorship-pack` skill `references/options.json` and `<workflowRunbookPath>` from `ase-workflow-runbook`'s; use the defaults (`docs/constitution/`, `docs/runbooks/`) when unset.
 
@@ -34,7 +34,7 @@ The default policy below applies unless the Mentorship Pack's governance section
    - CRP → `status: resolved`, `resolution:` set to this RR's full ID
    - MRP → `review_outcome` set to this RR's full ID
    - Mission Brief → if the decision changes it, bump `version`, add a section 8 row, add the RR's full ID to `resolutions`
-   - Continuity Pack → clear `pending_consult`, add the RR's full ID to `resolutions`, and set `pending_execution: [<RR ID>]` unless the human explicitly directed immediate execution in the same message. Add `Execute <RR ID>` as the first next action so a fresh agent can pick up the work.
+   - Continuity Pack → for each CRP this RR resolves, remove that CRP ID from `pending_consults`; add the RR's full ID to `resolutions`; if its consequences are not yet applied, append the RR ID to `pending_execution` unless the human explicitly directed immediate execution in the same message. Add `Execute <RR ID>` as the first next action so a fresh agent can pick up the work.
 9. **Stop.** Closing the loop ends the resolution workflow. A resolution records a decision; it does not authorize executing its consequences. Do not change code, docs, config, or tests in the same turn unless the human's message explicitly directs implementation (e.g. "resolve and apply", "implement option A"). Otherwise report the closed-loop state (RR ID, CRP resolved, CP updated, `pending_execution` set) and await instruction.
 
 ## Never

@@ -8,9 +8,10 @@ status: draft            # draft | active | closed (approved with the Mission Br
 sources:                 # every source pack read during selection, at the version excerpted
   - MP-<slug>@<version>
 selection_basis:         # what the selection was matched against
-  touch_set: [<paths from Mission Brief §4>]
-  domains: [<domains>]
-  change_classes: [<change kinds>]
+  touch_set:
+    files_modules: [<paths or globs from Mission Brief §4 touch set>]
+    domains: [<domains>]
+    change_classes: [<change kinds>]
 generated: <YYYY-MM-DD>
 ---
 

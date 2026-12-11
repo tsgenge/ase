@@ -15,8 +15,8 @@ risk_tiers:              # definitions used by Mission Briefs and packs
 
 # WR-<slug>: <title>
 
-<!-- Repo runbooks live at docs/runbooks/WR-<slug>.md and are canonical.
-     Mission runbooks live at ase/missions/MB-NNNN/WR-MB-NNNN.md and are
+<!-- Repo runbooks live at <workflowRunbookPath>/WR-<slug>.md and are canonical.
+     Mission runbooks live at <missionsPath>/MB-NNNN/WR-MB-NNNN.md and are
      optional delta files: they list only deviations from `parent`, cite
      parent entries as WR-<slug>@<v>#S-n / #C-n / #T-n, and number their own
      new entries fresh. Omit sections with no mission-specific content. -->
@@ -92,12 +92,12 @@ Routing metadata required on every Consultation Request Pack: `id`, `owner`, `ta
 
 ## 8. Layered readiness and integration scheduling [extend]
 
-| Level | Definition (testable) |
-|---|---|
-| Code complete | |
-| Merge-ready | |
-| Integration-ready | |
-| Right time to land | |
+| Level | `readiness` token | Definition (testable) |
+|---|---|---|
+| Code complete | `code-complete` | |
+| Merge-ready | `merge-ready` | |
+| Integration-ready | `integration-ready` | |
+| Right time to land | `right-time-to-land` | |
 
 - **Sequencing / timing rules:**
 

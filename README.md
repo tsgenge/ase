@@ -9,7 +9,7 @@ Schemas follow the book's Appendix A reference tables. This repo covers **what**
 [SpecKit](https://github.com/ase-spec/speckit) is a framework for building and maintaining software specifications. It provides a structured approach to defining, managing, and evolving software specifications. However, it absolutely sucks at handling unknown unknowns; the process of feedback, dealing with those spanners and 11th hour cock ups that define engineering in complex systems. It smells of waterfall, grounded in a fiction of how non-engineers *think software* should be built, and engineers intuit this (correctly in the authors view).
 ASE provides a feedback orientated, bounded mechanism that builds reliable trust at scale. More importantly (probably), its actually engaging for the engineer to take part in the process. Agents are given autonomy and freedom (unless speckit tasks) while providing clear constraints and validations, that are checked throughout. Engineers are involved when it matters and are key players in critical mission breaking decisions. They aren't sidelined.
 
-Read [Spec Kit PDLC](./background/Spec%20Kit%20PDLC.md.md) for a quick comparison between ASE and Spec Kit.
+Read [Spec Kit PDLC](./background/Spec%20Kit%20PDLC.md) for a quick comparison between ASE and Spec Kit.
 Read [Paradoxes](./background/Paradoxes.md) for a deeper dive into the paradoxes of agent driven software engineering.
 Read [Clusters](./background/Clusters.md) for an overview of the powers of agents and how we can use them.
 
@@ -26,7 +26,7 @@ Read [Clusters](./background/Clusters.md) for an overview of the powers of agent
 | Resolution Record | `RR-MB-NNNN-NN` | Agent drafts; risk-tiered human approval | Human | Consult answered or merge review concluded | [ase-resolution-record](skills/ase-resolution-record/SKILL.md) |
 | Merge-Readiness Pack | `MRP-MB-NNNN` | Agent | Human merge judgment | Delivery | [ase-merge-readiness](skills/ase-merge-readiness/SKILL.md) |
 
-Each skill folder holds `SKILL.md` (usage) and `template.md` (schema). Humans can fill templates by hand. Agents use the skills.
+Each skill folder holds `SKILL.md` (usage) and one or more schema templates under `references/`. Humans can fill templates by hand. Agents use the skills.
 
 ## Lifecycle
 
@@ -72,12 +72,12 @@ flowchart LR
 | 6 | Agent | *reset hit -->* | Update Continuity Pack at reset points |
 | 7 | Agent | *boundary hit -->* | Raise Consultation Request Pack |
 | 8 | Human | | Decide on Consultation Request Pack |
-| 9 | Agent |  | Create & Close Resolution Record, return to 5|
+| 9 | Agent |  | Create & Close Resolution Record, set pending_execution, stop until "Execute RR" instruction |
 | 10 | Agent | Assemble Merge-Readiness Pack | |
 | 11 | Human | Judge Merge-Readiness Pack | |
-| 11 | Human | | Reject MRP, raise points, return to 7 |
-| 12 | Human | Accept MRP (agent closes mission artifacts; merge per repo policy) | |
-| 13 | Agent | Close mission | |
+| 12 | Human | | Reject MRP, raise points, return to 7 |
+| 13 | Human | Accept MRP (agent closes mission artifacts; merge per repo policy) | |
+| 14 | Agent | Close mission | |
 
 ## Mentorship at scale
 

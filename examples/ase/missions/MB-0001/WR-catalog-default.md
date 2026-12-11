@@ -80,12 +80,12 @@ Routing metadata required on every Consultation Request Pack: `id`, `owner`, `ta
 
 ## 8. Layered readiness and integration scheduling [extend]
 
-| Level | Definition (testable) |
-|---|---|
-| Code complete | Implementation matches the brief and the stream acceptance targets. Required tests exist. |
-| Merge-ready | C-1, C-2, C-3, and applicable C-4/C-5 are green. Every AC is `pass` or explicitly deferred by an active RR. Reviewer has accepted the MRP. |
-| Integration-ready | Staging migration dry-run and the feature-flag backfill have been exercised. Dual-read behavior matches RR-MB-0001-01 when that constraint applies. |
-| Right time to land | Mobile client window allows the API shape. On-call has the flag and the rollback note. |
+| Level | `readiness` token | Definition (testable) |
+|---|---|---|
+| Code complete | `code-complete` | Implementation matches the brief and the stream acceptance targets. Required tests exist. |
+| Merge-ready | `merge-ready` | C-1, C-2, C-3, and applicable C-4/C-5 are green. Every AC is `pass` or explicitly deferred by an active RR. Reviewer has accepted the MRP. |
+| Integration-ready | `integration-ready` | Staging migration dry-run and the feature-flag backfill have been exercised. Dual-read behavior matches RR-MB-0001-01 when that constraint applies. |
+| Right time to land | `right-time-to-land` | Mobile client window allows the API shape. On-call has the flag and the rollback note. |
 
 - **Sequencing / timing rules:** Land the migration and dual-read before enabling the backfill flag. Do not enable `sort=relevance` as the default.
 

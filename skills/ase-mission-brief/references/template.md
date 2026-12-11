@@ -7,12 +7,12 @@ owner: <accountable human>
 approver: <approving human>
 approved: <YYYY-MM-DD>
 risk_tier: low           # low | medium | high (as defined in the Workflow Runbook)
-mentorship: ase/missions/MB-0000/mentorship/MP-MB-0000.md   # focused pack the agent loads
+mentorship: <missionsPath>/MB-0000/mentorship/MP-MB-0000.md   # focused pack the agent loads
 mentorship_packs:        # source packs it was derived from (its `sources`)
   - MP-<slug>@<version>
-runbook: WR-<slug>@<version>   # repo-wide runbook in docs/runbooks/
-mission_runbook: none          # ase/missions/MB-0000/WR-MB-0000.md, only when the mission deviates
-continuity_pack: ase/missions/MB-0000/continuity/CP-MB-0000.md   # or "inline" to use a Current State section
+runbook: WR-<slug>@<version>   # repo-wide runbook under <workflowRunbookPath>/
+mission_runbook: none          # <missionsPath>/MB-0000/WR-MB-0000.md, only when the mission deviates
+continuity_pack: <missionsPath>/MB-0000/continuity/CP-MB-0000.md   # or "inline" to use a Current State section
 resolutions: []          # RR IDs that changed this brief
 created: <YYYY-MM-DD>
 ---
@@ -49,11 +49,14 @@ created: <YYYY-MM-DD>
 
 <!-- Pointers, not pasted content. -->
 
-- **Key files / modules:**
+- **Touch set:** <!-- authoritative scope for pack selection and drift checks -->
+  - Files / modules: <paths or globs the mission may affect>
+  - Domains: <domain names>
+  - Change classes: <kinds of change>
+- **Key files / modules:** <!-- representative entry points inside the touch set -->
 - **Architectural boundaries:**
 - **Known gotchas:**
 - **Mentorship Packs in scope:** <!-- mission pack path; source packs it draws on -->
-- **Domains / change classes:** <!-- used with key files to select source packs -->
 - **Mentorship rules relied on:** <!-- references such as MP-<slug>@<v>#R-n, not copies -->
 - **Workflow Runbook entry point:** <!-- repo runbook ID@version; mission runbook path if any -->
 - **Examples to follow:**

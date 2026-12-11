@@ -42,7 +42,7 @@ Once set, apply the options throughout:
 1. **Collect intent.** Brainstorm with the human: objective, user value, non-goals, constraints, risks, candidate approaches. Ask at most 5 questions per round. Stop once every `[core]` section can be filled.
 2. **Load governing artifacts.** Read the cross-cutting Mentorship Packs in `<mentorshipPackPath>` for owners and risk tiers, and the applicable Workflow Runbook(s) in `<workflowRunbookPath>/`. If no active repo runbook covers this work, create one first with `ase-workflow-runbook` ("Create a repo runbook") and get it activated before drafting sections 6 and 7. Record the runbook as `ID@version` in the frontmatter. Reference its checks and triggers from sections 6 and 7; do not copy them. Do not read every source pack; step 4 selects them.
 3. **Draft.** Fill every `[core]` section. Fill `[extend]` sections only with content the human supplied. Write unknowns as `OPEN: <question>`. Never invent rules, owners, roles, or thresholds. If the mission needs gates, checks, triggers, or stage behavior the repo runbook does not provide, create a mission runbook `<missionsPath>/MB-NNNN/WR-MB-NNNN.md` with `ase-workflow-runbook` ("Create a mission runbook") and set `mission_runbook:` in the frontmatter. If the repo runbook covers everything, set `mission_runbook: none` and create no file.
-4. **Form the mission mentorship pack.** Once section 4 names the touch set, use `ase-mentorship-pack` ("Form a mission pack") to write `<missionsPath>/MB-NNNN/mentorship/MP-MB-NNNN.md`. Set `mentorship:` to its path and list its `sources` under `mentorship_packs`. Cite mentorship rules from sections 5 and 7 by reference (`MP-<slug>@<v>#R-n`); do not copy them into the brief.
+4. **Form the mission mentorship pack.** Once section 4's Touch set field is filled, use `ase-mentorship-pack` ("Form a mission pack") to write `<missionsPath>/MB-NNNN/mentorship/MP-MB-NNNN.md`. Set `mentorship:` to its path and list its `sources` under `mentorship_packs`. Cite mentorship rules from sections 5 and 7 by reference (`MP-<slug>@<v>#R-n`); do not copy them into the brief.
 5. **Completeness check.**
    - Every acceptance property has an ID (`AC-n`), a check method, and the evidence it requires.
    - Every must-escalate item names a target role.
@@ -50,7 +50,7 @@ Once set, apply the options throughout:
    - Curated context holds pointers, not pasted content.
    - The conceptual plan has checkpoints and slow-mode triggers, not a step script.
    - No `OPEN:` items remain, unless the human explicitly accepts them.
-   - The mission pack exists, every touch-set path was matched against source pack `applies_to`, and every excluded invariant has a reason.
+   - The mission pack exists, the Touch set field names the files/modules, domains, and change classes used for selection, every touch-set path was matched against source pack `applies_to`, and every excluded invariant has a reason.
    - `runbook:` names an active repo runbook at `ID@version`; `mission_runbook:` is either `none` or a WR-MB-NNNN file whose deviations are listed for approval.
 6. **Approval.** Show the human a summary: objective, ACs, envelope, open items, and the mentorship selection (source packs included, invariants excluded, load-on-demand conditions). Approving the brief approves that selection; set the mission pack `status: active` with the brief. Do not set `status` from "looks good", "go", or "I'll accept or reject". The message must name this brief and say to approve it. Approval sets `status: approved` only — `active` requires a separate, explicit execute instruction (see "Status lifecycle"). If the artifact, the outcome, or any acceptance property is ambiguous, stop and ask. On an explicit approval, set `status: approved`, `approver`, and `approved` date.
 
@@ -69,9 +69,9 @@ Once set, apply the options throughout:
 2. Pass the runbook entry gate (repo runbook, then mission runbook if present).
 3. Stay inside the autonomy envelope. Make allowed decisions yourself and note them in the Continuity Pack.
 4. When you hit a must-escalate decision, a consult trigger, or a slow-mode trigger that requires a consult, use `ase-consultation-request`.
-4b. **Ad-hoc decisions during execution or review.** Any decision made outside the autonomy envelope — including verbal decisions and PR/review comments that change code, approach, or constraints — MUST be captured before merge: raise a Consultation Request Pack (retrospective packs are allowed; see `ase-consultation-request`), get the human's explicit decision, record a Resolution Record, and bump the brief per "Changing an approved brief". A review comment that changes code IS a decision boundary even if the human does not frame it as a question.
-5. At reset points, use `ase-continuity-pack`.
-6. At delivery, use `ase-merge-readiness`.
+5. **Ad-hoc decisions during execution or review.** Any decision made outside the autonomy envelope — including verbal decisions and PR/review comments that change code, approach, or constraints — MUST be captured before merge: raise a Consultation Request Pack (retrospective packs are allowed; see `ase-consultation-request`), get the human's explicit decision, record a Resolution Record, and bump the brief per "Changing an approved brief". A review comment that changes code IS a decision boundary even if the human does not frame it as a question.
+6. At reset points, use `ase-continuity-pack`.
+7. At delivery, use `ase-merge-readiness`.
 
 ## Closing a mission
 

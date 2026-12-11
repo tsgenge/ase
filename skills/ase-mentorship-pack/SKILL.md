@@ -55,7 +55,7 @@ A repo needs exactly one active `cross-cutting` pack. Add narrower packs when a 
 
 ## Form a mission pack
 
-Run this while drafting a Mission Brief, once its touch set (section 4 key files and boundaries), domains, and change classes are known. The goal is the smallest pack that carries every rule that can bind this mission.
+Run this while drafting a Mission Brief, once its section 4 Touch set is known. The goal is the smallest pack that carries every rule that can bind this mission.
 
 ```
 - [ ] 1. Select source packs from frontmatter
@@ -84,7 +84,7 @@ Run this while drafting a Mission Brief, once its touch set (section 4 key files
 ## Keep a mission pack current
 
 - **Source pack updated during the mission** (approved bump to a listed source): re-excerpt the affected items, update `sources`, bump `version`, add a refresh log row, and note the change in the Continuity Pack. If the update adds or tightens an `[invariant]`, it applies from that point. If it relaxes one, it applies only after the human acknowledges it for this mission.
-- **Touch set grows:** re-run selection for the new paths. Load the needed source sections, add them to the mission pack, bump `version`, and log it. If the growth breaches the brief's envelope, raise a Consultation Request Pack first.
+- **Touch set grows:** re-run selection for the new paths, domains, or change classes. Load the needed source sections, add them to the mission pack, bump `version`, and log it. If the growth breaches the brief's envelope, raise a Consultation Request Pack first.
 - **Entry gate and resume:** compare each `sources` version with the source pack's current `version`. Refresh before continuing if any differ.
 - **Never** edit a rule in a mission pack to change what it says, or drop an invariant to save space without listing it under Excluded.
 - When the mission is `done`, set the mission pack `status: closed` and leave it as the record of what governed it. Do not refresh it after that.

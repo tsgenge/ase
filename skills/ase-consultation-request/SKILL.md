@@ -26,7 +26,7 @@ Do not raise one for decisions inside the envelope. Make those decisions and not
 4. **Gather evidence by running things:** benchmarks, tests, repro steps, query plans, data volume counts. Label estimates as estimates.
 5. **Write 2–3 viable options.** Include defer or do-nothing only if it is genuinely viable. Give each option its own blast radius and rollback.
 6. **Recommend** one option, then end with a single crisp question that can be answered by naming an option.
-7. **Update the Continuity Pack:** set `pending_consult`, `reset_reason: consult-pending`, and the routing hints.
+7. **Update the Continuity Pack:** add this CRP's ID to `pending_consults` (multiple open CRPs are allowed), set `reset_reason: consult-pending`, and the routing hints.
 8. **Notify the human** in three lines: CRP ID and target role, urgency, the question.
 
 ## Quality check
@@ -40,7 +40,7 @@ Do not raise one for decisions inside the envelope. Make those decisions and not
 
 The human's answer must name this pack and the option or outcome. A question, a new constraint, or an unclear choice is not a decision: ask, or set `status: answered`, add the reply under **Follow-up**, and revise the pack. Use `ase-resolution-record` only after the decision is explicit. Then set this pack to `status: resolved` and `resolution:` to the new RR's full ID (for example `RR-MB-0001-01`).
 
-Resolving the pack closes the **decision loop** only — it does not execute the decision. The Resolution Record must leave the Continuity Pack's `pending_execution` set (and `Execute <RR ID>` as a next action) unless the human explicitly directed immediate execution. A separate agent resuming from the pack should find the remaining work there.
+Resolving the pack closes the **decision loop** only — it does not execute the decision. The Resolution Record workflow removes this pack's ID from the Continuity Pack's `pending_consults` and leaves `pending_execution` set (with `Execute <RR ID>` as a next action) unless the human explicitly directed immediate execution. A separate agent resuming from the pack should find the remaining work there.
 
 ## Retrospective packs
 

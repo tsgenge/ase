@@ -71,7 +71,7 @@ Do not paste pack sections other than Summary — link to the pack instead. If `
 3. **Build the scope-to-proof map.** Every `AC-n` → check → evidence → status (`pass` | `fail` | `partial` | `not verified`). Do not omit an AC that failed. Each row's acceptance-property cell must restate the brief's AC text (verbatim or faithful condensation) — never the check method alone; the pack must be reviewable without opening the brief.
 4. **Fill the plan ledger.** Compare conceptual plan checkpoints with what was executed. Give every divergence a rationale, plus a Resolution Record if the runbook requires approval for it.
 5. **Fill the remaining sections.** Always fill `[core]`. Fill `[extend]` where the runbook requires it or risk tier is high.
-6. **Set the readiness level** using the runbook definitions (repo runbook as modified by the mission runbook). Any `fail` or unapproved divergence means not merge-ready; say so in the Summary. Check the continuity pack for `pending_execution` status; any unfinished work indicates we are not ready to merge. Advise the human, referencing the outstanding work or decisions required.
+6. **Set `readiness:`** to the runbook's `readiness` token whose definition is met (repo runbook as modified by the mission runbook). Any `fail` or unapproved divergence means not merge-ready; say so in the Summary. Check the continuity pack for `pending_execution` status; any unfinished work indicates we are not ready to merge. Advise the human, referencing the outstanding work or decisions required.
 7. **Raise the PR** and record its URL in the pack frontmatter (see "Raising the PR" and "PR body").
 
 Summary rules: five lines at most, covering readiness level, AC status counts, open risks, and decisions needed from the reviewer.

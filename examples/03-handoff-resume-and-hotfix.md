@@ -36,7 +36,7 @@ Agent rewrites (not appends):
 | Next steps | 1) Fix tie-break test fixture 2) Finish contract tests for default sort unchanged 3) Only then start Stream 3 backfill job |
 | Dead ends | On-read compute without cache (bench fail); sorting in app memory (rejected — cardinality) |
 | Evidence pointers | `tmp/bench-bets/`, CI run URL, failing test name |
-| Handoff | `owner: Riley`, `pending_consult: none`, `mission_version: 2` |
+| Handoff | `owner: Riley`, `pending_consults: []`, `mission_version: 2` |
 
 Sam skims for one minute (the pack's design goal), commits Continuity Pack + WIP branch, pings Riley with the path only — not a essay.
 
@@ -106,7 +106,7 @@ Agent reproduces, tries composite index `(vendor_id, relevance_score, id)` vs re
 
 If the "easy" fix is changing score weights:
 
-Agent raises `CRP-MB-0002-01` (`trigger: MB-0002 envelope: score formula`), Continuity `pending_consult`, three-line notify to Alex. Alex rejects weight changes during incident → `RR-MB-0002-01` (`MUST NOT` retune relevance in hotfix missions; `SHOULD` open a follow-up MB). Brief stays on index path. Recording the RR ends the turn — the agent stops with `pending_execution` set on the Continuity Pack, and the index path resumes on the next instruction.
+Agent raises `CRP-MB-0002-01` (`trigger: MB-0002 envelope: score formula`), Continuity `pending_consults`, three-line notify to Alex. Alex rejects weight changes during incident → `RR-MB-0002-01` (`MUST NOT` retune relevance in hotfix missions; `SHOULD` open a follow-up MB). Brief stays on index path. Recording the RR ends the turn — the agent stops with `pending_execution` set on the Continuity Pack, and the index path resumes on the next instruction.
 
 If the index fix stays in envelope, skip CRP; note decision in Continuity as `within envelope`.
 

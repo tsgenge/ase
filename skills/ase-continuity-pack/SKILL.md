@@ -15,10 +15,10 @@ Template: [template.md](references/template.md). Use one file per mission, at `<
 - Before context compaction or a session reset
 - Agent swap
 - End of day / end of working session
-- Raising a Consultation Request Pack (set `pending_consult`)
-- A Resolution Record arrives (clear `pending_consult`, record the decision, and set `pending_execution` for any RR whose consequences are not yet applied)
+- Raising a Consultation Request Pack (add its ID to `pending_consults`)
+- A resolved Consultation Request Pack's Resolution Record arrives (remove the resolved CRP ID(s) from `pending_consults`, record the decision, and append any RR whose consequences are not yet applied to `pending_execution`)
 - An ad-hoc decision is made during review or execution outside the envelope — but only record it in **Decisions and constraints** once its Resolution Record is approved (`status: active`); until then note it under Current snapshot as `pending <RR ID>`
-- Merge-Readiness Pack accepted — final update: set `status: closed`, record the PR URL as the merge reference in **Current snapshot**, confirm `pending_consult`/`pending_execution` are empty. Do not clear or delete the pack; CRPs and RRs link back to it and git keeps the history.
+- Merge-Readiness Pack accepted — final update: set `status: closed`, record the PR URL as the merge reference in **Current snapshot**, confirm `pending_consults`/`pending_execution` are empty. Do not clear or delete the pack; CRPs and RRs link back to it and git keeps the history.
 
 ## Update workflow
 

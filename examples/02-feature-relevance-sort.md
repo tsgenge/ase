@@ -132,7 +132,7 @@ Agent (auto, because envelope + `WR-catalog-default T-1`):
 
 1. Stops schema work.
 2. Fills CRP: one-sentence decision, options A (column + phased backfill) vs B' (on-read + stricter cache + accept cold-path deferral), evidence table pointing at benchmark files, blast radius, rollback, crisp question.
-3. Updates Continuity Pack: `pending_consult`, `reset_reason: consult-pending`, owner → Alex.
+3. Updates Continuity Pack: `pending_consults: [CRP-MB-0001-01]`, `reset_reason: consult-pending`, owner → Alex.
 4. Notifies Sam in three lines:
 
 > CRP-MB-0001-01 for Alex (blocking). Schema change for relevance_score vs compute-on-read with cache. Question: Approve A with phased rollout and backfill, or require B' until next release window?
@@ -177,7 +177,7 @@ Alex:
 Agent then sets `RR-MB-0001-01` to `status: active` and closes the loop:
 
 1. Sets CRP-MB-0001-01 → `resolved`, `resolution: RR-MB-0001-01`.
-2. Updates the Continuity Pack: clear `pending_consult`, add the decision, set `pending_execution: [RR-MB-0001-01]`, next steps = `Execute RR-MB-0001-01` — implement option A under the RR constraints.
+2. Updates the Continuity Pack: removes `CRP-MB-0001-01` from `pending_consults`, adds the decision, sets `pending_execution: [RR-MB-0001-01]`, next steps = `Execute RR-MB-0001-01` — implement option A under the RR constraints.
 3. Bumps the Mission Brief to `@2` with a section 8 changelog row and appends `RR-MB-0001-01` to `resolutions`. The proposed brief edit is now applied.
 
 Then the resolution workflow **stops**: the agent reports the closed-loop state (RR ID, CRP resolved, CP updated, `pending_execution` set) and awaits instruction. It does not start implementing option A in the same turn — executing a resolution is a separate step.

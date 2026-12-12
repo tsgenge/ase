@@ -20,7 +20,7 @@ Reuse an existing PR on re-review. When `createPrAtMergeReadiness` is `true` or 
 
 1. **GitHub CLI:** `gh pr create --base <target> --head <branch>` (body per "PR body" below).
 2. **GitHub MCP server** if configured.
-3. **Neither available:** push the branch, then give the human the compare URL (`https://github.com/<owner>/<repo>/compare/<base>...<head>?expand=1`) and the ready-to-paste body. Record `pr: pending` in the pack frontmatter until the link exists.
+3. **Neither available:** for remote delivery, push the branch and give the human the compare URL (`https://github.com/<owner>/<repo>/compare/<base>...<head>?expand=1`) and ready-to-paste body. For local delivery without a remote, provide the branch, reviewed commit and body. Record `pr: pending` until the link exists.
 
 After the PR exists, record its URL in `pr` and commit. If the PR is pending, retain the reviewed branch and commit as the delivery reference.
 
@@ -93,7 +93,9 @@ A failed AC blocks acceptance. A `partial` or `not verified` AC blocks it unless
 
 Require an active brief, an active acceptance RR for this review, the same reviewed work and passing delivery gates. If blocked, retain the judgment and blocker in history, keep the current outcome pending and hold closure and merge. Recheck once cleared. Changed work or governing requirements require fresh evidence and a new review.
 
-On success, set `review_outcome: accepted`, link the RR, update the round disposition and recalculate readiness including reviewer acceptance. Refresh the Summary and any existing PR body. Close the brief, CP and mission mentorship pack together per `ase-mission-brief`. Record the PR URL or, when pending, the branch and reviewed commit. Commit and push closure to the delivery branch. On interruption, reconcile the same review and complete missing closure steps before any merge. Keep later governance edits separate from closed artifacts.
+On success, set `review_outcome: accepted`, link the RR, update the round disposition and recalculate readiness including reviewer acceptance. Refresh the Summary and any existing PR body. Close the brief, CP and mission mentorship pack together per `ase-mission-brief`. Record the PR URL or, when pending, the branch and reviewed commit.
+
+Commit closure on the delivery branch. For local review with a pending PR, that commit completes closure. For an existing PR or remote delivery, push the closure commit to the delivery branch. On interruption, reconcile the same review and complete missing closure steps before any merge. Keep later governance edits separate from closed artifacts.
 
 ## After closure
 

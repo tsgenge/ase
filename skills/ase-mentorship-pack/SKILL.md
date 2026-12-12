@@ -43,6 +43,8 @@ A repo needs exactly one active `cross-cutting` pack. Add narrower packs when a 
 6. **Map** each `[invariant]` that is essential to a Workflow Runbook gate, check, or trigger in the `Enforced via` column. If no gate exists yet, write `none: propose WR gate`.
 7. **Human review.** Do not set `status: active` until the human names this pack and tells you to activate it. If the message could be a comment, a content edit, or an approval, ask which. Then set `status: active` and `version: 1`.
 
+On human-approved deprecation or retirement, record the date, reason and successor in the changelog. Activate the successor to a cross-cutting pack in the same change to maintain exactly one active pack. Re-evaluate affected active mission selections before resuming. If required coverage is missing, hold the affected path and ask the owner.
+
 ## Authoring rules
 
 - Encode outcomes, quality criteria, preferences, and boundaries.
@@ -83,11 +85,11 @@ Run this while drafting a Mission Brief, once its section 4 Touch set is known. 
 
 ## Keep a mission pack current
 
-- **Source pack updated during the mission** (approved bump to a listed source): re-excerpt the affected items, update `sources`, bump `version`, add a refresh log row, and note the change in the Continuity Pack. If the update adds or tightens an `[invariant]`, it applies from that point. If it relaxes one, it applies only after the human acknowledges it for this mission.
+- **Source pack updated during the mission** (approved bump to a listed source): re-excerpt the affected items, update `sources`, bump `version`, add a refresh log row, and note the change in the Continuity Pack. If the update adds or tightens an `[invariant]`, it applies from that point. For a relaxation, keep the earlier invariant and its versioned citation in force until the human acknowledges the change for this mission. Record the pending exception and subsequent acknowledgement (actor, date and source) in the refresh log and CP. Sync the brief’s source references on refresh.
 - **Touch set grows:** re-run selection for the new paths, domains, or change classes. Load the needed source sections, add them to the mission pack, bump `version`, and log it. If the growth breaches the brief's envelope, raise a Consultation Request Pack first.
-- **Entry gate and resume:** compare each `sources` version with the source pack's current `version`. Refresh before continuing if any differ.
+- **Entry gate and resume:** compare each source version and status against the current source packs. Re-run selection if a source is missing, deprecated or retired. Refresh before continuing.
 - **Never** edit a rule in a mission pack to change what it says, or drop an invariant to save space without listing it under Excluded.
-- When the mission is `done`, set the mission pack `status: closed` and leave it as the record of what governed it. Do not refresh it after that.
+- When the mission is `done` or `superseded`, set the mission pack `status: closed` and leave it as the record of what governed it. Do not refresh it after that.
 
 ## Proposing an update (inferred mentorship)
 
@@ -109,7 +111,7 @@ Propose this to the human; do not edit the pack yet:
 
 Place the rule in the narrowest pack where it holds. A lesson from one folder does not belong in the cross-cutting pack.
 
-On approval: apply the edit only after the human names the source pack and accepts the proposed principle in words you can write down. If you would have to paraphrase, restate the principle and wait. Then assign the next `R-n` if it is a new rule, bump `version`, and add a changelog row. Link the Resolution Record if the change came from one. Then refresh any active mission pack that lists this source. Do not update mentorship packs in completed missions, they remain a historical record for standards at the time of work.
+On approval: apply the edit only after the human names the source pack and accepts the proposed principle in words you can write down. If you would have to paraphrase, restate the principle and wait. Then assign the next `R-n` if it is a new rule, bump `version`, and add a changelog row. Link the Resolution Record if the change came from one. Then refresh any active mission pack that lists this source. Leave closed mission packs frozen as the record of the standards in force.
 
 ## Applying a pack (agent)
 

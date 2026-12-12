@@ -92,9 +92,9 @@ Sam:
 
 Sam:
 
-> Per the runbook exploration policy: give me three independent approaches for relevance v1. One must argue against a new indexed column. Define the discriminating check first. Do not implement production code.
+> Execute MB-0001. Per the runbook exploration policy, give me three independent approaches for relevance v1. One must argue against a new indexed column. Define the discriminating check first. Do not implement production code.
 
-Agent proposes:
+Agent records activation in section 8, checks the governing versions and passes the entry gate before proposing the bets.
 
 | Bet | Approach | Discriminating check |
 |---|---|---|
@@ -177,12 +177,12 @@ Alex:
 Agent then sets `RR-MB-0001-01` to `status: active` and closes the loop:
 
 1. Sets CRP-MB-0001-01 → `resolved`, `resolution: RR-MB-0001-01`.
-2. Updates the Continuity Pack: removes `CRP-MB-0001-01` from `pending_consults`, adds the decision, sets `pending_execution: [RR-MB-0001-01]`, next steps = `Execute RR-MB-0001-01` — implement option A under the RR constraints.
+2. Updates the Continuity Pack: removes `CRP-MB-0001-01` from `pending_consults`, adds the decision, sets `pending_execution: [RR-MB-0001-01]`, next action = `Await authorization for RR-MB-0001-01`.
 3. Bumps the Mission Brief to `@2` with a section 8 changelog row and appends `RR-MB-0001-01` to `resolutions`. The proposed brief edit is now applied.
 
 Then the resolution workflow **stops**: the agent reports the closed-loop state (RR ID, CRP resolved, CP updated, `pending_execution` set) and awaits instruction. It does not start implementing option A in the same turn — executing a resolution is a separate step.
 
-Sam commits `MB-0001` at version 2, `RR-MB-0001-01`, the resolved `CRP-MB-0001-01`, and the updated Continuity Pack onto `mb-0001/relevance-impl`. On the next instruction the agent executes `RR-MB-0001-01`; Step 5 cuts stream branches from that commit. Uncommitted files in Sam's folder are not visible to the other worktrees.
+Sam commits `MB-0001` at version 2, `RR-MB-0001-01`, the resolved `CRP-MB-0001-01`, and the updated Continuity Pack onto `mb-0001/relevance-impl`. Step 5 starts with explicit authorization. Uncommitted files in Sam's folder are not visible to the other worktrees.
 
 **Artifact state:** mission unblocked on `mb-0001/relevance-impl` once `RR-MB-0001-01` is executed; agents may touch schema within RR constraints.
 
@@ -196,11 +196,19 @@ Sam commits `MB-0001` at version 2, `RR-MB-0001-01`, the resolved `CRP-MB-0001-0
 
 ### Interaction (Parallel Decomposition)
 
-Execution resumes from the Continuity Pack — the agent clears `pending_execution` as `RR-MB-0001-01`'s consequences are applied and verified.
+Sam:
+
+> Resume MB-0001.
+
+Agent:
+
+> I verified the snapshot and entry gates. Option A is approved and queued. Should I execute RR-MB-0001-01?
 
 Sam:
 
-> Split remaining work into streams with allowed surface area and verification. Cap at three. Merge one at a time.
+> Execute RR-MB-0001-01. Split remaining work into streams with allowed surface area and verification. Cap at three. Merge one at a time.
+
+The agent records Sam's instruction and scope in Continuity before starting. It keeps the RR queued across handoffs until all consequences are applied and verified.
 
 Agent proposes:
 
@@ -212,7 +220,7 @@ Agent proposes:
 
 Sam approves the stream plan. Each stream gets its own branch, cut from that commit on `mb-0001/relevance-impl`, and its own worktree. Git will not check the same branch out in two worktrees, so the stream agents commit only to their own branches. Sam merges those branches back one at a time, with verification after each merge. One owner updates the Continuity Pack on `mb-0001/relevance-impl` after each merge, and again at end of day (see also [Scenario 3](03-handoff-resume-and-hotfix.md) for a deeper handoff).
 
-During implementation, Agent makes an **within-envelope** decision (index column order) and notes it in Continuity as `within envelope` — no CRP.
+During implementation, Agent makes a **within-envelope** decision (index column order) and notes it in Continuity as `within envelope` — no CRP. After verifying all three streams, the agent records the evidence and clears `RR-MB-0001-01` from `pending_execution`.
 
 ---
 
@@ -237,12 +245,18 @@ Agent:
 3. Scope-to-proof map: each `AC-n` → pass/fail/partial.
 4. Plan ledger: conceptual checkpoints vs executed; schema path divergence justified by RR-MB-0001-01.
 5. Exploration archive: bets A/B/C summaries + pointers.
-6. Readiness level per runbook (e.g. merge-ready; integration-ready pending staging backfill flag exercise).
+6. Record `readiness: code-complete` and `review_outcome: pending`. The runbook requires reviewer acceptance for `merge-ready`.
 7. Five-line Summary for the PR.
 
 ### Human review (post-plan review over code review)
 
-Alex reads: Summary → scope-to-proof → Risk and rollout. Drills into dual-read and migration diff only. Asks for one missing contract test; Sam/Agent push fix; Agent updates MRP verification bundle.
+Alex spots a gap while checking the evidence.
+
+> Can we add the tie-break contract test?
+
+The expected order already appears in AC-3. The agent logs the request against AC-3 in Continuity, adds the test within the approved envelope, reruns the required checks and refreshes the MRP and PR evidence at `7f3c21a`. A request to change tie-break order would instead stop that path for consultation.
+
+If Alex reports that the team already agreed to change the default sort on a call, the agent records the speaker, meeting date, words and any work already done in a retrospective CRP. It asks Alex to confirm the outcome against the new ID, keeps the path blocked through RR approval and reconciles any existing changes against the revised brief.
 
 Alex:
 
@@ -267,13 +281,13 @@ Agent creates `RR-MB-0001-02-merge-mb-0001.md`:
   - Runbook: propose optional check `C-n` or strengthen exploration policy evidence requirement.
   - Mission Brief template: `none` (or add a reusable AC pattern later).
 
-As with every resolution, recording it ends the turn — the agent reports the closed loop and awaits instruction.
+The record stays draft pending medium-risk review. Alex replies:
 
-Alex:
+> Approve RR-MB-0001-02 for the reviewed revision 7f3c21a.
 
-> Approve Mentorship update as a preference for now. Enforced via: exploration evidence on CRPs for T-1. Apply MP bump to @2. Runbook note in exploration policy — Sam can take WR@2.
+The agent activates the RR, verifies both queues are empty, checks the revision and delivery gates, and records `review_outcome: accepted`, `review_resolution: RR-MB-0001-02` and `readiness: merge-ready`. It closes the mission at acceptance, commits the closure and pushes it to the PR branch. Sam merges later. The closed mission pack retains the rules from `MP-catalog-general@1`.
 
-On resume the agent applies the approved edits, changelog rows, and links them in `RR-MB-0001-02`. The agent never merges the PR itself unless the repo sets `mergePrOnAccept: true`; by default it prompts the human, and Sam completes the PR and merges into main. With `accept` + merge the mission closes: `MB-0001` `status: done` (merge reference in section 8), `CP-MB-0001` `status: closed`, `MP-MB-0001` `status: closed`. The packs stay as the audit trail — nothing is deleted.
+Alex separately approves the exact proposed preference for `MP-catalog-general` and Sam approves the `WR-catalog-default` exploration note. The agent applies those repo updates and links both new versions in the RR.
 
 ---
 
@@ -287,7 +301,7 @@ ase/
   runbooks/WR-catalog-default.md            # @2 (exploration evidence note)
   missions/MB-0001/
     MB-0001-catalog-relevance-sort.md       # @2, status: done
-    mentorship/MP-MB-0001.md                # @2, refreshed from MP-catalog-general@2, closed
+    mentorship/MP-MB-0001.md                # @1, frozen at acceptance
     continuity/CP-MB-0001.md
     consults/CRP-MB-0001-01-relevance-schema.md   # resolved → RR-MB-0001-01
     resolutions/
@@ -308,18 +322,23 @@ sequenceDiagram
   Priya->>Sam: Messy intent
   Sam->>Agent: ase-mission-brief
   Agent->>Sam: Draft MB-0001
-  Sam->>Agent: Answers / approve
+  Sam->>Agent: Approve, then execute MB-0001
   Sam->>Agent: Disposable bets
   Agent->>Agent: ase-continuity-pack
   Agent->>Sam: CRP-MB-0001-01 (T-1 schema)
   Sam->>Alex: Route CRP
   Alex->>Sam: Option A
   Sam->>Agent: ase-resolution-record RR-MB-0001-01
-  Agent->>Agent: Implement streams
+  Alex->>Agent: Approve RR-MB-0001-01
+  Sam->>Agent: Execute RR-MB-0001-01
+  Agent->>Agent: Implement and verify streams
   Agent->>Sam: ase-merge-readiness MRP-MB-0001
   Sam->>Alex: PR + MRP
   Alex->>Agent: Accept + mentorship lesson
-  Agent->>Alex: RR-MB-0001-02 + MP/WR bumps
+  Agent->>Alex: Draft RR-MB-0001-02
+  Alex->>Agent: Approve RR-MB-0001-02
+  Agent->>Agent: Check gates and close mission
+  Agent->>Alex: Propose MP and WR updates
 ```
 
 ## Paradoxes exercised

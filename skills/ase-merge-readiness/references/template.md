@@ -8,11 +8,14 @@ mentorship: MP-MB-0000@<version>   # mission pack in force at delivery
 mentorship_packs:        # its sources
   - MP-<slug>@<version>
 resolutions: []          # RR IDs relied on
-readiness: code-complete # code-complete | merge-ready | integration-ready | right-time-to-land
-pr: <link>
+readiness: incomplete    # incomplete | code-complete | merge-ready | integration-ready | right-time-to-land
+branch: <delivery branch>
+reviewed_commit: <implementation SHA>
+pr: pending              # pending | PR URL
 risk_tier: low
 created: <YYYY-MM-DD>
-review_outcome: pending  # pending | accepted | changes-required | rejected (RR ID once recorded)
+review_outcome: pending  # pending | accepted | changes-required | rejected
+review_resolution: none  # none | RR ID for this round
 ---
 
 # MRP-MB-0000: <title>
@@ -20,6 +23,12 @@ review_outcome: pending  # pending | accepted | changes-required | rejected (RR 
 ## Summary [core]
 
 <!-- At most 5 lines: readiness, AC status counts, open risks, decisions needed. -->
+
+## Review history [core]
+
+| Reviewed commit | Reviewer | Date | Judgment | Resolution Record | Blocker or disposition |
+|---|---|---|---|---|---|
+| | | | | | |
 
 ## 1. Scope-to-proof map [core]
 

@@ -41,7 +41,7 @@ superseded_by: none
 
 ## 5. Linked artifacts and evidence [core]
 
-- **Triggering pack(s):**
+- **Triggering pack(s):** <!-- For an MRP include the reviewed implementation commit. -->
 - **Evidence relied on:** <!-- pointers into the CRP/MRP evidence or manifest IDs -->
 - **Tool outputs:**
 
@@ -55,6 +55,8 @@ superseded_by: none
 | Mission Brief (active / template) | none / <proposed edit> | proposed / applied (MB-0000@<v>) |
 
 ## 7. Supersession and history [extend]
+
+<!-- For a replacement record the prior work, any remaining obligations and how CP queues were reconciled at activation. -->
 
 - **Supersedes:**
 - **Superseded by:**

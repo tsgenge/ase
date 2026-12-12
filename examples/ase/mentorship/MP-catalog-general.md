@@ -21,7 +21,7 @@ Rules are tagged `[invariant]` (must hold) or `[preference]` (guides trade-offs)
 - **Architecture map / key modules and boundaries:** HTTP handlers in `src/catalog/`, query layer in `src/catalog/items-query.ts`, migrations in `db/migrations/`. Billing is a separate service and a separate schema. Do not cross that boundary from catalog work.
 - **UI surfaces:** Storefront search results page. Mobile clients shipped against the current query-param shape; new params must be optional.
 - **Tech stack:** Node, Postgres. CI is `.github/workflows/ci.yml`.
-- **Agent role here:** Draft and execute catalog changes inside an approved Mission Brief. Escalate schema changes and anything outside the brief's envelope. Do not invent product weights or API defaults.
+- **Agent role here:** Draft and execute catalog changes inside an active Mission Brief. Escalate schema changes and anything outside the brief's envelope. Do not invent product weights or API defaults.
 
 ## 2. Engineering intent [core]
 

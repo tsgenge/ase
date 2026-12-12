@@ -39,22 +39,23 @@ Create `WR-MB-NNNN` only when the mission needs gates, checks, triggers, or stag
 2. **List deviations only.** For each change, cite the parent entry it overrides or extends (`WR-<slug>@<v>#S-n`, `#C-n`, `#T-n`). Never copy parent content into the mission runbook.
 3. **Number new entries fresh** within the mission runbook (`S-1`, `C-1`, `T-1`, ...). Citations include the WR slug (`WR-MB-NNNN T-1`), so they cannot collide with parent IDs.
 4. **Fill only the sections that deviate.** Omit sections with no mission-specific content.
-5. **Approve with the brief.** Show the deviations in the brief approval summary.
+5. **Approve with the brief.** Show the deviations in the brief approval summary. Activate the mission runbook on approval. At entry and resume require an active delta whose `parent` matches the brief's active repo runbook version. Stop on a mismatch and obtain approval for reconciled deviations before applying them.
 
 ## Rules
 
 - Every escalation trigger has a condition, target role, risk tier, and urgency.
 - Every stage lists its required outputs (which packs, and which fields must be filled).
-- Readiness levels are defined in testable terms.
+- Define baseline readiness in section 8, including testable code-complete and merge-ready conditions. Higher levels build on earlier ones. Identify any reviewer condition separately from technical requirements. State whether an active RR can defer a partial or unverified AC. Use `incomplete` below code-complete.
+- Section 3 owns each deterministic check's command, stages and applicability. Reference that table from gates and briefs. Resolve conflicting definitions before continuing.
 - Where the harness or CI supports it, wire deterministic gates into hooks or CI rather than relying on the agent reading the runbook. Record where each gate is wired under Commands and triggers.
 - Packs produced because a trigger fired cite the trigger ID.
-- **Ad-hoc change capture:** Any change made after brief approval that alters scope, approach, constraints, or public surface — including review-comment-driven changes — requires a Resolution Record linked in the brief's section 8 before merge-readiness. SHOULD be enforced deterministically where the harness supports it (e.g. a CI check that `resolutions:` is non-empty when the diff touches files outside the brief's declared touch set).
+- **Ad-hoc change capture:** Apply `ase-consultation-request` to changes in agreed behavior, scope, approach, constraints or public surface and any trigger. Require the active RR linked in brief section 8 before implementation, or reconcile retrospective work before continuing. Track routine corrections to existing ACs in Continuity and verification evidence. Where possible, check for a matching active RR on scope drift in CI.
 - A mission runbook never overrides a parent gate silently: each override names the parent entry and the reason.
 - When a mission runbook gate proves reusable, propose promoting it into the repo runbook through a Resolution Record's roll-back section at merge-readiness. Do not edit the repo runbook during the mission.
 
 ## Applying a runbook (agent)
 
-1. Pass the entry gate before any change. If it fails, stop and report. When a mission runbook exists, its entry gate applies on top of the parent's.
+1. Pass the entry gate before execution and on resume. Check active governing versions including any mission delta's parent. Apply its entry gate on top of the repo gate. If a gate fails, stop and report.
 2. Work stage by stage. A gate either passes with evidence or stops work. Where a mission runbook overrides a parent stage, check, or trigger, the mission version governs for this mission only.
 3. Follow the exploration policy before committing to an approach.
 4. When a `T-n` condition is met, use `ase-consultation-request` and cite the full trigger ID (`WR-<slug> T-n` or `WR-MB-NNNN T-n`).

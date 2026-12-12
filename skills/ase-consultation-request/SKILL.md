@@ -1,6 +1,6 @@
 ---
 name: ase-consultation-request
-description: Raise a Consultation Request Pack, a structured, routable escalation that asks a human or role to decide at a decision boundary. It contains routing metadata, a one-sentence decision statement, options and trade-offs, evidence, blast radius and rollback, and a crisp question. Use when an agent hits a must-escalate decision, a Workflow Runbook escalation trigger, or anything outside the Mission Brief autonomy envelope, or when a human wants a decision framed for someone else.
+description: Raise a Consultation Request Pack, a structured, routable escalation that asks a human or role to decide at a decision boundary. It contains routing metadata, a one-sentence decision statement, options and trade-offs, evidence, blast radius and rollback, and a crisp question. Use when an agent hits a must-escalate decision, a Workflow Runbook escalation trigger, or anything outside the Mission Brief autonomy envelope, when human feedback changes agreed requirements, when a verbal decision needs retrospective confirmation, or when a human wants a decision framed for someone else.
 ---
 
 # Consultation Request Pack
@@ -16,13 +16,15 @@ Template: [template.md](references/template.md). Save to `<missionsPath>/MB-NNNN
 - A decision not covered by the autonomy envelope
 - A Mentorship Pack contradiction that the pack's own rules cannot resolve
 
-Do not raise one for decisions inside the envelope. Make those decisions and note them in the Continuity Pack.
+Classify human input by its effect, including chat, calls, PR comments and direct edits. A runbook trigger, envelope breach or change to agreed behavior, scope, approach, constraints or public surface takes precedence over routine discretion. Stop the affected path and consult before applying it. If the intent is unclear, quote the comment and ask what behavior is expected.
+
+For an in-envelope correction that only implements or proves an existing acceptance property (e.g. a missing tie-break test), cite the comment and AC in Continuity, correct it under existing execution authority and refresh the evidence. Record other allowed decisions there too. A reusable lesson can separately prompt a source Mentorship Pack proposal.
 
 ## Workflow
 
 1. **Stop** work on the affected path. Continue unaffected work only if the envelope allows it.
 2. **Create** the pack from the template with `status: open`. Fill all routing metadata.
-3. **Cite the trigger:** a `WR-<slug> T-n` ID or a Mission Brief envelope item.
+3. **Cite the trigger:** a full runbook trigger ID, brief envelope item, or the affected brief section and source of an ad-hoc change.
 4. **Gather evidence by running things:** benchmarks, tests, repro steps, query plans, data volume counts. Label estimates as estimates.
 5. **Write 2–3 viable options.** Include defer or do-nothing only if it is genuinely viable. Give each option its own blast radius and rollback.
 6. **Recommend** one option, then end with a single crisp question that can be answered by naming an option.
@@ -36,15 +38,17 @@ Do not raise one for decisions inside the envelope. Make those decisions and not
 - Every option states its risk, cost, and timeline.
 - Facts are separated from estimates.
 
-## After the decision
+## Handling replies
 
-The human's answer must name this pack and the option or outcome. A question, a new constraint, or an unclear choice is not a decision: ask, or set `status: answered`, add the reply under **Follow-up**, and revise the pack. Use `ase-resolution-record` only after the decision is explicit. Then set this pack to `status: resolved` and `resolution:` to the new RR's full ID (for example `RR-MB-0001-01`).
+If the target is ambiguous, first ask which CRP the reply concerns. Record the speaker, date, original words and source (link or meeting reference) under **Follow-up**. For questions, new constraints or ambiguous replies, set `answered`, respond with evidence, revise the options and ask one focused question. Keep both `open` and `answered` in `pending_consults`. Never infer a decision from “looks good”.
 
-Resolving the pack closes the **decision loop** only — it does not execute the decision. The Resolution Record workflow removes this pack's ID from the Continuity Pack's `pending_consults` and leaves `pending_execution` set (with `Execute <RR ID>` as a next action) unless the human explicitly directed immediate execution. A separate agent resuming from the pack should find the remaining work there.
+Confirm the target role and require the human to name this CRP and the option or outcome. Use `ase-resolution-record`. While the RR is draft, keep the consult pending and note its draft ID in Continuity. Only RR activation sets `resolved` and `resolution`, removes this ID from the queue and records any remaining work. Report whether execution still needs authorization.
+
+If the target role explicitly withdraws a named unresolved request, record who, when and why, set `withdrawn`, leave `resolution: none` and remove only its ID from Continuity. Mark the related draft as withdrawn in its history and leave it inactive. Reassess the trigger before proceeding. If it still applies, keep the path blocked and route a replacement consult.
 
 ## Retrospective packs
 
-When a decision boundary is discovered *after* the decision was already made (post-implementation review, PR comments, verbal direction), you may still raise a pack: set `status: resolved`, `resolution:` to the RR's full ID at creation, note "raised retrospectively" under **Follow-up**, and set `created` to the date the boundary was identified. The pack exists to make the decision auditable and routable — do not skip it because the decision already happened.
+For a decision discovered after the fact, follow the same open → confirmation → active RR process. Set `created` to the discovery date. Mark **Follow-up** “raised retrospectively”, preserve the original source and distinguish work already applied from remaining work. Record actual alternatives and known evidence, flagging missing details. Ask the responsible human to confirm against the new ID before drafting the RR. Verify existing changes against the approved outcome before scheduling any further work.
 
 ## Example (abridged)
 

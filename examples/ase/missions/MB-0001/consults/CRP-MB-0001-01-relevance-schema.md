@@ -67,4 +67,4 @@ Add a stored `relevance_score` column with a phased backfill, or keep computing 
 
 ## Follow-up
 
-Alex answered in chat on 2026-10-29: option A, phased rollout, backfill behind a flag, dual-read for one release. Recorded in RR-MB-0001-01. No clarifying questions were asked.
+Alex in chat on 2026-10-29, “Decision on CRP-MB-0001-01: option A. Phased rollout, backfill behind flag, dual-read for one release. Record it.” The agent kept the request pending until Alex approved RR-MB-0001-01.

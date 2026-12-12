@@ -9,12 +9,12 @@ approved: 2026-10-28
 risk_tier: medium
 mentorship: ase/missions/MB-0001/mentorship/MP-MB-0001.md
 mentorship_packs:
-  - MP-catalog-general@2
-runbook: WR-catalog-default@2
+  - MP-catalog-general@1
+runbook: WR-catalog-default@1
+mission_runbook: none
 continuity_pack: ase/missions/MB-0001/continuity/CP-MB-0001.md
 resolutions:
   - RR-MB-0001-01
-  - RR-MB-0001-02
 created: 2026-10-28
 ---
 
@@ -60,9 +60,9 @@ created: 2026-10-28
 - **Key files / modules:** `src/catalog/items-query.ts`, `src/catalog/items-handler.ts`.
 - **Architectural boundaries:** Catalog schema only. Billing is out of the touch set.
 - **Known gotchas:** About 2M rows. An unindexed sort will miss AC-5. App-memory sorting will not hold the cardinality.
-- **Mentorship Packs in scope:** `ase/missions/MB-0001/mentorship/MP-MB-0001.md`, derived from `MP-catalog-general@2`.
-- **Mentorship rules relied on:** `MP-catalog-general@2#R-2` (schema escalation), `#R-3` (default sort), `#R-5` (latency probe).
-- **Workflow Runbook entry point:** `WR-catalog-default@2` entry gate, then S-1.
+- **Mentorship Packs in scope:** `ase/missions/MB-0001/mentorship/MP-MB-0001.md`, derived from `MP-catalog-general@1`.
+- **Mentorship rules relied on:** `MP-catalog-general@1#R-2` (schema escalation), `#R-3` (default sort).
+- **Workflow Runbook entry point:** `WR-catalog-default@1` entry gate, then S-1.
 - **Examples to follow:** None at the time this brief was approved. This mission is the example.
 - **Data model notes:** `items.created_at`, `items.purchase_count`. Version 2 adds `items.relevance_score`, written by dual-read and the flagged backfill. See RR-MB-0001-01.
 - **Resuming from:** `ase/missions/MB-0001/continuity/CP-MB-0001.md`
@@ -98,11 +98,14 @@ created: 2026-10-28
 - **Consult triggers:** `WR-catalog-default` T-1, T-2, T-5.
 - **Acceptable risk thresholds:** Medium. Additive column behind a flag is in bounds only after RR-MB-0001-01. A locking migration is not.
 
-## 8. Version management [extend]
+## 8. Version management [core]
 
 Clarifications land as deltas linked to a Resolution Record. This file is the rolled-up canonical brief.
 
 | Version | Date | Change | Resolution Record |
 |---|---|---|---|
 | 1 | 2026-10-28 | Initial brief. Relevance v1 defined as recency plus purchase count. Schema left undecided pending a probe. | — |
-| 2 | 2026-10-29 | Stored `relevance_score`, phased backfill behind a flag, dual-read for one release. AC-4 added. Status set to `done` on 2026-11-02 without a further version bump. | RR-MB-0001-01 |
+| 1 | 2026-10-28 | Sam approved the brief and mentorship selection. | — |
+| 1 | 2026-10-28 | Sam ordered execution. Brief active. | — |
+| 2 | 2026-10-29 | Stored `relevance_score`, phased backfill behind a flag, dual-read for one release. AC-4 added. | RR-MB-0001-01 |
+| 2 | 2026-11-02 | Alex accepted `7f3c21a` after verification. Mission `done`. https://example.org/catalog-api/pull/42 | RR-MB-0001-02 |

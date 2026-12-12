@@ -11,20 +11,18 @@ Template: [template.md](references/template.md). Save to `<missionsPath>/MB-NNNN
 
 This skill runs only inside a mission, so it never prompts for options itself. Read `createPrAtMergeReadiness`, `mergePrOnAccept`, `missionsPath`, and `commitAfterAseAction` from this skill's `references/options.json` (written by `ase-set-options` when the mission was set up). Use `missionsPath` wherever this skill says `ase/missions` (default `ase/missions`). When `commitAfterAseAction` is `true`, commit each pack write with a message naming the artifact; when `false` or unset, leave changes uncommitted (the PR-raise and closure commits in this skill are required regardless — they are part of delivery, not optional bookkeeping).
 
-- `createPrAtMergeReadiness: true` — follow "Raising the PR" and open the PR without waiting to be asked. Unset (`null`) behaves as `true`, matching the original always-raise behavior.
-- `createPrAtMergeReadiness: false` — assemble the pack and stop at step 7's pack completion; give the human the branch and the ready-to-paste PR body, and record `pr: pending` until they confirm a PR exists.
-- `mergePrOnAccept: true` — on an `accept` review outcome, merge the PR yourself (see Review step 5). The option is the standing authorization; no further confirmation is needed.
-- `mergePrOnAccept: false` or unset — never merge the PR. On `accept`, prompt the human to complete the merge in the repo. Mission artifacts are closed at `accept` regardless (see Review step 5); merging is a repo-level step, not a mission gate. Unset (`null`) behaves as `false`: merging is a human action unless the repo opts in.
+- `createPrAtMergeReadiness: true` or unset — follow “Raising the PR”. When false, hand the human the branch and ready-to-paste body at step 7. Record `pr: pending` until a URL exists.
+- `mergePrOnAccept: true` gives standing authority to merge the recorded PR after final acceptance and successful closure. When false or unset, the human merges. See “After closure”.
 
 ## Raising the PR (agent)
 
-When `createPrAtMergeReadiness` is `true`, raise the pull request without waiting to be asked — use whatever is available, in this order:
+Reuse an existing PR on re-review. When `createPrAtMergeReadiness` is `true` or unset and there is no PR, raise the pull request without waiting to be asked — use whatever is available, in this order:
 
 1. **GitHub CLI:** `gh pr create --base <target> --head <branch>` (body per "PR body" below).
 2. **GitHub MCP server** if configured.
 3. **Neither available:** push the branch, then give the human the compare URL (`https://github.com/<owner>/<repo>/compare/<base>...<head>?expand=1`) and the ready-to-paste body. Record `pr: pending` in the pack frontmatter until the link exists.
 
-After the PR exists, set `pr:` in the pack frontmatter to its URL and commit. Opening the PR is as far as this skill goes on its own — merging is governed by `mergePrOnAccept` at review time (see Review step 5).
+After the PR exists, record its URL in `pr` and commit. If the PR is pending, retain the reviewed branch and commit as the delivery reference.
 
 ## PR body
 
@@ -63,30 +61,43 @@ Do not paste pack sections other than Summary — link to the pack instead. If `
 - [ ] 4. Plan ledger
 - [ ] 5. Remaining sections
 - [ ] 6. Readiness level and summary
-- [ ] 7. Raise the PR when `createPrAtMergeReadiness` is `true` (otherwise hand branch + PR body to the human); record URL in pack frontmatter
+- [ ] 7. Record the reviewed revision and PR URL or pending branch per repo options
 ```
 
-1. **Load governing artifacts:** the Mission Brief at its current version, the repo Workflow Runbook (`runbook:`) and the mission runbook (`mission_runbook:`) if one exists, together with their required outputs, the mission mentorship pack with its source pack versions, and all Resolution Records for the mission. Verify every post-brief decision has a linked RR — scan the diff for changes not covered by an AC or RR.
+1. **Load governing artifacts:** current Mission Brief, repo and mission runbooks with required outputs, mission mentorship pack and its sources, Continuity (including inline) and mission RRs. Check the diff against the touch set, ACs and active decisions. Route unrecorded decisions through `ase-consultation-request`. Check routine corrections against the cited AC and evidence.
 2. **Run every required check now.** Record the command, result, and output location. Never report a check that was not run; write `not run: <reason>` instead.
 3. **Build the scope-to-proof map.** Every `AC-n` → check → evidence → status (`pass` | `fail` | `partial` | `not verified`). Do not omit an AC that failed. Each row's acceptance-property cell must restate the brief's AC text (verbatim or faithful condensation) — never the check method alone; the pack must be reviewable without opening the brief.
 4. **Fill the plan ledger.** Compare conceptual plan checkpoints with what was executed. Give every divergence a rationale, plus a Resolution Record if the runbook requires approval for it.
 5. **Fill the remaining sections.** Always fill `[core]`. Fill `[extend]` where the runbook requires it or risk tier is high.
-6. **Set `readiness:`** to the runbook's `readiness` token whose definition is met (repo runbook as modified by the mission runbook). Any `fail` or unapproved divergence means not merge-ready; say so in the Summary. Check the continuity pack for `pending_execution` status; any unfinished work indicates we are not ready to merge. Advise the human, referencing the outstanding work or decisions required.
-7. **Raise the PR** and record its URL in the pack frontmatter (see "Raising the PR" and "PR body").
+6. **Set readiness** to the highest level supported by evidence under the effective runbook. Use `incomplete` if no level is met. Cap readiness at `code-complete` whenever a delivery gate is outstanding, including any required reviewer acceptance. Explain blockers in the Summary.
+7. **Prepare review.** Record the branch and exact reviewed implementation commit. Before updating a legacy pack, resolve any RR ID stored in `review_outcome` to its judgment, copy it to `review_resolution` and preserve the round in history. If the link, revision or outcome is uncertain, hold and ask. Leave closed missions frozen. When submitting revised work, preserve prior rounds and reset `review_outcome: pending` and `review_resolution: none`. Follow the PR creation option. Link the pack or supply the branch and PR body.
 
 Summary rules: five lines at most, covering readiness level, AC status counts, open risks, and decisions needed from the reviewer.
 
-## Review (human)
+## Delivery gates
 
-1. Read the Summary, then the scope-to-proof map, then Risk and rollout.
-2. Drill into the verification bundle, plan ledger, and audit trail only as needed. Open the diff for the areas the pack flags or that you doubt.
-3. Decide `accept`, `changes required`, or `reject`. The reviewer's message must name this pack and one of those outcomes. If it does not, ask before recording anything. Record it with `ase-resolution-record`, linking this MRP. If `changes required` leads to code changes, each decision-bearing change needs its own CRP+RR (retrospective packs allowed) before re-review; the agent must not apply review feedback silently.
-4. If the review revealed a reusable lesson, propose a source Mentorship Pack update (not a mission pack edit) or a repo Workflow Runbook gate or trigger through the Resolution Record's roll-back section. Mission-runbook deviations that proved generally useful are promotion candidates for the repo runbook; record them as such in the RR.
-5. **On `accept`:** close the mission artifacts — Continuity Pack `status: closed` with the PR URL as the merge reference, Mission Brief `status: done` (see `ase-mission-brief` "Closing a mission"), mission mentorship pack `status: closed`. Do not delete any of them. Commit and push these artifacts to the PR branch so the closure lands in the same PR being merged.
-   
-   If an accepted PR is later closed without merging, that is outside the mission lifecycle — do not silently reopen closed artifacts; raise it as a decision.
+Evaluate before review and again at acceptance against the current implementation and governing artifacts. Verify each required check at the stage and condition specified in the effective runbook. Require all applicable checks to pass, approved divergences, no unresolved decision or replacement affecting delivery, and empty `pending_consults` and `pending_execution`. Reconcile missing or stale CP data against CRPs, RRs and evidence before treating queues as empty.
 
-Finally, handle the repo PR merge per `mergePrOnAccept` option. This governs only who performs the merge — artifact closure above already happened on `accept`:
-- `true` — after the closure commit is pushed, merge the PR yourself: `gh pr merge` on the recorded `pr:` URL, using the merge method the repo allows (merge commit, squash, or rebase). If `gh` is unavailable or the merge fails, stop and hand the merge back to the human.
-- `false` or unset — do not merge. Tell the human the pack was accepted, the mission artifacts are closed, and the PR is ready; ask them to complete the merge in the repo.
+A failed AC blocks acceptance. A `partial` or `not verified` AC blocks it unless an active RR explicitly defers that AC and the runbook permits deferral. Preserve the actual status and cite the RR. Deferral cannot waive mandatory checks. Require all technical conditions for `merge-ready` before final acceptance. Evaluate any reviewer condition using the current review RR.
 
+## Review
+
+1. Have the reviewer inspect the Summary, scope-to-proof map, risks and supporting evidence. Respond to questions and classify comments via `ase-consultation-request`. For example, adding a missing test for an existing AC within the envelope needs a CP note and fresh evidence. Changing the expected behavior needs a CRP and active RR before implementation. Ask if uncertain.
+2. Require an explicit reviewer message naming this MRP and `accept`, `changes required` or `reject`. Record the decision via `ase-resolution-record` against the reviewed revision. While approval is outstanding keep the outcome pending. Capture any reusable lesson as a separate roll-back proposal for the source pack or repo runbook.
+3. On RR activation, append one review history row per RR with revision, reviewer, date, outcome and RR ID. Set `review_resolution` to the ID and map the human phrase to `review_outcome` as below. Update the same row on retry. Prior judgments remain historical and cannot authorize a new round.
+   - `changes required` → `changes-required`. Keep the mission open. Route each requested change as in step 1. After authorized rework, refresh checks and evidence and resubmit through Assemble.
+   - `reject` → `rejected`. Pause the mission, record the hold in brief section 8 and ask the owner to direct rework or supersession. For rework require an explicit resume, then follow the changes-required route. For supersession follow `ase-mission-brief`.
+   - `accept` → `accepted` only after the final gate below.
+
+## Final acceptance
+
+Require an active brief, an active acceptance RR for this review, the same reviewed work and passing delivery gates. If blocked, retain the judgment and blocker in history, keep the current outcome pending and hold closure and merge. Recheck once cleared. Changed work or governing requirements require fresh evidence and a new review.
+
+On success, set `review_outcome: accepted`, link the RR, update the round disposition and recalculate readiness including reviewer acceptance. Refresh the Summary and any existing PR body. Close the brief, CP and mission mentorship pack together per `ase-mission-brief`. Record the PR URL or, when pending, the branch and reviewed commit. Commit and push closure to the delivery branch. On interruption, reconcile the same review and complete missing closure steps before any merge. Keep later governance edits separate from closed artifacts.
+
+## After closure
+
+With a pending PR, report the branch and commit and wait for an actual PR URL before any merge. Confirm the URL covers the reviewed work and closure commit. If the PR has changed beyond the accepted scope, includes other unaccepted missions, or was closed unmerged, refer it to the human. Keep closed artifacts frozen.
+
+- `mergePrOnAccept: true` — merge the recorded URL with `gh pr merge` using a permitted method. If unavailable or unsuccessful, hand back to the human.
+- `false` or unset — report closure and ask the human to complete the repo merge.

@@ -19,7 +19,7 @@ superseded_by: none
 
 - **Decision:** Accept the merge of MB-0001 under the dual-read constraint already recorded in RR-MB-0001-01.
 - **Approved option:** accept
-- **Scope of approval:** The change set covered by MRP-MB-0001, including the contract test added after review. This does not approve enabling the backfill flag in production or removing dual-read.
+- **Scope of approval:** The change set at `7f3c21a` covered by MRP-MB-0001, including the contract test added after review. This does not approve enabling the backfill flag in production or removing dual-read.
 
 ## 2. Rationale and trade-offs [core]
 
@@ -39,7 +39,9 @@ superseded_by: none
 |---|---|---|---|
 | Alex | Tech lead, merge judgment | medium | 2026-11-02 |
 
-Alex: "Accept MRP-MB-0001 with the dual-read constraint from RR-MB-0001-01. Record merge judgment."
+Alex in review, 2026-11-02, “Accept MRP-MB-0001 with the dual-read constraint from RR-MB-0001-01. Record merge judgment.”
+
+Alex after reviewing the draft, “Approve RR-MB-0001-02 for the reviewed revision 7f3c21a.”
 
 ## 5. Linked artifacts and evidence [core]
 

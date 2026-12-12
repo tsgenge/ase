@@ -17,19 +17,19 @@ risk_tiers:
 
 - [x] Mission Brief active (`status: active`)
 - [x] Listed Mentorship Packs and Resolution Records loaded
-- [x] Continuity Pack read (if resuming)
+- [x] On resume, CP open, affected path unblocked and execution authority checked for each queued RR being applied
 - [x] Environment ready: `npm ci`
-- [x] Baseline checks green: `npm test && npm run lint`
+- [x] Baseline checks green on the agreed base revision: `npm test && npm run lint`
 
 ## 2. Stages and gates [core]
 
 | Stage | Checkpoint | Gate type | Stop rule | Required outputs |
 |---|---|---|---|---|
-| S-1 Understand | Brief loaded, envelope restated, open questions empty or accepted | human | Stop if any `OPEN:` remains and the human has not accepted it | Mission Brief `approved` or `active` |
+| S-1 Understand | Brief loaded, envelope restated, open questions empty or accepted | human | Stop if any `OPEN:` remains and the human has not accepted it | Mission Brief `active` |
 | S-2 Explore | Discriminating check defined before bets, when the policy applies | agentic | Stop at 3 bets or when the check has selected a winner | Evidence pointers in the Continuity Pack |
 | S-3 Implement | Streams stay inside allowed surface area | agentic | Stop on a `T-n` hit or an envelope breach | Continuity Pack at each reset |
-| S-4 Verify | C-1, C-2, and C-5 green | deterministic | Stop on a failing required check | Command, result, and output path recorded |
-| S-5 Deliver | Merge-Readiness Pack assembled | human | Not merge-ready while any AC is `fail` or any divergence lacks its required RR | Merge-Readiness Pack |
+| S-4 Verify | Applicable S-4 checks in section 3 green | deterministic | Stop on a failing required check | Command, result, and output path recorded |
+| S-5 Deliver | Merge-Readiness Pack assembled | human | Hold acceptance until section 8 and delivery gates pass | Merge-Readiness Pack |
 
 ## 3. Deterministic checks [core]
 
@@ -39,7 +39,7 @@ risk_tiers:
 | C-2 | Unit and contract tests | `npm test` | S-4, S-5 |
 | C-3 | Secret scan | `npm run scan:secrets` | S-5 |
 | C-4 | Migration dry-run | `npm run db:migrate:dry` | S-5 when a migration is in the touch set |
-| C-5 | List-endpoint contract tests | `npm test -- items-list.contract` | S-5 when `GET /catalog/items` behavior changes |
+| C-5 | List-endpoint contract tests | `npm test -- items-list.contract` | S-4 and S-5 when `GET /catalog/items` behavior changes |
 
 C-1 and C-2 are wired in `.github/workflows/ci.yml`. C-3, C-4, and C-5 run in CI when the relevant paths change. Consult triggers are agent-enforced; they are not CI jobs.
 
@@ -78,12 +78,14 @@ Routing metadata required on every Consultation Request Pack: `id`, `owner`, `ta
 | Merge-Readiness Pack | S-5 | [core], plan ledger, exploration archive |
 | Resolution Record | Each consult and merge decision | all [core] |
 
-## 8. Layered readiness and integration scheduling [extend]
+## 8. Layered readiness and integration scheduling [core]
+
+Start at `incomplete`. Each higher level requires all earlier ones.
 
 | Level | `readiness` token | Definition (testable) |
 |---|---|---|
 | Code complete | `code-complete` | Implementation matches the brief and the stream acceptance targets. Required tests exist. |
-| Merge-ready | `merge-ready` | C-1, C-2, C-3, and applicable C-4/C-5 are green. Every AC is `pass` or explicitly deferred by an active RR. Reviewer has accepted the MRP. |
+| Merge-ready | `merge-ready` | Applicable checks in section 3 pass. Every AC passes or has an active RR deferring a `partial` or `not verified` result. Both CP queues are empty, divergences approved and reviewer acceptance recorded in an active RR. |
 | Integration-ready | `integration-ready` | Staging migration dry-run and the feature-flag backfill have been exercised. Dual-read behavior matches RR-MB-0001-01 when that constraint applies. |
 | Right time to land | `right-time-to-land` | Mobile client window allows the API shape. On-call has the flag and the rollback note. |
 

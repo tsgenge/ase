@@ -3,16 +3,20 @@ id: MRP-MB-0001
 title: Catalog relevance sort
 mission: MB-0001@2
 runbook: WR-catalog-default@1
+mission_runbook: none
 mentorship: MP-MB-0001@1
 mentorship_packs:
   - MP-catalog-general@1
 resolutions:
   - RR-MB-0001-01
 readiness: merge-ready
-pr: mb-0001/relevance-impl
+branch: mb-0001/relevance-impl
+reviewed_commit: 7f3c21a
+pr: https://example.org/catalog-api/pull/42
 risk_tier: medium
 created: 2026-11-02
-review_outcome: RR-MB-0001-02
+review_outcome: accepted
+review_resolution: RR-MB-0001-02
 ---
 
 # MRP-MB-0001: Catalog relevance sort
@@ -21,15 +25,21 @@ review_outcome: RR-MB-0001-02
 
 Merge-ready. AC-1 through AC-5 are `pass` after the tie-break contract test landed. Open operational risk: backfill flag stays off until staging exercise. No further product decision. Reviewer accepted via RR-MB-0001-02. Integration-ready is the rollout note, not a merge blocker.
 
+## Review history [core]
+
+| Reviewed commit | Reviewer | Date | Judgment | Resolution Record | Blocker or disposition |
+|---|---|---|---|---|---|
+| 7f3c21a | Alex | 2026-11-02 | accept | RR-MB-0001-02 | Gates passed and mission closed |
+
 ## 1. Scope-to-proof map [core]
 
 | Acceptance property | Check | Evidence | Status |
 |---|---|---|---|
-| AC-1 | C-5 omitted-`sort` contract | `test/items-list.contract.ts` | pass |
-| AC-2 | C-5 scoring fixture | `test/items-list.contract.ts` | pass |
-| AC-3 | C-5 tied-score contract | `test/items-list.relevance-ties.contract.ts` | pass |
-| AC-4 | C-2 flag-off tests, C-4 dry-run | `test/items-relevance-flag.test.ts`, migration dry-run log | pass |
-| AC-5 | Staging p95 script | `bench/mb-0001/final-p95.txt` | pass |
+| AC-1 Omitted sort preserves order and payload | C-5 omitted-`sort` contract | `test/items-list.contract.ts` | pass |
+| AC-2 Relevance follows the scoring fixture | C-5 scoring fixture | `test/items-list.contract.ts` | pass |
+| AC-3 Tied scores ordered by ascending ID | C-5 tied-score contract | `test/items-list.contract.ts` | pass |
+| AC-4 Flag-off reads work without populated scores, dual-read for one release | C-2 flag-off tests, C-4 dry-run | `test/items-relevance-flag.test.ts`, migration dry-run log | pass |
+| AC-5 Staging p95 within +5ms of baseline | Staging p95 script | `bench/mb-0001/final-p95.txt` | pass |
 
 ## 2. Verification bundle [core]
 
@@ -39,12 +49,12 @@ Merge-ready. AC-1 through AC-5 are `pass` after the tie-break contract test land
 | C-2 | `npm test` | pass | CI test job |
 | C-3 | `npm run scan:secrets` | pass | CI secret scan |
 | C-4 | `npm run db:migrate:dry` | pass | CI migration dry-run |
-| C-5 | `npm test -- items-list.contract` | pass | CI, includes the tie-break file added in review |
+| C-5 | `npm test -- items-list.contract` | pass | CI, includes the tie-break case added in review |
 
 - **New tests added:** Scoring fixture contract, omitted-`sort` contract, tie-break contract, flag-off dual-read test.
 - **Edge and failure cases covered:** Unknown `sort` value unchanged. Empty `relevance_score` still scores via dual-read. Tied scores order by `id`.
 - **Property-style checks:** Omitted `sort` response equals the pre-change fixture.
-- **Relevant logs:** CI run for the merged pull request. Bench log at `bench/mb-0001/final-p95.txt`.
+- **Relevant logs:** CI run for the reviewed revision. Bench log at `bench/mb-0001/final-p95.txt`.
 
 ## 3. Engineering hygiene evidence [core]
 

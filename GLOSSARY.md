@@ -24,7 +24,9 @@ Terms as used in these templates, after the book's Appendix B.
 | Plan ledger | Conceptual plan vs executed plan, with a divergence map and rationale links. |
 | Exploration archive | Summarised experiments and rejected approaches, with pointers to full detail. |
 | Machine-readable manifest | Structured index of evidence building blocks: ids, pointers, optional checksums, access class. |
-| Layered readiness | Code complete (`code-complete`) → merge-ready (`merge-ready`) → integration-ready (`integration-ready`) → right time to land (`right-time-to-land`). |
+| Layered readiness | Incomplete (`incomplete`) → code complete (`code-complete`) → merge-ready (`merge-ready`) → integration-ready (`integration-ready`) → right time to land (`right-time-to-land`). |
+| Execution authority | An explicit human instruction to implement a decision, recorded with its scope in Continuity. |
+| Final acceptance | An active acceptance record for the reviewed revision with passing delivery gates and empty queues. It closes the mission independently of PR merge. |
 | Resolution Record | A durable decision record linked to its triggering pack(s) and rolled back into governance artifacts. |
 | Roll-back | Applying a resolution's lesson to a Mentorship Pack, Workflow Runbook, or Mission Brief template. |
 | Human / agent mailbox | Structured queues of artifacts awaiting human judgment, or governing agent execution. |

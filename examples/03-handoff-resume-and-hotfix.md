@@ -34,9 +34,10 @@ Agent rewrites (not appends):
 | Current snapshot | Branch `mb-0001/relevance-impl`; Stream 1 merged; Stream 2 adds `sort=relevance` parsing — tests red on tie-breaking; dual-read flag default off |
 | Decisions | RR-MB-0001-01 schema path; within-envelope: B-tree on `(relevance_score, id)` for stable ties |
 | Next steps | 1) Fix tie-break test fixture 2) Finish contract tests for default sort unchanged 3) Only then start Stream 3 backfill job |
+| Execution authority | Sam in chat, 2026-10-29, “Execute RR-MB-0001-01.” Covers all three streams. Stream 1 verified. |
 | Dead ends | On-read compute without cache (bench fail); sorting in app memory (rejected — cardinality) |
 | Evidence pointers | `tmp/bench-bets/`, CI run URL, failing test name |
-| Handoff | `owner: Riley`, `pending_consults: []`, `mission_version: 2` |
+| Handoff | `owner: Riley`, `pending_consults: []`, `pending_execution: [RR-MB-0001-01]`, `mission_version: 2` |
 
 Sam skims for one minute (the pack's design goal), commits Continuity Pack + WIP branch, pings Riley with the path only — not a essay.
 
@@ -55,7 +56,8 @@ Agent:
 1. Reads `MB-0001@2`, Continuity Pack, linked RRs.
 2. Runs `git status`, checks out branch, runs the named failing test.
 3. Notes any drift under Current snapshot (e.g. Sam pushed one more commit).
-4. Starts at **Next steps** — fixes tie-break, continues Stream 2.
+4. Verifies the active brief, open CP, governing versions, current RR and Sam's recorded authority covering Stream 2. Runs the required baseline checks against the agreed base revision. If a gate fails, stops and reports it.
+5. With gates passed, fixes the work-in-progress fixture and continues Stream 2. The RR stays queued until all streams are verified. Without recorded authority, Riley's general resume would leave that RR on hold.
 
 No new Mission Brief. No re-discovery of why schema was chosen — RR-MB-0001-01 and Continuity carry that.
 
@@ -106,7 +108,7 @@ Agent reproduces, tries composite index `(vendor_id, relevance_score, id)` vs re
 
 If the "easy" fix is changing score weights:
 
-Agent raises `CRP-MB-0002-01` (`trigger: MB-0002 envelope: score formula`), Continuity `pending_consults`, three-line notify to Alex. Alex rejects weight changes during incident → `RR-MB-0002-01` (`MUST NOT` retune relevance in hotfix missions; `SHOULD` open a follow-up MB). Brief stays on index path. Recording the RR ends the turn — the agent stops with `pending_execution` set on the Continuity Pack, and the index path resumes on the next instruction.
+The agent opens `CRP-MB-0002-01`, adds it to `pending_consults` and routes it to Alex. Alex chooses the index path and requires the weights to stay fixed. After Alex signs off on the high-risk draft, the agent activates `RR-MB-0002-01`, resolves the CRP and queues the remaining index work. It waits for Riley's “Execute RR-MB-0002-01”, records that instruction and clears the queue only after verification.
 
 If the index fix stays in envelope, skip CRP; note decision in Continuity as `within envelope`.
 
@@ -128,7 +130,7 @@ Alex:
 
 **Skills:** `ase-resolution-record`, then approved `ase-mentorship-pack` / `ase-workflow-runbook` edits
 
-Agent drafts `RR-MB-0002-02-merge-mb-0002.md`:
+Assuming the optional consult occurred, the agent drafts `RR-MB-0002-02-merge-mb-0002.md` (otherwise sequence `01`). It records the proposed governance edits separately.
 
 | Roll-back target | Proposal |
 |---|---|
@@ -136,7 +138,7 @@ Agent drafts `RR-MB-0002-02-merge-mb-0002.md`:
 | Workflow Runbook | Add brief completeness reminder or `C-n` doc check: ranking missions list filter combinations under validation plan. |
 | Mission Brief (template / future) | Example AC snippet for EXPLAIN budgets. |
 
-Alex approves Mentorship `@3` and a small WR `@3` note. The human merges the PR (default; `mergePrOnAccept: true` would let the agent run `gh pr merge`). On `accept` + merge, MB-0002's artifacts close with it — brief `status: done`, Continuity Pack and mission pack `status: closed`. Incident closed with packs, not only a Slack "we added an index."
+Alex signs off on the high-risk review RR. The agent verifies the reviewed commit, checks the runbook gates and confirms both queues are empty. It records the accepted outcome and RR link, closes MB-0002 and both mission packs and pushes the closure. The human merges later. Alex and Sam approve the separate governance proposals for the source pack and runbook respectively. The closed mission pack stays frozen.
 
 ---
 
@@ -146,10 +148,10 @@ Alex approves Mentorship `@3` and a small WR `@3` note. The human merges the PR 
 |---|---|---|---|---|
 | Handoff | Outgoing human → Agent | `ase-continuity-pack` | CP updated, `owner` = next human | Readable in &lt;1 minute |
 | Resume | Incoming human → Agent | `ase-continuity-pack` | Snapshot verified vs reality | Next steps started; dead ends skipped |
-| Hotfix brief | Human → Agent → Approver | `ase-mission-brief` | MB approved, tight envelope | Execution allowed |
+| Hotfix brief | Human → Agent → Approver | `ase-mission-brief` | MB approved and explicitly activated | Entry gates passed |
 | Boundary hit | Agent | `ase-consultation-request` | CRP open + Continuity pending | Decision-maker has one question |
-| Decision | Human → Agent | `ase-resolution-record` | RR active; CRP/MB/CP updated; `pending_execution` set | Work unblocked or deferred; agent stopped |
-| Deliver | Agent → Reviewer | `ase-merge-readiness` | MRP + PR Summary | Accept / changes / reject recorded; on accept+merge MB/CP/MP-MB closed |
+| Decision | Human → Agent | `ase-resolution-record` | RR active, CP tracks remaining work | Explicit execution authority checked before acting |
+| Deliver | Agent → Reviewer | `ase-merge-readiness` | MRP + PR Summary | Judgment and RR recorded, mission closed on gated acceptance |
 | Learn | Reviewer → Agent → Approver | RR roll-back + MP/WR | Version bumps | Class of failure addressed |
 
 ---
@@ -180,7 +182,7 @@ flowchart LR
   subgraph incident [Later incident]
     MB2[MB-0002 hotfix brief]
     MRP2[MRP-MB-0002]
-    RR[RR + MP/WR bump]
+    RR[Active review RR and gated closure]
     MB2 --> MRP2 --> RR
   end
 ```

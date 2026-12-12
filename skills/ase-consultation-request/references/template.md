@@ -6,9 +6,9 @@ owner: <agent/session or human raising it>
 target_role: <role that decides>
 risk_tier: medium        # low | medium | high (per Workflow Runbook)
 urgency: blocking        # blocking | soon | whenever
-trigger: WR-<slug> T-#   # or "MB-0000 envelope: <item>"
+trigger: WR-<slug> T-#   # or brief section / envelope item and source
 mission: MB-0000@<version>
-continuity_pack: <missionsPath>/MB-0000/continuity/CP-MB-0000.md
+continuity_pack: <missionsPath>/MB-0000/continuity/CP-MB-0000.md  # or inline
 resolution: none         # RR ID once resolved
 created: <YYYY-MM-DD>
 ---
@@ -64,4 +64,5 @@ created: <YYYY-MM-DD>
 
 ## Follow-up
 
-<!-- Replies that were not decisions, and revisions made in response. -->
+<!-- Per reply, record speaker, date, source, exact words, response and outstanding question.
+     For retrospective decisions include prior work and evidence. For withdrawal include authority and reason. -->

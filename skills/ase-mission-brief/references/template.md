@@ -89,9 +89,9 @@ created: <YYYY-MM-DD>
 - **Consult triggers:** <!-- runbook trigger IDs plus mission-specific triggers -->
 - **Acceptable risk thresholds:**
 
-## 8. Version management [extend]
+## 8. Version management [core]
 
-Clarifications land as deltas linked to a Resolution Record. This file is the rolled-up canonical brief.
+Record approved decisions with version and RR, editorial corrections with version and reason, and status events with actor and date at the current version. Include the delivery reference on acceptance.
 
 | Version | Date | Change | Resolution Record |
 |---|---|---|---|
@@ -99,4 +99,4 @@ Clarifications land as deltas linked to a Resolution Record. This file is the ro
 
 <!-- If continuity_pack is "inline", append:
 ## Current State
-Use the sections of the Continuity Pack template, aggressively compacted. -->
+Put CP metadata in a fenced YAML block here, then use CP sections as subheadings. Keep brief and CP status and resolutions separate. -->

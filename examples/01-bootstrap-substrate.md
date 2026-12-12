@@ -73,7 +73,7 @@ Agent:
 1. Inventories `npm test`, `npm run lint`, migration check job, required PR reviewers.
 2. Drafts `[core]` sections: entry gate, stages `S-1..S-n`, checks `C-n`, escalation triggers `T-n`.
 3. Maps Mentorship invariants into gates — e.g. schema change → `T-1` (escalate to tech lead, risk medium/high).
-4. Defines layered readiness: code-complete / merge-ready / integration-ready.
+4. Defines baseline readiness from `incomplete` through `right-time-to-land`, with reviewer acceptance required for `merge-ready`.
 5. Lists required outputs per stage (Continuity Pack at reset points, CRP on `T-n`, MRP at delivery).
 
 ### Human refinement

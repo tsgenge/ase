@@ -1,0 +1,2013 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Agentic Software Engineering: Trust, Autonomy, and Evidence</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace'],
+          },
+          colors: {
+            obsidian: '#0B0F17',
+            slatecard: '#131A26',
+            slateborder: '#232F42',
+            cyanaccent: '#38BDF8',
+            amberaccent: '#F59E0B',
+            coralaccent: '#FB7185',
+            emeraldaccent: '#34D399',
+            violetaccent: '#A78BFA',
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    /* Custom scrollbar and subtle grid background */
+    body {
+      background-color: #0B0F17;
+      color: #F1F5F9;
+      overflow: hidden;
+      user-select: none;
+    }
+    .bg-terminal-grid {
+      background-image: 
+        radial-gradient(circle at 15% 15%, rgba(56, 189, 248, 0.08) 0%, transparent 40%),
+        radial-gradient(circle at 85% 85%, rgba(245, 158, 11, 0.07) 0%, transparent 40%),
+        linear-gradient(to right, rgba(255, 255, 255, 0.025) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(255, 255, 255, 0.025) 1px, transparent 1px);
+      background-size: 100% 100%, 100% 100%, 36px 36px, 36px 36px;
+    }
+    .slide {
+      display: none;
+      opacity: 0;
+      transform: translateY(10px);
+      transition: opacity 0.28s ease, transform 0.28s ease;
+      margin-top: auto;
+      margin-bottom: auto;
+    }
+    .slide.active {
+      display: flex;
+      opacity: 1;
+      transform: translateY(0);
+    }
+    /* Custom thin scrollbars inside dense interactive boxes */
+    .custom-scroll::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    .custom-scroll::-webkit-scrollbar-track {
+      background: rgba(15, 23, 42, 0.4);
+      border-radius: 9999px;
+    }
+    .custom-scroll::-webkit-scrollbar-thumb {
+      background: #334155;
+      border-radius: 9999px;
+    }
+    .custom-scroll::-webkit-scrollbar-thumb:hover {
+      background: #475569;
+    }
+    .tab-btn.active {
+      background-color: rgba(56, 189, 248, 0.14);
+      border-color: #38BDF8;
+      color: #F8FAFC;
+    }
+    .paradox-card.active {
+      border-color: #FB7185;
+      background-color: rgba(251, 113, 133, 0.09);
+    }
+    /* Dual-track horizontal timeline animations */
+    .track-strip {
+      transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+      will-change: transform;
+    }
+  </style>
+</head>
+<body class="bg-terminal-grid h-screen w-screen flex flex-col justify-between font-sans antialiased">
+
+  <!-- Top Progress Bar -->
+  <div class="w-full h-1.5 bg-slate-900 z-40 shrink-0">
+    <div id="progressBar" class="h-full bg-gradient-to-r from-cyan-400 via-emerald-400 to-amber-400 transition-all duration-300" style="width: 7.69%;"></div>
+  </div>
+
+  <!-- Top Header Bar -->
+  <header class="w-full px-4 sm:px-8 py-3 flex items-center justify-between border-b border-slate-800/80 bg-obsidian/80 backdrop-blur-md z-30 shrink-0">
+    <div class="flex items-center gap-3">
+      <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md bg-slate-800/90 border border-slate-700 font-mono text-xs text-cyan-400">
+        <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+        ASE // FIELD_BRIEF
+      </span>
+      <span id="headerSectionTitle" class="hidden md:inline-block text-xs font-mono text-slate-400 uppercase tracking-wider">
+        01 / OPENING
+      </span>
+    </div>
+
+    <div class="flex items-center gap-2 sm:gap-3">
+      <button onclick="toggleOverview()" title="Slide Overview (M)" class="px-2.5 py-1.5 rounded-lg bg-slate-800/80 hover:bg-slate-700 border border-slate-700 text-xs font-mono text-slate-200 flex items-center gap-1.5 transition">
+        <svg class="w-3.5 h-3.5 text-cyan-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2V6zM14 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2V6zM4 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2v-2zM14 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2v-2z"></path></svg>
+        <span class="hidden sm:inline">Slides</span>
+        <kbd class="hidden md:inline text-[10px] px-1 bg-slate-900 rounded text-slate-400">M</kbd>
+      </button>
+
+      <button id="notesToggleBtn" onclick="toggleNotes()" title="Toggle Speaker Notes (S)" class="px-2.5 py-1.5 rounded-lg bg-slate-800/80 hover:bg-slate-700 border border-slate-700 text-xs font-mono text-slate-200 flex items-center gap-1.5 transition">
+        <svg class="w-3.5 h-3.5 text-amber-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 10h.01M12 10h.01M16 10h.01M9 16H5a2 2 0 01-2-2V6a2 2 0 012-2h14a2 2 0 012 2v8a2 2 0 01-2 2h-5l-5 5v-5z"></path></svg>
+        <span class="hidden sm:inline">Notes</span>
+        <kbd class="hidden md:inline text-[10px] px-1 bg-slate-900 rounded text-slate-400">S</kbd>
+      </button>
+
+      <div class="px-2.5 py-1 rounded-lg bg-slate-900 border border-slate-800 font-mono text-xs text-slate-300">
+        <span id="slideCounter" class="text-cyan-400 font-bold">1</span> / <span id="slideTotal">13</span>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Stage Container -->
+  <main id="deckStage" class="flex-1 min-h-0 w-full max-w-6xl mx-auto px-4 sm:px-8 py-4 sm:py-5 flex flex-col overflow-y-auto custom-scroll relative">
+
+    <!-- =====================================================================
+         SLIDE 1: TITLE SLIDE + INTERACTIVE ROOM CHECK-IN
+    ====================================================================== -->
+    <section class="slide active flex-col w-full gap-6" data-title="Title: Trust, Autonomy & Evidence" data-section="01 / OPENING">
+      <div class="inline-flex items-center gap-2 self-start px-3 py-1 rounded-full bg-cyan-500/10 border border-cyan-500/30 text-cyan-300 font-mono text-xs">
+        <span>// FOR ENGINEERS &amp; ENGINEERING LEADS</span>
+      </div>
+
+      <div class="space-y-3">
+        <h1 class="text-3xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight text-white leading-tight">
+          Agentic Software Engineering:<br />
+          <span class="bg-gradient-to-r from-cyan-400 via-emerald-300 to-amber-300 bg-clip-text text-transparent">
+            Trust, Autonomy, and Evidence
+          </span>
+        </h1>
+        <p class="text-lg sm:text-2xl text-slate-300 font-medium max-w-3xl">
+          Making engineering judgement compound—instead of babysitting confident amnesiacs.
+        </p>
+      </div>
+
+      <!-- Interactive Room Icebreaker Poll -->
+      <div class="mt-2 p-4 sm:p-5 rounded-2xl bg-slatecard/90 border border-slateborder max-w-3xl shadow-xl">
+        <div class="flex items-center justify-between mb-3">
+          <span class="font-mono text-xs uppercase tracking-wider text-amber-400 flex items-center gap-2">
+            <span>⚡</span> Quick Room Check-In (Click your current vibe)
+          </span>
+          <button onclick="resetPoll()" class="text-xs font-mono text-slate-400 hover:text-slate-200 underline">Reset</button>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5" id="pollOptions">
+          <button onclick="votePoll(0)" class="poll-btn text-left p-3 rounded-xl bg-slate-900/90 hover:bg-slate-800 border border-slate-700/80 transition flex flex-col justify-between gap-2">
+            <span class="text-sm font-semibold text-slate-100">🕵️ Diff Detective</span>
+            <span class="text-xs text-slate-400">Inspecting 900-line AI PRs until my eyes glaze over.</span>
+            <div class="w-full bg-slate-800 h-1.5 rounded-full overflow-hidden mt-1">
+              <div id="pollBar0" class="bg-coralaccent h-full transition-all duration-300" style="width: 45%"></div>
+            </div>
+            <span id="pollCount0" class="font-mono text-[11px] text-coralaccent">45% of room</span>
+          </button>
+
+          <button onclick="votePoll(1)" class="poll-btn text-left p-3 rounded-xl bg-slate-900/90 hover:bg-slate-800 border border-slate-700/80 transition flex flex-col justify-between gap-2">
+            <span class="text-sm font-semibold text-slate-100">🔁 Groundhog Day</span>
+            <span class="text-xs text-slate-400">Explaining the same repo quirk to an agent every morning.</span>
+            <div class="w-full bg-slate-800 h-1.5 rounded-full overflow-hidden mt-1">
+              <div id="pollBar1" class="bg-amber-400 h-full transition-all duration-300" style="width: 35%"></div>
+            </div>
+            <span id="pollCount1" class="font-mono text-[11px] text-amber-400">35% of room</span>
+          </button>
+
+          <button onclick="votePoll(2)" class="poll-btn text-left p-3 rounded-xl bg-slate-900/90 hover:bg-slate-800 border border-slate-700/80 transition flex flex-col justify-between gap-2">
+            <span class="text-sm font-semibold text-slate-100">🧭 Ready to Architect</span>
+            <span class="text-xs text-slate-400">Want real leverage without losing engineering soul.</span>
+            <div class="w-full bg-slate-800 h-1.5 rounded-full overflow-hidden mt-1">
+              <div id="pollBar2" class="bg-emerald-400 h-full transition-all duration-300" style="width: 20%"></div>
+            </div>
+            <span id="pollCount2" class="font-mono text-[11px] text-emerald-400">20% of room</span>
+          </button>
+        </div>
+      </div>
+
+      <aside class="speaker-note hidden">
+        Welcome everyone! Let's start with a quick show of hands—or clicks right here on screen. Look at how fast our tools jumped from autocomplete to agents opening PRs. The machinery is wild, yet a lot of us feel weirdly drained by it. Today isn't a vendor pitch or a dry lecture; it's a practical field manual on how we stop acting as human spellcheckers for AI and put engineering judgement back in the driver's seat.
+      </aside>
+    </section>
+
+    <!-- =====================================================================
+         SLIDE 2: THE GREY CLOUD (CURRENT STATE)
+    ====================================================================== -->
+    <section class="slide flex-col w-full gap-5" data-title="The Grey Cloud: Waterfall with Better Typography" data-section="02 / THE CURRENT STATE">
+      <div>
+        <span class="font-mono text-xs text-coralaccent uppercase tracking-wider">// THE LIVED EXPERIENCE</span>
+        <h2 class="text-2xl sm:text-4xl font-bold text-white mt-1">
+          A Grey Cloud Over Impressive Machinery
+        </h2>
+        <p class="text-slate-300 text-sm sm:text-base mt-1 max-w-3xl">
+          We jumped from autocomplete &rarr; chat &rarr; multi-file agents that run tests and open PRs. So why does the dominant AI lifecycle feel so bleak?
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+        <!-- Left: What it feels like -->
+        <div class="p-5 rounded-2xl bg-slatecard border border-slateborder flex flex-col justify-between gap-4">
+          <div>
+            <div class="flex items-center gap-2 text-coralaccent font-mono text-xs uppercase mb-2">
+              <span>☁️</span> Symptom 1: Shrinking Agency
+            </div>
+            <h3 class="text-lg font-bold text-white mb-2">Judgement pushed to the edges</h3>
+            <ul class="space-y-2 text-sm text-slate-300">
+              <li class="flex items-start gap-2"><span class="text-coralaccent font-mono">&times;</span> Writing increasingly elaborate prompt scripts</li>
+              <li class="flex items-start gap-2"><span class="text-coralaccent font-mono">&times;</span> Inspecting endless, confident-sounding diffs</li>
+              <li class="flex items-start gap-2"><span class="text-coralaccent font-mono">&times;</span> Cleaning up after a teammate that forgot yesterday</li>
+              <li class="flex items-start gap-2"><span class="text-coralaccent font-mono">&times;</span> Handed a spec to transcribe—all agency removed</li>
+            </ul>
+          </div>
+          <div class="p-3 rounded-xl bg-slate-900/90 border border-slate-800 font-mono text-xs text-slate-400">
+            "The dominant AI PDLC is no fun at all. It looks like <span class="text-amber-300 font-semibold">waterfall with better typography</span>."
+          </div>
+        </div>
+
+        <!-- Right: The Spec-First Flaw -->
+        <div class="p-5 rounded-2xl bg-slatecard border border-slateborder flex flex-col justify-between gap-4">
+          <div>
+            <div class="flex items-center gap-2 text-amber-400 font-mono text-xs uppercase mb-2">
+              <span>🗺️</span> Symptom 2: Spec-First Trap
+            </div>
+            <h3 class="text-lg font-bold text-white mb-2">The terrain cannot change the map</h3>
+            <p class="text-sm text-slate-300 leading-relaxed mb-3">
+              Spec-first assumes all unknowns vanish if we think harder upfront. Then execution hits reality: a surprise query plan, a broken integration boundary, a blown latency budget, a legacy invariant.
+            </p>
+            <div class="p-3 rounded-xl bg-coralaccent/10 border border-coralaccent/30 text-xs sm:text-sm text-rose-200">
+              <strong>Central Weakness:</strong> Convergence checks code against the plan, with no first-class step whose output is <em>"the plan was wrong—stop or change it."</em>
+            </div>
+          </div>
+          <div class="p-3 rounded-xl bg-slate-900/90 border border-slate-800 font-mono text-xs text-cyan-300 flex items-center justify-between">
+            <span>Decisions evaporate. Lessons vanish.</span>
+            <span class="px-2 py-0.5 rounded bg-coralaccent/20 text-coralaccent font-bold">"A paper trail for a guess."</span>
+          </div>
+        </div>
+      </div>
+
+      <aside class="speaker-note hidden">
+        Part of the grey cloud over our industry is fear of replacement, sure. But the more immediate pain is feeling valueless right now. When AI processes turn us into spec-writers and diff-janitors, we're basically doing waterfall with better typography. In real software, you don't discover every constraint before touching code—a query plan or legacy invariant always surprises you. If your workflow forces the terrain (code) to match the map (spec) without letting the terrain update the map, you just end up with a very neat paper trail for a guess.
+      </aside>
+    </section>
+
+    <!-- =====================================================================
+         SLIDE 3: REFRAMING THE TEAMMATE
+    ====================================================================== -->
+    <section class="slide flex-col w-full gap-6" data-title="Reframing the Teammate" data-section="03 / THE CORE SHIFT">
+      <div class="p-6 sm:p-8 rounded-2xl bg-gradient-to-br from-slatecard via-slatecard to-slate-900 border border-cyan-500/30 shadow-2xl">
+        <span class="font-mono text-xs text-cyan-400 uppercase tracking-wider">// RETHINKING ENGINEERING</span>
+        <blockquote class="text-xl sm:text-3xl font-bold text-white mt-2 leading-snug">
+          "Engineering is not the transcription of certainty. It is the <span class="text-cyan-400">disciplined creation and destruction of hypotheses</span>. Feedback is not an embarrassment in the process; <span class="text-emerald-400">feedback is the process</span>."
+        </blockquote>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+        <div class="p-4 rounded-2xl bg-slatecard border border-slateborder">
+          <div class="text-xs font-mono text-rose-400 mb-1">NOT THIS &times;</div>
+          <h3 class="font-bold text-white text-base mb-1">Weak Employee</h3>
+          <p class="text-xs sm:text-sm text-slate-400">
+            Treating agents like junior typists who need a rigid script for every keystroke—and hoping they don't improvise.
+          </p>
+        </div>
+
+        <div class="p-4 rounded-2xl bg-slatecard border border-emerald-500/40">
+          <div class="text-xs font-mono text-emerald-400 mb-1">THIS &check;</div>
+          <h3 class="font-bold text-white text-base mb-1">Powerful Stochastic Teammate</h3>
+          <p class="text-xs sm:text-sm text-slate-300">
+            Fast, broad, tireless, persuasive—and fundamentally in need of <strong>engineered boundaries</strong>, <strong>engineered memory</strong>, and <strong>evidence-based oversight</strong>.
+          </p>
+        </div>
+
+        <div class="p-4 rounded-2xl bg-slatecard border border-amber-500/40">
+          <div class="text-xs font-mono text-amber-400 mb-1">THE GOAL ★</div>
+          <h3 class="font-bold text-white text-base mb-1">Make Engineering Matter More</h3>
+          <p class="text-xs sm:text-sm text-slate-300">
+            The aim of Agentic Software Engineering (ASE) is <em>not</em> less engineering. It is returning human judgement to the center of the craft.
+          </p>
+        </div>
+      </div>
+
+      <aside class="speaker-note hidden">
+        Engineers intuitively feel why waterfall-with-AI fails: because engineering is hypothesis testing! Feedback isn't a bug in your sprint; feedback IS the engineering process. So ASE reframes the agent. Stop treating it like a weak employee who needs a micro-script for every keystroke. Treat it like a powerful stochastic teammate: super fast, broad, tireless, and persuasive—which means it desperately needs engineered boundaries, external memory, and hard evidence. The goal isn't less engineering; it's making engineering matter more.
+      </aside>
+    </section>
+
+    <!-- =====================================================================
+         SLIDE 4: THE FOUR CLUSTERS OF CAPABILITY (INTERACTIVE)
+    ====================================================================== -->
+    <section class="slide flex-col w-full gap-4" data-title="The Four Clusters & Their Reversals" data-section="04 / CAPABILITY CLUSTERS">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2">
+        <div>
+          <span class="font-mono text-xs text-emerald-400 uppercase tracking-wider">// STRENGTHS VS. EVIL TWINS</span>
+          <h2 class="text-2xl sm:text-3xl font-bold text-white mt-0.5">
+            Four Capability Clusters (and Their Reversals)
+          </h2>
+        </div>
+        <span class="text-xs font-mono text-slate-400">Click a cluster to inspect its superpower &amp; failure mode</span>
+      </div>
+
+      <!-- Interactive Cluster Selector Buttons -->
+      <div class="grid grid-cols-2 lg:grid-cols-4 gap-2.5" id="clusterTabs">
+        <button onclick="selectCluster(0)" class="cluster-tab active text-left p-3.5 rounded-xl bg-slatecard border-2 border-cyan-400 transition">
+          <div class="font-mono text-xs text-cyan-400">CLUSTER A</div>
+          <div class="font-bold text-sm sm:text-base text-white mt-0.5">Tireless &amp; Non-Judgemental</div>
+          <div class="text-[11px] font-mono text-rose-400 mt-1">Reversal: Churn</div>
+        </button>
+
+        <button onclick="selectCluster(1)" class="cluster-tab text-left p-3.5 rounded-xl bg-slatecard border-2 border-slateborder hover:border-slate-600 transition">
+          <div class="font-mono text-xs text-emerald-400">CLUSTER B</div>
+          <div class="font-bold text-sm sm:text-base text-white mt-0.5">Strong Communicator</div>
+          <div class="text-[11px] font-mono text-rose-400 mt-1">Reversal: Confident Misunderstanding</div>
+        </button>
+
+        <button onclick="selectCluster(2)" class="cluster-tab text-left p-3.5 rounded-xl bg-slatecard border-2 border-slateborder hover:border-slate-600 transition">
+          <div class="font-mono text-xs text-amber-400">CLUSTER C</div>
+          <div class="font-bold text-sm sm:text-base text-white mt-0.5">Wide World Knowledge</div>
+          <div class="text-[11px] font-mono text-rose-400 mt-1">Reversal: Breadth as Depth</div>
+        </button>
+
+        <button onclick="selectCluster(3)" class="cluster-tab text-left p-3.5 rounded-xl bg-slatecard border-2 border-slateborder hover:border-slate-600 transition">
+          <div class="font-mono text-xs text-violet-400">CLUSTER D</div>
+          <div class="font-bold text-sm sm:text-base text-white mt-0.5">Near-Zero Replication Cost</div>
+          <div class="text-[11px] font-mono text-rose-400 mt-1">Reversal: Convergence Failure</div>
+        </button>
+      </div>
+
+      <!-- Detail Panel -->
+      <div id="clusterDetail" class="p-5 sm:p-6 rounded-2xl bg-slatecard border border-slateborder grid grid-cols-1 md:grid-cols-12 gap-5 items-stretch">
+        <!-- Populated via JS -->
+      </div>
+
+      <aside class="speaker-note hidden">
+        Agents bring four genuine superpowers—we call them the Four Clusters—but every single one has an evil twin if left unchecked. Cluster A: They never get embarrassed or tired, so they can "build the jig before cutting the wood"—writing custom test harnesses or enumerating edge cases. Reversal? Infinite churn that eats your team's attention. Cluster B: "Sloppy in, clean out"—turning messy whiteboard photos into crisp specs. Reversal? Confident misunderstanding where a polished summary hides a missing constraint. Cluster C: Broad knowledge and socially cheap dissent—you can ask for a hostile pre-mortem without making a teammate be the wet blanket. Reversal? Plausible breadth masquerading as local truth. Cluster D: Near-zero replication cost lets you run parallel spikes instead of debating. Reversal? Convergence failure—generating options faster than humans can merge or discard them.
+      </aside>
+    </section>
+
+    <!-- =====================================================================
+         SLIDE 5: THE FOUR PARADOXES (INTERACTIVE)
+    ====================================================================== -->
+    <section class="slide flex-col w-full gap-4" data-title="The Four Paradoxes: Stable Failure Patterns" data-section="05 / THE PARADOXES">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2">
+        <div>
+          <span class="font-mono text-xs text-coralaccent uppercase tracking-wider">// STABLE FAILURE PATTERNS</span>
+          <h2 class="text-2xl sm:text-3xl font-bold text-white mt-0.5">
+            The Four Paradoxes: Stable Failure Patterns
+          </h2>
+        </div>
+        <span class="text-xs font-mono text-slate-400">Click a paradox to inspect its failure mode &amp; engineered control</span>
+      </div>
+
+      <!-- Interactive Paradox Selector Buttons -->
+      <div class="grid grid-cols-2 lg:grid-cols-4 gap-2.5" id="paradoxTabs">
+        <button onclick="selectParadox(0)" aria-pressed="true" class="paradox-tab text-left p-3.5 rounded-xl bg-slatecard border-2 border-coralaccent transition">
+          <div class="font-mono text-xs text-coralaccent">PARADOX 01</div>
+          <div class="font-bold text-sm sm:text-base text-white mt-0.5">The Eagerness Paradox</div>
+          <div class="text-[11px] font-mono text-slate-400 mt-1 line-clamp-1">Faster move &rarr; less understood</div>
+        </button>
+
+        <button onclick="selectParadox(1)" aria-pressed="false" class="paradox-tab text-left p-3.5 rounded-xl bg-slatecard border-2 border-slateborder hover:border-slate-600 transition">
+          <div class="font-mono text-xs text-amber-400">PARADOX 02</div>
+          <div class="font-bold text-sm sm:text-base text-white mt-0.5">The Context Paradox</div>
+          <div class="text-[11px] font-mono text-slate-400 mt-1 line-clamp-1">More context &rarr; less used</div>
+        </button>
+
+        <button onclick="selectParadox(2)" aria-pressed="false" class="paradox-tab text-left p-3.5 rounded-xl bg-slatecard border-2 border-slateborder hover:border-slate-600 transition">
+          <div class="font-mono text-xs text-cyan-400">PARADOX 03</div>
+          <div class="font-bold text-sm sm:text-base text-white mt-0.5">The Tunnel Vision Paradox</div>
+          <div class="text-[11px] font-mono text-slate-400 mt-1 line-clamp-1">Local perfection &rarr; global break</div>
+        </button>
+
+        <button onclick="selectParadox(3)" aria-pressed="false" class="paradox-tab text-left p-3.5 rounded-xl bg-slatecard border-2 border-slateborder hover:border-slate-600 transition">
+          <div class="font-mono text-xs text-violet-400">PARADOX 04</div>
+          <div class="font-bold text-sm sm:text-base text-white mt-0.5">The Learning Paradox</div>
+          <div class="text-[11px] font-mono text-slate-400 mt-1 line-clamp-1">More sessions &rarr; zero memory</div>
+        </button>
+      </div>
+
+      <!-- Detail Panel -->
+      <div id="paradoxDetail" class="p-5 sm:p-6 rounded-2xl bg-slatecard border border-slateborder grid grid-cols-1 md:grid-cols-12 gap-5 items-stretch transition-all duration-200">
+        <!-- Populated via JS -->
+      </div>
+
+      <!-- Compounding & Control Loop Summary Callout Bar -->
+      <div class="p-3 rounded-xl bg-slate-900/90 border border-slate-800 flex flex-wrap items-center justify-between gap-2 text-[11px] sm:text-xs font-mono">
+        <span class="text-rose-400 font-bold">COMPOUNDING CONTROLS:</span>
+        <span class="text-slate-300"><strong class="text-cyan-300">Mission Engineering</strong> (Eagerness &amp; Tunnel Vision)</span>
+        <span class="text-slate-600 hidden sm:inline">|</span>
+        <span class="text-slate-300"><strong class="text-amber-300">Context Engineering</strong> (Context &amp; Learning)</span>
+        <span class="text-slate-600 hidden sm:inline">|</span>
+        <span class="text-slate-300"><strong class="text-emerald-300">Evidence Oversight</strong> (All 4)</span>
+      </div>
+
+      <aside class="speaker-note hidden">
+        When those four capabilities run without guardrails, we hit four predictable paradoxes. Click through each one here. First, Eagerness: the faster we move, the less we understand—motion masquerades as progress. Second, Context: stuffing a 200k context window doesn't create understanding; rules conflict and invariants get lost in noise. Third, Tunnel Vision: a gorgeous module whose unit tests pass while breaking three downstream services on contact. Fourth, Learning: every new chat window is functionally Day One—no institutional memory compounds unless we engineer artefacts to hold it.
+      </aside>
+    </section>
+
+    <!-- =====================================================================
+         SLIDE 6: HOW PARADOXES COMPOUND & THE ASE CONTROL LOOPS
+    ====================================================================== -->
+    <section class="slide flex-col w-full gap-5" data-title="How Paradoxes Compound & ASE Control Loops" data-section="06 / COMPOUNDING & CONTROLS">
+      <div>
+        <span class="font-mono text-xs text-amber-400 uppercase tracking-wider">// SYSTEM DYNAMICS</span>
+        <h2 class="text-2xl sm:text-3xl font-bold text-white mt-0.5">
+          Paradoxes Compound—So Controls Must Be Engineered
+        </h2>
+        <p class="text-xs sm:text-sm text-slate-300 mt-1">
+          ASE doesn't answer failure with "more supervision by vibes." It installs three structural control loops.
+        </p>
+      </div>
+
+      <!-- Interactive Compounding Explorer -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-4 items-stretch">
+        <!-- Left: Failure Combos -->
+        <div class="lg:col-span-6 p-5 rounded-2xl bg-slatecard border border-rose-500/30 flex flex-col justify-between gap-3">
+          <div class="font-mono text-xs text-rose-400 uppercase">💥 Dangerous Failure Multipliers</div>
+
+          <div class="space-y-2.5">
+            <div class="p-3 rounded-xl bg-slate-900/90 border border-slate-800">
+              <div class="text-xs font-mono text-rose-300 font-bold">Eagerness + Tunnel Vision</div>
+              <p class="text-xs sm:text-sm text-slate-300 mt-0.5">
+                Racing at 100 mph in the wrong direction while celebrating green unit tests on a broken architecture.
+              </p>
+            </div>
+
+            <div class="p-3 rounded-xl bg-slate-900/90 border border-slate-800">
+              <div class="text-xs font-mono text-amber-300 font-bold">Context + Learning</div>
+              <p class="text-xs sm:text-sm text-slate-300 mt-0.5">
+                Reloading the exact same bloated, undifferentiated rule dump every session with zero signal refinement.
+              </p>
+            </div>
+
+            <div class="p-3 rounded-xl bg-slate-900/90 border border-slate-800">
+              <div class="text-xs font-mono text-violet-300 font-bold">Tunnel Vision + Learning</div>
+              <p class="text-xs sm:text-sm text-slate-300 mt-0.5">
+                Repeatedly optimizing the wrong local hotspot because the system-level lesson was never written back.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right: ASE Three Control Loops -->
+        <div class="lg:col-span-6 p-5 rounded-2xl bg-slatecard border border-emerald-500/30 flex flex-col justify-between gap-3">
+          <div class="font-mono text-xs text-emerald-400 uppercase">🛡️ ASE's Three Structural Control Loops</div>
+
+          <div class="space-y-2.5">
+            <div class="p-3.5 rounded-xl bg-cyan-500/10 border border-cyan-500/30">
+              <div class="flex items-center justify-between">
+                <span class="font-bold text-sm sm:text-base text-cyan-300">1. Mission Engineering</span>
+                <span class="font-mono text-[11px] px-2 py-0.5 rounded bg-slate-900 text-cyan-300">Counters Eagerness &amp; Tunnel Vision</span>
+              </div>
+              <p class="text-xs sm:text-sm text-slate-200 mt-1">
+                Explicit goals, non-goals, autonomy envelopes, and system-level acceptance criteria before code moves.
+              </p>
+            </div>
+
+            <div class="p-3.5 rounded-xl bg-amber-500/10 border border-amber-500/30">
+              <div class="flex items-center justify-between">
+                <span class="font-bold text-sm sm:text-base text-amber-300">2. Context Engineering</span>
+                <span class="font-mono text-[11px] px-2 py-0.5 rounded bg-slate-900 text-amber-300">Counters Context &amp; Learning</span>
+              </div>
+              <p class="text-xs sm:text-sm text-slate-200 mt-1">
+                Curated mission rulebooks, resumable state packs, and versioned write-backs so lessons compound.
+              </p>
+            </div>
+
+            <div class="p-3.5 rounded-xl bg-emerald-500/10 border border-emerald-500/30">
+              <div class="flex items-center justify-between">
+                <span class="font-bold text-sm sm:text-base text-emerald-300">3. Evidence-Based Oversight</span>
+                <span class="font-mono text-[11px] px-2 py-0.5 rounded bg-slate-900 text-emerald-300">Closes Loop Across All Four</span>
+              </div>
+              <p class="text-xs sm:text-sm text-slate-200 mt-1">
+                Boundary escalations with measured trade-offs and merge-readiness proof—replacing trust-as-faith with trust-as-evidence.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <aside class="speaker-note hidden">
+        Here's why teams get stuck: these paradoxes multiply each other. Eagerness plus Tunnel Vision means sprint-speed shipping in the wrong direction. Context plus Learning means pasting the same giant CLAUDE.md or system prompt every morning without ever distilling what we learned yesterday. ASE replaces "supervision by vibes" with three interlocking feedback loops: Mission Engineering, Context Engineering, and Evidence-Based Oversight.
+      </aside>
+    </section>
+
+    <!-- =====================================================================
+         SLIDE 7: THE NEW DIVISION OF LABOUR (THE OPPORTUNITY)
+    ====================================================================== -->
+    <section class="slide flex-col w-full gap-5" data-title="The Opportunity: New Division of Labour" data-section="07 / THE OPPORTUNITY">
+      <div>
+        <span class="font-mono text-xs text-cyan-400 uppercase tracking-wider">// REBUILDING THE PARTNERSHIP</span>
+        <h2 class="text-2xl sm:text-3xl font-bold text-white mt-0.5">
+          The Opportunity Isn't "Write Code Faster"
+        </h2>
+        <p class="text-xs sm:text-sm text-slate-300 mt-1">
+          "Write code faster" is too small—and leads straight into the paradoxes. The real prize is <strong class="text-white">bounded autonomy</strong> built around comparative advantage.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-11 gap-4 items-center">
+        <!-- Agent Column -->
+        <div class="md:col-span-5 p-5 rounded-2xl bg-slatecard border border-cyan-500/40 h-full flex flex-col justify-between">
+          <div>
+            <div class="flex items-center gap-2 font-mono text-xs text-cyan-400 uppercase mb-2">
+              <span>🤖</span> What Agents Excel At
+            </div>
+            <h3 class="text-lg font-bold text-white mb-3">Tireless Execution &amp; Breadth</h3>
+            <ul class="space-y-2 text-xs sm:text-sm text-slate-200">
+              <li class="flex items-center gap-2"><span class="text-cyan-400">▸</span> High-frequency iteration &amp; edge-case enumeration</li>
+              <li class="flex items-center gap-2"><span class="text-cyan-400">▸</span> Structuring messy notes into crisp contracts</li>
+              <li class="flex items-center gap-2"><span class="text-cyan-400">▸</span> Cross-functional risk scanning &amp; hostile reviews</li>
+              <li class="flex items-center gap-2"><span class="text-cyan-400">▸</span> Parallel spikes &amp; disposable experiments</li>
+              <li class="flex items-center gap-2"><span class="text-cyan-400">▸</span> Running checks &amp; assembling verification evidence</li>
+            </ul>
+          </div>
+          <div class="mt-4 pt-3 border-t border-slate-800 font-mono text-[11px] text-cyan-300">
+            Freedom INSIDE the autonomy envelope.
+          </div>
+        </div>
+
+        <!-- Middle Bridge -->
+        <div class="md:col-span-1 flex md:flex-col items-center justify-center gap-2 py-1">
+          <div class="px-2.5 py-2 rounded-xl bg-amber-500/15 border border-amber-500/40 text-center">
+            <div class="font-mono text-[10px] text-amber-300 font-bold">BOUNDED</div>
+            <div class="font-mono text-[10px] text-white">AUTONOMY</div>
+          </div>
+        </div>
+
+        <!-- Human Column -->
+        <div class="md:col-span-5 p-5 rounded-2xl bg-slatecard border border-emerald-500/40 h-full flex flex-col justify-between">
+          <div>
+            <div class="flex items-center gap-2 font-mono text-xs text-emerald-400 uppercase mb-2">
+              <span>🧠</span> What Humans Own
+            </div>
+            <h3 class="text-lg font-bold text-white mb-3">Intent, Taste &amp; Accountability</h3>
+            <ul class="space-y-2 text-xs sm:text-sm text-slate-200">
+              <li class="flex items-center gap-2"><span class="text-emerald-400">▸</span> Framing the mission &amp; owning correctness</li>
+              <li class="flex items-center gap-2"><span class="text-emerald-400">▸</span> Architectural taste &amp; contextual judgement</li>
+              <li class="flex items-center gap-2"><span class="text-emerald-400">▸</span> Irreversible decisions &amp; risk appetite</li>
+              <li class="flex items-center gap-2"><span class="text-emerald-400">▸</span> Deciding what counts as "good enough"</li>
+              <li class="flex items-center gap-2"><span class="text-emerald-400">▸</span> Ratifying lessons into institutional memory</li>
+            </ul>
+          </div>
+          <div class="mt-4 pt-3 border-t border-slate-800 font-mono text-[11px] text-emerald-300">
+            Decisive judgement AT the boundaries.
+          </div>
+        </div>
+      </div>
+
+      <aside class="speaker-note hidden">
+        If your AI strategy is just "write code 5x faster," you'll hit the paradoxes by lunchtime. The real opportunity is rebuilding the division of labour around what each side actually does well. Agents get bounded autonomy—neither unlimited chaos nor a keystroke-by-keystroke leash. Inside the envelope, the agent runs free. At the boundary, the human exercises real engineering judgement. And the bonus? Engineering actually becomes fun again.
+      </aside>
+    </section>
+
+    <!-- =====================================================================
+         SLIDE 8: THE ASE ARTEFACT MAP (MEET THE CAST)
+    ====================================================================== -->
+    <section class="slide flex-col w-full gap-4" data-title="The ASE Artefact Map" data-section="08 / ARTEFACT ARCHITECTURE">
+      <div>
+        <span class="font-mono text-xs text-emerald-400 uppercase tracking-wider">// REPOSITORY TOPOLOGY</span>
+        <h2 class="text-2xl sm:text-3xl font-bold text-white mt-0.5">
+          Meet the Cast: The 7 Core Artefacts of ASE
+        </h2>
+        <p class="text-xs sm:text-sm text-slate-300 mt-0.5">
+          Lightweight, version-controlled Markdown files living right alongside your code under <code class="text-cyan-300 font-mono">~/ase/</code>.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-3 gap-4">
+        <!-- Group 1: Mission -->
+        <div class="p-4 rounded-2xl bg-slatecard border border-cyan-500/35 flex flex-col gap-3">
+          <div class="flex items-center justify-between border-b border-slate-800 pb-2">
+            <span class="font-mono text-xs font-bold text-cyan-400 uppercase">01 // Mission (Before Execution)</span>
+            <span class="text-xs text-slate-400">The Map</span>
+          </div>
+
+          <div class="space-y-2.5 text-xs">
+            <div class="p-2.5 rounded-xl bg-slate-900/90 border border-slate-800">
+              <div class="flex items-center justify-between font-mono">
+                <span class="font-bold text-white">Mission Brief</span>
+                <span class="px-1.5 py-0.5 rounded bg-cyan-500/20 text-cyan-300 font-bold">MB</span>
+              </div>
+              <p class="text-slate-400 mt-1">Unit of delegation: goals, non-goals, acceptance criteria, autonomy envelope.</p>
+              <code class="block text-[10px] text-slate-500 mt-1 truncate">missions/MB-0001/MB-0001-catalog-relevance-sort.md</code>
+            </div>
+
+            <div class="p-2.5 rounded-xl bg-slate-900/90 border border-slate-800">
+              <div class="flex items-center justify-between font-mono">
+                <span class="font-bold text-white">Mentorship Pack</span>
+                <span class="px-1.5 py-0.5 rounded bg-cyan-500/20 text-cyan-300 font-bold">MP / MP-MB</span>
+              </div>
+              <p class="text-slate-400 mt-1">Canonical repo rules (<code class="text-slate-300">MP</code>) copied verbatim into mission-scoped subset (<code class="text-slate-300">MP-MB</code>).</p>
+              <code class="block text-[10px] text-slate-500 mt-1 truncate">mentorship/MP-catalog-general.md</code>
+            </div>
+
+            <div class="p-2.5 rounded-xl bg-slate-900/90 border border-slate-800">
+              <div class="flex items-center justify-between font-mono">
+                <span class="font-bold text-white">Workflow Runbook</span>
+                <span class="px-1.5 py-0.5 rounded bg-cyan-500/20 text-cyan-300 font-bold">WR / WR-MB</span>
+              </div>
+              <p class="text-slate-400 mt-1">Execution SOP, entry gates &amp; readiness states (<code class="text-slate-300">WR-MB</code> only when deviating).</p>
+              <code class="block text-[10px] text-slate-500 mt-1 truncate">missions/MB-0001/WR-catalog-default.md</code>
+            </div>
+          </div>
+        </div>
+
+        <!-- Group 2: Runtime -->
+        <div class="p-4 rounded-2xl bg-slatecard border border-amber-500/35 flex flex-col gap-3">
+          <div class="flex items-center justify-between border-b border-slate-800 pb-2">
+            <span class="font-mono text-xs font-bold text-amber-400 uppercase">02 // Runtime (During Execution)</span>
+            <span class="text-xs text-slate-400">The Log &amp; Proof</span>
+          </div>
+
+          <div class="space-y-2.5 text-xs flex-1 flex flex-col justify-between">
+            <div class="p-3 rounded-xl bg-slate-900/90 border border-slate-800">
+              <div class="flex items-center justify-between font-mono">
+                <span class="font-bold text-white">Continuity Pack</span>
+                <span class="px-1.5 py-0.5 rounded bg-amber-500/20 text-amber-300 font-bold">CP</span>
+              </div>
+              <p class="text-slate-400 mt-1">Bounded, resumable working memory updated at handoffs, resets &amp; consults. Explicitly tracks <strong>dead ends</strong>.</p>
+              <code class="block text-[10px] text-slate-500 mt-1.5 truncate">continuity/CP-MB-0001.md</code>
+            </div>
+
+            <div class="p-3 rounded-xl bg-slate-900/90 border border-slate-800">
+              <div class="flex items-center justify-between font-mono">
+                <span class="font-bold text-white">Merge-Readiness Pack</span>
+                <span class="px-1.5 py-0.5 rounded bg-amber-500/20 text-amber-300 font-bold">MRP</span>
+              </div>
+              <p class="text-slate-400 mt-1">Delivery proof mapping every acceptance property to live check evidence, plan deltas &amp; honest readiness tier.</p>
+              <code class="block text-[10px] text-slate-500 mt-1.5 truncate">merge-readiness/MRP-MB-0001-catalog-relevance-sort.md</code>
+            </div>
+          </div>
+        </div>
+
+        <!-- Group 3: Feedback -->
+        <div class="p-4 rounded-2xl bg-slatecard border border-emerald-500/35 flex flex-col gap-3">
+          <div class="flex items-center justify-between border-b border-slate-800 pb-2">
+            <span class="font-mono text-xs font-bold text-emerald-400 uppercase">03 // Feedback (Terrain &rarr; Map)</span>
+            <span class="text-xs text-slate-400">The Adaptation</span>
+          </div>
+
+          <div class="space-y-2.5 text-xs flex-1 flex flex-col justify-between">
+            <div class="p-3 rounded-xl bg-slate-900/90 border border-slate-800">
+              <div class="flex items-center justify-between font-mono">
+                <span class="font-bold text-white">Consultation Request Pack</span>
+                <span class="px-1.5 py-0.5 rounded bg-emerald-500/20 text-emerald-300 font-bold">CRP</span>
+              </div>
+              <p class="text-slate-400 mt-1">Routable decision object raised at an autonomy boundary: options, measured evidence, blast radius, rollback &amp; 1 crisp question.</p>
+              <code class="block text-[10px] text-slate-500 mt-1.5 truncate">consults/CRP-MB-0001-01-relevance-schema.md</code>
+            </div>
+
+            <div class="p-3 rounded-xl bg-slate-900/90 border border-slate-800">
+              <div class="flex items-center justify-between font-mono">
+                <span class="font-bold text-white">Resolution Record</span>
+                <span class="px-1.5 py-0.5 rounded bg-emerald-500/20 text-emerald-300 font-bold">RR</span>
+              </div>
+              <p class="text-slate-400 mt-1">Durable human decision + rationale + <code class="text-slate-300">MUST/SHOULD</code> rules + governed roll-backs into source <code class="text-slate-300">MP</code> / <code class="text-slate-300">WR</code>.</p>
+              <code class="block text-[10px] text-slate-500 mt-1.5 truncate">resolutions/RR-MB-0001-01-relevance-schema.md</code>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <aside class="speaker-note hidden">
+        Before diving into how these work, let's meet the cast. Everything in ASE lives as clean, versioned artefacts right in the repo—grouped into three phases. Mission artefacts (MB, MP, WR) set the frame before code moves. Runtime artefacts (CP and MRP) keep state alive across sessions and assemble evidence at delivery. Feedback artefacts (CRP and RR) are how surprises discovered in the terrain get routed to humans and written back into the governing map. Note: in schemas we use WR and WR-MB-NNNN for runbooks, though people casually say MRB in conversation.
+      </aside>
+    </section>
+
+    <!-- =====================================================================
+         SLIDE 9: DEEP DIVE — MISSION ARTEFACTS
+    ====================================================================== -->
+    <section class="slide flex-col w-full gap-4" data-title="Deep Dive: Mission Artefacts" data-section="09 / MISSION ARTEFACTS">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2">
+        <div>
+          <span class="font-mono text-xs text-cyan-400 uppercase tracking-wider">// ALIGN BEFORE EXECUTION</span>
+          <h2 class="text-2xl sm:text-3xl font-bold text-white mt-0.5">
+            Mission Artefacts: Framing the Envelope
+          </h2>
+        </div>
+        <!-- Sub-tabs for Mission Artefacts -->
+        <div class="flex gap-1.5 bg-slate-900 p-1 rounded-xl border border-slate-800">
+          <button onclick="selectMissionTab(0)" class="mission-tab px-3 py-1.5 rounded-lg text-xs font-mono font-bold bg-cyan-500/20 text-cyan-300 transition">MB (Brief)</button>
+          <button onclick="selectMissionTab(1)" class="mission-tab px-3 py-1.5 rounded-lg text-xs font-mono text-slate-400 hover:text-white transition">MP (Mentorship)</button>
+          <button onclick="selectMissionTab(2)" class="mission-tab px-3 py-1.5 rounded-lg text-xs font-mono text-slate-400 hover:text-white transition">WR (Runbook)</button>
+        </div>
+      </div>
+
+      <div id="missionPanel" class="p-5 sm:p-6 rounded-2xl bg-slatecard border border-slateborder flex-1 flex flex-col justify-center">
+        <!-- Populated dynamically via JS -->
+      </div>
+
+      <aside class="speaker-note hidden">
+        Mission artefacts turn delegation into an engineering act instead of a wish. Start with the Mission Brief (MB): it defines goals, explicit non-goals, a conceptual plan with checkpoints—not a rigid step-by-step script—plus acceptance properties and the Autonomy Envelope. Notice the two-step ignition: "approved" means cleared and held; execution only begins when the human explicitly activates it. Next, the Mentorship Pack (MP): instead of dumping 50 pages of guidelines, we copy only the binding rules verbatim into a mission-specific MP-MB, clearly separating hard invariants from soft preferences. Finally, the Workflow Runbook (WR) enforces entry gates and distinguishes "code complete" from "merge-ready" and "integration-ready."
+      </aside>
+    </section>
+
+    <!-- =====================================================================
+         SLIDE 10: DEEP DIVE — RUNTIME ARTEFACTS
+    ====================================================================== -->
+    <section class="slide flex-col w-full gap-4" data-title="Deep Dive: Runtime Artefacts" data-section="10 / RUNTIME ARTEFACTS">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2">
+        <div>
+          <span class="font-mono text-xs text-amber-400 uppercase tracking-wider">// BOUNDED AUTONOMY IN ACTION</span>
+          <h2 class="text-2xl sm:text-3xl font-bold text-white mt-0.5">
+            Runtime Artefacts: State, Escalation &amp; Proof
+          </h2>
+        </div>
+        <div class="flex gap-1.5 bg-slate-900 p-1 rounded-xl border border-slate-800">
+          <button onclick="selectRuntimeTab(0)" class="runtime-tab px-3 py-1.5 rounded-lg text-xs font-mono font-bold bg-amber-500/20 text-amber-300 transition">CP (Continuity)</button>
+          <button onclick="selectRuntimeTab(1)" class="runtime-tab px-3 py-1.5 rounded-lg text-xs font-mono text-slate-400 hover:text-white transition">CRP (Boundary Call)</button>
+          <button onclick="selectRuntimeTab(2)" class="runtime-tab px-3 py-1.5 rounded-lg text-xs font-mono text-slate-400 hover:text-white transition">MRP (Readiness)</button>
+        </div>
+      </div>
+
+      <div id="runtimePanel" class="p-5 sm:p-6 rounded-2xl bg-slatecard border border-slateborder flex-1 flex flex-col justify-center">
+        <!-- Populated dynamically via JS -->
+      </div>
+
+      <aside class="speaker-note hidden">
+        Once a mission is active, the engineer steps back from micro-managing implementation details. Three runtime artefacts keep things sane. First, the Continuity Pack (CP): updated at every handoff or context compaction, it explicitly logs DEAD ENDS so the next agent session doesn't cheerfully walk into the same brick wall. Second, when the agent hits an autonomy boundary, it raises a Consultation Request Pack (CRP). A CRP is never a lazy "what should I do?"—it's a routable decision object with 2-3 options, empirical measurements, blast radius, rollback plan, and one crisp question you can answer with "Option B." Third, at delivery, the Merge-Readiness Pack (MRP) shifts us from line-by-line code archaeology to post-plan evidence review.
+      </aside>
+    </section>
+
+    <!-- =====================================================================
+         SLIDE 11: DEEP DIVE — FEEDBACK ARTEFACTS (TERRAIN MODIFIES MAP)
+    ====================================================================== -->
+    <section class="slide flex-col w-full gap-3.5" data-title="Deep Dive: Feedback Artefacts" data-section="11 / FEEDBACK LOOP">
+      <div>
+        <span class="font-mono text-xs text-emerald-400 uppercase tracking-wider">// CLOSING THE LEARNING LOOP</span>
+        <h2 class="text-2xl sm:text-3xl font-bold text-white mt-0.5">
+          How the Terrain Modifies the Map (<code class="text-amber-300">CRP</code> &rarr; <code class="text-emerald-300">RR</code>)
+        </h2>
+        <p class="text-xs sm:text-sm text-slate-300 mt-1">
+          Execution discovers reality—latency spikes, hidden coupling, missing invariants. ASE turns surprises into institutional memory without letting agents silently rewrite their own rules.
+        </p>
+      </div>
+
+      <!-- Visual Pipeline -->
+      <div class="grid grid-cols-1 lg:grid-cols-11 gap-3 items-stretch">
+        <!-- Input: CRP -->
+        <div class="lg:col-span-3 p-4 rounded-2xl bg-slatecard border border-amber-500/40 flex flex-col justify-between gap-2.5">
+          <div>
+            <span class="font-mono text-[11px] px-2 py-0.5 rounded bg-amber-500/20 text-amber-300 font-bold">INPUT SURFACE: CRP</span>
+            <h3 class="font-bold text-white text-base mt-2">Surprise Becomes a Decision Object</h3>
+            <p class="text-xs text-slate-300 mt-1.5 leading-relaxed">
+              Preserves uncertainty instead of hiding it behind a confident guess. Packages only decision-relevant context + blast radius.
+            </p>
+          </div>
+          <div class="p-2.5 rounded-xl bg-slate-900 font-mono text-[11px] text-amber-200">
+            "Schema change adds +45ms p99. Spike Option B?"
+          </div>
+        </div>
+
+        <!-- Arrow -->
+        <div class="lg:col-span-1 flex items-center justify-center text-emerald-400 font-mono text-xl font-bold py-0.5">
+          <span class="hidden lg:inline">&rarr;</span>
+          <span class="lg:hidden">&darr;</span>
+        </div>
+
+        <!-- Memory: RR -->
+        <div class="lg:col-span-4 p-4 rounded-2xl bg-slatecard border border-emerald-500/40 flex flex-col justify-between gap-2.5">
+          <div>
+            <span class="font-mono text-[11px] px-2 py-0.5 rounded bg-emerald-500/20 text-emerald-300 font-bold">OPERATIONAL MEMORY: RR</span>
+            <h3 class="font-bold text-white text-base mt-2">Resolution Record (Not Just Meeting Notes)</h3>
+            <ul class="text-xs text-slate-300 mt-2 space-y-1.5">
+              <li><strong class="text-white">Durable Outcome:</strong> Choice, scope, rationale &amp; rejected options.</li>
+              <li><strong class="text-white">Executable Rules:</strong> Carries binding <code class="text-emerald-300">MUST</code> / <code class="text-emerald-300">SHOULD</code> statements.</li>
+              <li><strong class="text-white">Unblocks Work:</strong> Updates the active mission envelope immediately.</li>
+            </ul>
+          </div>
+          <div class="p-2.5 rounded-xl bg-slate-900 font-mono text-[11px] text-emerald-300">
+            RR-MB-0001-01 // Approved by Tech Lead
+          </div>
+        </div>
+
+        <!-- Arrow -->
+        <div class="lg:col-span-1 flex items-center justify-center text-cyan-400 font-mono text-xl font-bold py-0.5">
+          <span class="hidden lg:inline">&rarr;</span>
+          <span class="lg:hidden">&darr;</span>
+        </div>
+
+        <!-- Roll-Back Governance -->
+        <div class="lg:col-span-2 p-4 rounded-2xl bg-slatecard border border-cyan-500/40 flex flex-col justify-between gap-2.5">
+          <div>
+            <span class="font-mono text-[11px] px-2 py-0.5 rounded bg-cyan-500/20 text-cyan-300 font-bold">ROLL-BACK</span>
+            <h3 class="font-bold text-white text-sm mt-2">Governed Map Updates</h3>
+            <p class="text-xs text-slate-300 mt-1.5">
+              Reusable lessons write back to:
+            </p>
+            <ul class="text-[11px] font-mono text-cyan-200 mt-1.5 space-y-1">
+              <li>&bull; Source MP</li>
+              <li>&bull; Repo WR</li>
+              <li>&bull; Future MB templates</li>
+            </ul>
+          </div>
+          <div class="text-[11px] text-slate-400 border-t border-slate-800 pt-2">
+            Versioned, change-logged, human-approved. Closed missions stay frozen.
+          </div>
+        </div>
+      </div>
+
+      <aside class="speaker-note hidden">
+        This slide is the beating heart of ASE: how the terrain modifies the map. When an execution surprise triggers a CRP and the human makes a call, we capture it in a Resolution Record (RR). An RR isn't passive documentation—it unblocks the current mission AND contains a roll-back section specifying whether that lesson should update the repo's Mentorship Pack, Workflow Runbook, or future Mission Brief templates. Crucially, write-backs are versioned, change-logged, and human-approved. The system learns across sessions, without letting agents silently rewrite their own guardrails.
+      </aside>
+    </section>
+
+    <!-- =====================================================================
+         SLIDE 12: INTERACTIVE 14-STEP TWO-LANE RHYTHM
+    ====================================================================== -->
+    <section class="slide flex-col w-full gap-3" data-title="The 14-Step Two-Lane Rhythm" data-section="12 / END-TO-END RHYTHM">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+        <div>
+          <span class="font-mono text-xs text-cyan-400 uppercase tracking-wider">// ALTERNATION OF AUTONOMY &amp; JUDGEMENT</span>
+          <h2 class="text-xl sm:text-3xl font-bold text-white">
+            The 14-Step Two-Lane Rhythm
+          </h2>
+        </div>
+
+        <div class="flex items-center gap-2">
+          <button onclick="stepTimeline(-1)" class="px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 border border-slate-700 text-xs font-mono text-white transition">&larr; Prev Step</button>
+          <span id="timelineStepBadge" class="px-3 py-1.5 rounded-lg bg-cyan-500/15 border border-cyan-500/40 font-mono text-xs font-bold text-cyan-300">Step 1 / 14</span>
+          <button onclick="stepTimeline(1)" class="px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 border border-slate-700 text-xs font-mono text-white transition">Next Step &rarr;</button>
+        </div>
+      </div>
+
+      <!-- Synchronized Dual-Track Horizontal Timeline -->
+      <div class="w-full rounded-2xl bg-slatecard/90 border border-slateborder overflow-hidden flex items-stretch shadow-xl">
+        <!-- Pinned Left Column: Always-Visible Coloured Brain & Agent Icons -->
+        <div class="w-28 sm:w-40 shrink-0 z-20 bg-obsidian/95 border-r border-slate-700/80 shadow-[10px_0_24px_rgba(0,0,0,0.65)] flex flex-col">
+          <!-- Human Lane Header -->
+          <div class="flex-1 p-3 sm:p-3.5 border-b border-slate-800/90 flex flex-col justify-center gap-1.5 bg-emerald-950/15">
+            <div class="w-10 h-10 sm:w-11 sm:h-11 rounded-xl bg-gradient-to-br from-emerald-500/25 to-teal-500/15 border border-emerald-500/40 flex items-center justify-center text-2xl sm:text-[26px] shadow-inner">
+              <span role="img" aria-label="Human Brain">🧠</span>
+            </div>
+            <div>
+              <div class="font-mono text-[11px] sm:text-xs font-bold text-emerald-400 leading-tight">Human Lane</div>
+              <div class="text-[10px] sm:text-[11px] text-slate-400 leading-tight mt-0.5">Judgement &amp; Direction</div>
+            </div>
+          </div>
+
+          <!-- Agent Lane Header -->
+          <div class="flex-1 p-3 sm:p-3.5 flex flex-col justify-center gap-1.5 bg-cyan-950/15">
+            <div class="w-10 h-10 sm:w-11 sm:h-11 rounded-xl bg-gradient-to-br from-cyan-500/25 to-sky-500/15 border border-cyan-500/40 flex items-center justify-center text-2xl sm:text-[26px] shadow-inner">
+              <span role="img" aria-label="Agent Robot">🤖</span>
+            </div>
+            <div>
+              <div class="font-mono text-[11px] sm:text-xs font-bold text-cyan-400 leading-tight">Agent Lane</div>
+              <div class="text-[10px] sm:text-[11px] text-slate-400 leading-tight mt-0.5">Execution &amp; Evidence</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Animated Dual Tracks Viewport -->
+        <div id="timelineViewport" class="flex-1 overflow-hidden relative flex flex-col">
+          <!-- Human Track Row (Top) -->
+          <div class="relative flex-1 py-2.5 border-b border-slate-800/90 flex items-center">
+            <!-- Continuous Track Rail -->
+            <div class="absolute inset-x-0 top-1/2 -translate-y-1/2 h-0.5 bg-gradient-to-r from-emerald-500/40 via-slate-700/70 to-slate-800/40 pointer-events-none"></div>
+            <div id="humanTrackStrip" class="track-strip flex items-stretch gap-4 px-3 relative z-10">
+              <!-- Human Step Cards rendered via JS -->
+            </div>
+          </div>
+
+          <!-- Agent Track Row (Bottom) -->
+          <div class="relative flex-1 py-2.5 flex items-center">
+            <!-- Continuous Track Rail -->
+            <div class="absolute inset-x-0 top-1/2 -translate-y-1/2 h-0.5 bg-gradient-to-r from-cyan-500/40 via-slate-700/70 to-slate-800/40 pointer-events-none"></div>
+            <div id="agentTrackStrip" class="track-strip flex items-stretch gap-4 px-3 relative z-10">
+              <!-- Agent Step Cards rendered via JS -->
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Dynamic Step Details & Engineering Notes Panel -->
+      <div id="timelineStepDetailPanel" class="p-3 sm:p-3.5 rounded-xl bg-slatecard/95 border border-slateborder flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 transition-all">
+        <!-- Populated dynamically via JS for active step -->
+      </div>
+
+      <!-- 7-Beat Core Rhythm Strip -->
+      <div class="p-2.5 rounded-xl bg-slate-900/90 border border-slate-800 flex flex-wrap items-center justify-between gap-2 text-[11px] font-mono">
+        <span class="text-amber-400 font-bold">7-BEAT RHYTHM:</span>
+        <span class="text-slate-300">1. Align</span> &rarr;
+        <span class="text-cyan-300">2. Run in envelope</span> &rarr;
+        <span class="text-rose-300">3. Escalate boundary</span> &rarr;
+        <span class="text-amber-300">4. Spike evidence</span> &rarr;
+        <span class="text-emerald-300">5. Record RR</span> &rarr;
+        <span class="text-cyan-300">6. Prove MRP</span> &rarr;
+        <span class="text-violet-300">7. Roll-back lessons</span>
+      </div>
+
+      <aside class="speaker-note hidden">
+        Let's walk through how a real mission breathes from start to finish. Steps 1 through 5 are a high-energy Mission Party—a mob activity with all engineers aligning on intent, framing the brief, and watching the mission ignite before handing off via a Continuity Pack into a fresh agent context. Each decision or gateway commits cleanly to the mission branch. At step 6, the agent hits an autonomy boundary—raising a bullhorn alert with a CRP! After resolving Option B and updating the Continuity Pack between steps 10 and 11, the agent finishes, proves every acceptance criterion in the MRP, and closes out at FIN!
+      </aside>
+    </section>
+
+    <!-- =====================================================================
+         SLIDE 13: CLOSING — MAKING ENGINEERING JUDGEMENT COMPOUND
+    ====================================================================== -->
+    <section class="slide flex-col w-full gap-5" data-title="Closing: Making Engineering Judgement Compound" data-section="13 / TAKEAWAYS">
+      <div class="p-6 sm:p-8 rounded-2xl bg-gradient-to-br from-slatecard via-slate-900 to-obsidian border border-emerald-500/35 shadow-2xl">
+        <span class="font-mono text-xs text-emerald-400 uppercase tracking-wider">// THE TRANSFORMATION</span>
+        <h2 class="text-2xl sm:text-4xl font-extrabold text-white mt-2 leading-tight">
+          From Passive Diff-Reviewer to <span class="text-emerald-400">Mission Owner</span>
+        </h2>
+        <p class="text-sm sm:text-lg text-slate-300 mt-3 max-w-3xl leading-relaxed">
+          The engineer is no longer cleaning up after a confident amnesiac. You frame the mission, decide at boundaries, judge hard evidence, and shape the system future agents inherit.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-3 gap-3.5">
+        <div class="p-4 rounded-2xl bg-slatecard border border-slateborder">
+          <div class="font-mono text-xs text-cyan-400 font-bold mb-1">01 // TRUST</div>
+          <h3 class="font-bold text-white text-sm sm:text-base">Bounded, Not Blind</h3>
+          <p class="text-xs text-slate-300 mt-1">
+            Explicit autonomy envelopes let agents move fast safely—and stop cleanly when stakes rise.
+          </p>
+        </div>
+
+        <div class="p-4 rounded-2xl bg-slatecard border border-slateborder">
+          <div class="font-mono text-xs text-amber-400 font-bold mb-1">02 // EVIDENCE</div>
+          <h3 class="font-bold text-white text-sm sm:text-base">Terrain Updates the Map</h3>
+          <p class="text-xs text-slate-300 mt-1">
+            Spikes, CRPs, and Merge-Readiness Packs replace plausible prose with verifiable proof.
+          </p>
+        </div>
+
+        <div class="p-4 rounded-2xl bg-slatecard border border-slateborder">
+          <div class="font-mono text-xs text-emerald-400 font-bold mb-1">03 // MEMORY</div>
+          <h3 class="font-bold text-white text-sm sm:text-base">Judgement Compounds</h3>
+          <p class="text-xs text-slate-300 mt-1">
+            Resolution Records roll lessons back into Mentorship Packs and Runbooks so your team gets smarter every mission.
+          </p>
+        </div>
+      </div>
+
+      <!-- Room Discussion Prompt -->
+      <div class="p-4 rounded-2xl bg-amber-500/10 border border-amber-500/30 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+        <div>
+          <span class="font-mono text-xs text-amber-400 font-bold uppercase">💬 Table Discussion</span>
+          <p class="text-xs sm:text-sm text-slate-200 mt-0.5">
+            Which paradox hits your team hardest right now—<strong>Eagerness</strong>, <strong>Context</strong>, <strong>Tunnel Vision</strong>, or <strong>Learning</strong>—and what boundary would you put in your next Mission Brief?
+          </p>
+        </div>
+        <button onclick="goToSlide(0)" class="shrink-0 px-3.5 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 border border-slate-700 font-mono text-xs text-cyan-300 transition">
+          &#8634; Restart Deck
+        </button>
+      </div>
+
+      <aside class="speaker-note hidden">
+        To wrap up: the emotional shift of Agentic Software Engineering matters just as much as the operational shift. When we give agents bounded autonomy and external memory, engineers stop feeling like passive reviewers of machine output and become true mission owners again. Your judgement doesn't vanish into a chat log—it compounds into the artefacts your whole team and future agents inherit. Let's open it up: which of the four paradoxes is biting your team hardest this week?
+      </aside>
+    </section>
+
+  </main>
+
+  <!-- Speaker Notes Drawer (Collapsible) -->
+  <div id="speakerNotesPanel" class="hidden w-full max-w-6xl mx-auto px-4 sm:px-8 pb-2 z-30 shrink-0">
+    <div class="p-3.5 sm:p-4 rounded-2xl bg-slate-900/95 border border-amber-500/40 shadow-2xl backdrop-blur-md">
+      <div class="flex items-center justify-between mb-1.5">
+        <span class="font-mono text-xs font-bold text-amber-400 uppercase flex items-center gap-1.5">
+          <span>🎙️</span> Speaker Notes
+        </span>
+        <button onclick="toggleNotes()" class="text-xs font-mono text-slate-400 hover:text-white">Hide [S]</button>
+      </div>
+      <p id="speakerNotesText" class="text-xs sm:text-sm text-slate-200 leading-relaxed max-h-28 overflow-y-auto custom-scroll">
+        <!-- Populated from current slide -->
+      </p>
+    </div>
+  </div>
+
+  <!-- Bottom Navigation Controls -->
+  <footer class="w-full px-4 sm:px-8 py-3 border-t border-slate-800/80 bg-obsidian/90 backdrop-blur-md flex items-center justify-between z-30 shrink-0">
+    <div class="hidden sm:flex items-center gap-3 text-xs font-mono text-slate-500">
+      <span><kbd class="px-1.5 py-0.5 bg-slate-800 rounded text-slate-300">&larr;</kbd> <kbd class="px-1.5 py-0.5 bg-slate-800 rounded text-slate-300">&rarr;</kbd> Navigate</span>
+      <span><kbd class="px-1.5 py-0.5 bg-slate-800 rounded text-slate-300">S</kbd> Notes</span>
+      <span><kbd class="px-1.5 py-0.5 bg-slate-800 rounded text-slate-300">M</kbd> Overview</span>
+    </div>
+
+    <div class="flex items-center gap-3 w-full sm:w-auto justify-between sm:justify-end">
+      <button id="prevBtn" onclick="changeSlide(-1)" class="px-4 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 disabled:opacity-40 disabled:pointer-events-none border border-slate-700 text-xs sm:text-sm font-semibold text-white flex items-center gap-2 transition">
+        <span>&larr;</span> Previous
+      </button>
+      <button id="nextBtn" onclick="changeSlide(1)" class="px-4 py-2 rounded-xl bg-cyan-500 hover:bg-cyan-400 disabled:opacity-40 disabled:pointer-events-none text-slate-950 text-xs sm:text-sm font-bold flex items-center gap-2 shadow-lg shadow-cyan-500/20 transition">
+        Next <span>&rarr;</span>
+      </button>
+    </div>
+  </footer>
+
+  <!-- Slide Jump Overview Modal -->
+  <div id="overviewModal" class="hidden fixed inset-0 bg-obsidian/90 backdrop-blur-md z-50 flex flex-col p-6 sm:p-10 overflow-y-auto custom-scroll">
+    <div class="max-w-5xl w-full mx-auto">
+      <div class="flex items-center justify-between pb-4 border-b border-slate-800 mb-6">
+        <div>
+          <span class="font-mono text-xs text-cyan-400 uppercase">// DECK NAVIGATION</span>
+          <h2 class="text-2xl font-bold text-white">Slide Overview</h2>
+        </div>
+        <button onclick="toggleOverview()" class="px-3 py-1.5 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-700 font-mono text-xs text-white">
+          Close [ESC / M]
+        </button>
+      </div>
+      <div id="overviewGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3.5">
+        <!-- Populated dynamically -->
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // =========================================================================
+    // DATA FOR INTERACTIVE SLIDE COMPONENTS
+    // =========================================================================
+
+    const clustersData = [
+      {
+        code: "CLUSTER A",
+        title: "Tireless & Non-Judgemental",
+        tagline: "\"Build the jig before cutting the wood.\"",
+        color: "cyan",
+        superpower: [
+          "No ego, fatigue, or social cost in asking for another pass, edge-case enumeration, or missing test suite.",
+          "Brings back disciplined practices teams drop under deadline pressure: deep reviews, doc upkeep, systematic verification.",
+          "Makes task-specific tooling economically viable—agents can build custom harnesses before touching production code."
+        ],
+        reversalTitle: "Reversal: Infinite Churn",
+        reversalDesc: "Without a bounded feedback loop, infinite iteration consumes the team's scarcest resource: human attention."
+      },
+      {
+        code: "CLUSTER B",
+        title: "Strong Communicator",
+        tagline: "\"Sloppy in, clean out.\"",
+        color: "emerald",
+        superpower: [
+          "Converts half-sentences, voice notes, and messy whiteboard photos into crisp objectives, non-goals, and acceptance criteria.",
+          "Talking is faster than writing; externalizing intent cheaply means alignment doesn't wait for meetings.",
+          "Switches formats effortlessly—tables, diagrams, pseudo-code, narratives—to build shared team clarity."
+        ],
+        reversalTitle: "Reversal: Confident Misunderstanding",
+        reversalDesc: "A polished synthesis can hide a missing constraint or turn a guess into what sounds like a settled decision. Humans must own correctness."
+      },
+      {
+        code: "CLUSTER C",
+        title: "Wide Knowledge of the World",
+        tagline: "\"Socially cheap dissent & pre-mortems.\"",
+        color: "amber",
+        superpower: [
+          "Switches frames instantly across architecture, security, ops, performance, and user impact.",
+          "Connects constraints that usually live in separate people's heads.",
+          "Makes dissent socially free: ask for a hostile review or pre-mortem without anyone playing the wet blanket."
+        ],
+        reversalTitle: "Reversal: Breadth Sounding Like Depth",
+        reversalDesc: "Plausible cross-functional prose is not local truth. Broad knowledge must be forced through local constraints and evidence."
+      },
+      {
+        code: "CLUSTER D",
+        title: "Near-Zero Replication Cost",
+        tagline: "\"Timeboxed spikes over endless debate.\"",
+        color: "violet",
+        superpower: [
+          "Parallel implementations, competing architectures, multiple QA checklists, and alternative migration plans are cheap.",
+          "Transforms the economics of uncertainty: instead of debating approaches in abstract, run parallel spikes and let evidence decide."
+        ],
+        reversalTitle: "Reversal: Convergence Failure",
+        reversalDesc: "Replication generates options faster than humans can compare, merge, and discard them. Without convergence rules, parallelism slows you down."
+      }
+    ];
+
+    const paradoxesData = [
+      {
+        code: "PARADOX 01",
+        title: "The Eagerness Paradox",
+        aphorism: "\"The faster we move, the less we understand.\"",
+        badge: "Speed × Wrong Direction",
+        manifestations: [
+          "Agents strongly prefer visible code progress over pausing to resolve ambiguity.",
+          "A vague request becomes a polished 20-file PR for the wrong problem before one clarifying question is asked.",
+          "Speed multiplies bad direction—motion starts masquerading as engineering progress."
+        ],
+        controlTitle: "Intent Alignment Before Execution",
+        controlLoop: "Mission Engineering (MB & WR)",
+        controls: [
+          "Define explicit objectives, non-goals, acceptance properties, and decision gates up front.",
+          "Enforce an explicit autonomy envelope and entry gates before code moves.",
+          "Go slow at the delegation boundary in order to go fast safely during execution."
+        ]
+      },
+      {
+        code: "PARADOX 02",
+        title: "The Context Paradox",
+        aphorism: "\"The more context we provide, the less effectively it is used.\"",
+        badge: "Signal Drowned in Noise",
+        manifestations: [
+          "Dumping every doc into the prompt does not automatically create understanding.",
+          "Rules conflict, critical invariants get the same weight as formatting preferences, and obsolete guidance stays active.",
+          "The agent follows the map literally but cannot tell which parts actually matter."
+        ],
+        controlTitle: "Curated Context & Priority Budgets",
+        controlLoop: "Context Engineering (MP-MB)",
+        controls: [
+          "Separate non-negotiable architectural invariants from soft preferences.",
+          "Copy only mission-binding rules verbatim into a lean working set (MP-MB).",
+          "Enforce context budgets, explicit exclusion lists, and load-on-demand pointers."
+        ]
+      },
+      {
+        code: "PARADOX 03",
+        title: "The Tunnel Vision Paradox",
+        aphorism: "\"The more perfectly we execute locally, the more we fail globally.\"",
+        badge: "Local Pass, Global Break",
+        manifestations: [
+          "Produces a beautiful local module that breaks the broader system on contact.",
+          "Green unit tests mask broken integration boundaries, foreign patterns, or broken downstream callers.",
+          "\"Done\" shrinks to \"my local tests pass\" rather than merge-ready and integration-ready."
+        ],
+        controlTitle: "System-Level Acceptance & Proof",
+        controlLoop: "Mission & Evidence Oversight (MB & MRP)",
+        controls: [
+          "Frame acceptance criteria around end-to-end system behaviour and conceptual integrity.",
+          "Require blast radius and rollback analysis whenever hitting an envelope boundary (CRP).",
+          "Verify integration readiness with live evidence in the Merge-Readiness Pack (MRP)."
+        ]
+      },
+      {
+        code: "PARADOX 04",
+        title: "The Learning Paradox",
+        aphorism: "\"The more experience we gain, the less we remember.\"",
+        badge: "Permanent Day One",
+        manifestations: [
+          "Without external memory, every fresh session is functionally Day One.",
+          "Agents rediscover the same API quirk, reintroduce fixed bugs, and repeat solved architectural debates.",
+          "Hard-won debugging insight evaporates as soon as the chat or session closes."
+        ],
+        controlTitle: "Engineered Institutional Memory",
+        controlLoop: "Context & Feedback Loop (CP & RR)",
+        controls: [
+          "Maintain a bounded Continuity Pack (CP) preserving state and rejected dead ends across resets.",
+          "Record human boundary calls in durable Resolution Records (RR) with MUST/SHOULD rules.",
+          "Roll approved lessons back into source Mentorship Packs and Workflow Runbooks."
+        ]
+      }
+    ];
+
+    const missionTabsData = [
+      {
+        badge: "MB // MISSION BRIEF",
+        title: "The Unit of Delegation (Not a Keystroke Script)",
+        points: [
+          { label: "Goal & Non-Goals", text: "Explicit user value plus hard boundaries on what NOT to touch or optimize." },
+          { label: "Conceptual Plan", text: "Checkpoints and slow-mode triggers—never a brittle step-by-step script." },
+          { label: "Acceptance Properties", text: "System-level behaviours paired with check methods and required evidence." },
+          { label: "Autonomy Envelope", text: "Allowed decisions, must-escalate triggers, forbidden actions, and stop conditions." }
+        ],
+        callout: "Two-Stage Ignition: Status 'approved' means cleared but held. Execution starts ONLY when the human explicitly activates it ('active')."
+      },
+      {
+        badge: "MP & MP-MB // MENTORSHIP PACK",
+        title: "Curated Local Truth Over Context Dumps",
+        points: [
+          { label: "Canonical Source (MP)", text: "Reusable, human-approved rules defining 'what good looks like in this repo.'" },
+          { label: "Mission Slice (MP-MB)", text: "Derived for one mission by copying ONLY binding rules verbatim with source links." },
+          { label: "Invariants vs. Preferences", text: "Explicitly separates non-negotiable architectural invariants from style preferences." },
+          { label: "Exclusions & Pointers", text: "Lists out-of-scope rules and load-on-demand references to keep context lean." }
+        ],
+        callout: "Counters the Context & Learning Paradoxes: constrains wide world knowledge with durable, prioritized local truth."
+      },
+      {
+        badge: "WR & WR-MB // WORKFLOW RUNBOOK",
+        title: "Execution SOP & Honest Readiness Gates",
+        points: [
+          { label: "Entry Gates", text: "Deterministic pre-flight checks that prevent 'just start coding' eagerness." },
+          { label: "Readiness Tiers", text: "Separates 'code-complete' from 'merge-ready' and 'integration-ready'—evidence, not vibes." },
+          { label: "Convergence Rules", text: "Defines how parallel spikes or multi-agent tracks merge and verify safely." },
+          { label: "Mission Deltas (WR-MB)", text: "Created only when a mission genuinely needs to deviate from the default repo runbook." }
+        ],
+        callout: "Counters Tunnel Vision: enforces system-level verification before any branch is declared ready to land."
+      }
+    ];
+
+    const runtimeTabsData = [
+      {
+        badge: "CP // CONTINUITY PACK",
+        title: "Bounded, Resumable State (With Dead Ends)",
+        points: [
+          { label: "Survives Session Resets", text: "Updated at handoffs, context compaction, agent swaps, or end of day." },
+          { label: "Current Truth & Next Steps", text: "Records active constraints, authority, completed checks, and immediate next actions." },
+          { label: "Dead-End Ledger", text: "Explicitly preserves rejected approaches and why they failed—so the next agent doesn't rediscover them." },
+          { label: "Bounded Working Set", text: "Prevents transcript bloat from degrading reasoning quality." }
+        ],
+        callout: "Directly defeats the Learning Paradox: every session starts from accumulated mission state, never Day One."
+      },
+      {
+        badge: "CRP // CONSULTATION REQUEST PACK",
+        title: "Hitting the Autonomy Boundary Cleanly",
+        points: [
+          { label: "Stop Affected Path", text: "When hitting a must-escalate trigger, the agent halts that path instead of guessing." },
+          { label: "2–3 Viable Options", text: "Presents concrete trade-offs backed by measurements run so far (estimates clearly labeled)." },
+          { label: "Blast Radius & Rollback", text: "Forces system-level risk thinking right inside the escalation." },
+          { label: "One Crisp Question", text: "Framed so the human can unblock work simply by naming an option (e.g., 'Approve Option B')." }
+        ],
+        callout: "Never 'What should I do?' — Always a compact, evidence-backed, routable decision object."
+      },
+      {
+        badge: "MRP // MERGE-READINESS PACK",
+        title: "Post-Plan Proof Over Line-by-Line Archaeology",
+        points: [
+          { label: "AC-to-Evidence Matrix", text: "Maps every acceptance criterion in the MB to a live check, concrete output, and pass/fail status." },
+          { label: "Executed Now", text: "Required verification checks are actually run and captured—not merely 'remembered.'" },
+          { label: "Plan Ledger & Deltas", text: "Compares conceptual plan vs. executed reality, linking any divergence to an approved RR." },
+          { label: "Exploration Archive", text: "Preserves measurements and discarded spikes alongside an honest readiness status." }
+        ],
+        callout: "Replaces trust-as-faith with trust-as-evidence. Humans can still inspect code, but review no longer depends on guessing intent from diffs."
+      }
+    ];
+
+    const timelineSteps = [
+      {
+        num: 1,
+        label: "Discuss",
+        beat: "Align",
+        initiator: "human",
+        entryFrom: "start",
+        missionParty: true,
+        human: "Describes rough mission intent, constraints, and desired outcome.",
+        agent: "Listens, structures messy intent, and surfaces hidden assumptions.",
+        note: "🎉 Mission Party (Mob): All engineers align live on intent & constraints. Commits initial mission draft to branch."
+      },
+      {
+        num: 2,
+        label: "Clarify",
+        beat: "Align",
+        initiator: "agent",
+        entryFrom: "agent",
+        missionParty: true,
+        human: "Answers focused questions and corrects assumptions.",
+        agent: "Drafts Mission Brief; asks only questions that change scope, risk, or verification.",
+        note: "🎉 Mission Party (Mob): Team resolves ambiguities together. Commits refined MB draft & open questions to branch."
+      },
+      {
+        num: 3,
+        label: "Frame",
+        beat: "Align",
+        initiator: "agent",
+        entryFrom: "human",
+        missionParty: true,
+        human: "Reviews the drafted mission frame and autonomy envelope.",
+        agent: "Curates mission Mentorship Pack (MP-MB) and creates WR-MB only if deviations apply.",
+        note: "🎉 Mission Party (Mob): Team inspects autonomy envelope & curated rules. Commits MP-MB & WR-MB to branch."
+      },
+      {
+        num: 4,
+        label: "Authorize",
+        beat: "Align",
+        initiator: "human",
+        entryFrom: "human",
+        missionParty: true,
+        postDivider: {
+          badge: "CP // FRESH CONTEXT",
+          title: "Continuity Pack",
+          subtitle: "Agent Handoff → Fresh Context",
+          color: "amber"
+        },
+        human: "Approves the brief and explicitly orders execution ('active').",
+        agent: "Activates mission, passes entry gates, and loads governing artefacts.",
+        note: "🎉 Mission Party (Mob): Approval gateway passed! Commits active MB + initial Continuity Pack (CP) to branch for fresh-context handoff."
+      },
+      {
+        num: 5,
+        label: "Execute",
+        beat: "Envelope",
+        initiator: "agent",
+        entryFrom: "agent",
+        missionParty: true,
+        human: "Stays out of in-envelope implementation details (no micromanaging).",
+        agent: "Executes inside autonomy envelope; logs allowed decisions & evidence in CP.",
+        note: "🎉 Mission Party (Mob): Team watches fresh-context agent execute inside envelope. Commits checkpoint progress & CP updates to branch."
+      },
+      {
+        num: 6,
+        label: "Boundary",
+        beat: "Escalate",
+        initiator: "agent",
+        entryFrom: "agent",
+        boundaryHit: true,
+        human: "Receives the boundary escalation.",
+        agent: "Hits envelope limit; pauses path and raises CRP with options, blast radius & rollback.",
+        note: "📢 BOUNDARY HIT! Agent halts affected path and commits Consultation Request Pack (CRP) to branch for human routing."
+      },
+      {
+        num: 7,
+        label: "Decide How",
+        beat: "Spike",
+        initiator: "human",
+        entryFrom: "human",
+        human: "Weighs CRP options and requests a timeboxed spike for discriminating evidence.",
+        agent: "Pauses affected path and prepares spike parameters.",
+        note: "Gateway decision: Human authorizes a timeboxed spike to gather discriminating evidence. Commits spike directive to branch."
+      },
+      {
+        num: 8,
+        label: "Spike",
+        beat: "Spike",
+        initiator: "agent",
+        entryFrom: "agent",
+        human: "Judges whether the empirical spike measurements are sufficient.",
+        agent: "Runs spike, gathers real benchmarks/logs, updates CRP, and sharpens options.",
+        note: "Empirical evidence gate: Agent commits spike measurements and sharpened CRP options to branch."
+      },
+      {
+        num: 9,
+        label: "Choose",
+        beat: "Record",
+        initiator: "human",
+        entryFrom: "human",
+        human: "Approves Option B by naming the CRP and chosen outcome.",
+        agent: "Captures explicit Option B decision and drafts Resolution Record (RR) without scope creep.",
+        note: "Decision gateway: Explicit Option B approval & draft Resolution Record (RR) committed to branch."
+      },
+      {
+        num: 10,
+        label: "Record",
+        beat: "Record",
+        initiator: "human",
+        entryFrom: "agent",
+        postDivider: {
+          badge: "CP // STATE SYNC",
+          title: "Continuity Pack",
+          subtitle: "Update & Envelope Sync",
+          color: "amber"
+        },
+        human: "Reviews and approves the RR as required by risk tier.",
+        agent: "Activates RR; updates mission envelope and applies approved roll-backs to MP/WR.",
+        note: "Governance gateway: Approved RR, updated envelope, MP/WR roll-backs & refreshed Continuity Pack committed to branch."
+      },
+      {
+        num: 11,
+        label: "Complete",
+        beat: "Envelope",
+        initiator: "agent",
+        entryFrom: "agent",
+        human: "Available for questions, stays out of routine execution.",
+        agent: "Executes authorized Option B, finishes implementation, and collects evidence.",
+        note: "In-envelope completion: Authorized Option B implementation & verification artefacts committed to branch."
+      },
+      {
+        num: 12,
+        label: "Deliver",
+        beat: "Prove",
+        initiator: "agent",
+        entryFrom: "agent",
+        human: "Receives the Merge-Readiness Pack (MRP) and Pull Request.",
+        agent: "Assembles MRP, maps every AC to live evidence, states readiness, and opens PR.",
+        note: "Delivery gateway: Complete Merge-Readiness Pack (MRP) & PR committed to branch with live acceptance evidence."
+      },
+      {
+        num: 13,
+        label: "Review",
+        beat: "Prove",
+        initiator: "human",
+        entryFrom: "human",
+        human: "Reviews the MRP (code review becomes targeted rather than sole assurance).",
+        agent: "Refreshes evidence or answers queries; routes any decision feedback properly.",
+        note: "Assurance review: MRP evidence verified; any review clarifications committed to branch."
+      },
+      {
+        num: 14,
+        label: "Close",
+        beat: "Roll-Back",
+        initiator: "human",
+        entryFrom: "human",
+        finalFin: true,
+        human: "Accepts the MRP; merge authority follows repo policy.",
+        agent: "Writes final artefact updates in one closure commit; mission completed & integrated.",
+        note: "🏁 Closure gateway: Final artefact updates pushed in one closure commit and merged to main — FIN!"
+      }
+    ];
+
+    // =========================================================================
+    // PRESENTATION ENGINE & STATE
+    // =========================================================================
+
+    let currentSlide = 0;
+    const slides = document.querySelectorAll('.slide');
+    const totalSlides = slides.length;
+    let notesVisible = false;
+    let overviewVisible = false;
+    let activeTimelineStep = 0;
+
+    // Poll state
+    let pollVotes = [0, 0, 0];
+
+    function initPresentation() {
+      document.getElementById('slideTotal').textContent = totalSlides;
+      buildOverviewGrid();
+      selectCluster(0);
+      selectParadox(0);
+      selectMissionTab(0);
+      selectRuntimeTab(0);
+      renderTimeline();
+      renderPoll();
+      updateSlideUI();
+    }
+
+    function updateSlideUI() {
+      const stageEl = document.getElementById('deckStage');
+      if (stageEl) {
+        stageEl.scrollTop = 0;
+      }
+
+      slides.forEach((slide, idx) => {
+        if (idx === currentSlide) {
+          slide.classList.add('active');
+        } else {
+          slide.classList.remove('active');
+        }
+      });
+
+      const activeSlideEl = slides[currentSlide];
+      document.getElementById('slideCounter').textContent = currentSlide + 1;
+      document.getElementById('headerSectionTitle').textContent = activeSlideEl.dataset.section || '';
+
+      const pct = ((currentSlide + 1) / totalSlides) * 100;
+      document.getElementById('progressBar').style.width = `${pct}%`;
+
+      document.getElementById('prevBtn').disabled = currentSlide === 0;
+      document.getElementById('nextBtn').disabled = currentSlide === totalSlides - 1;
+
+      // Update speaker notes
+      const noteEl = activeSlideEl.querySelector('.speaker-note');
+      document.getElementById('speakerNotesText').textContent = noteEl ? noteEl.textContent.trim() : 'No notes for this slide.';
+
+      // Ensure dual-track timeline positions accurately when its slide becomes visible
+      if (activeSlideEl.querySelector('#humanTrackStrip')) {
+        requestAnimationFrame(() => updateTimelineTransform());
+      }
+
+      // Update overview highlight
+      document.querySelectorAll('.overview-item').forEach((item, idx) => {
+        if (idx === currentSlide) {
+          item.classList.add('border-cyan-400', 'bg-cyan-500/10');
+          item.classList.remove('border-slateborder', 'bg-slatecard');
+        } else {
+          item.classList.remove('border-cyan-400', 'bg-cyan-500/10');
+          item.classList.add('border-slateborder', 'bg-slatecard');
+        }
+      });
+    }
+
+    function changeSlide(delta) {
+      const next = currentSlide + delta;
+      if (next >= 0 && next < totalSlides) {
+        currentSlide = next;
+        updateSlideUI();
+      }
+    }
+
+    function goToSlide(index) {
+      if (index >= 0 && index < totalSlides) {
+        currentSlide = index;
+        updateSlideUI();
+        if (overviewVisible) toggleOverview();
+      }
+    }
+
+    function toggleNotes() {
+      notesVisible = !notesVisible;
+      const panel = document.getElementById('speakerNotesPanel');
+      const btn = document.getElementById('notesToggleBtn');
+      if (notesVisible) {
+        panel.classList.remove('hidden');
+        btn.classList.add('border-amber-400', 'bg-amber-500/15');
+      } else {
+        panel.classList.add('hidden');
+        btn.classList.remove('border-amber-400', 'bg-amber-500/15');
+      }
+    }
+
+    function toggleOverview() {
+      overviewVisible = !overviewVisible;
+      const modal = document.getElementById('overviewModal');
+      if (overviewVisible) {
+        modal.classList.remove('hidden');
+      } else {
+        modal.classList.add('hidden');
+      }
+    }
+
+    function buildOverviewGrid() {
+      const grid = document.getElementById('overviewGrid');
+      grid.innerHTML = '';
+      slides.forEach((s, idx) => {
+        const card = document.createElement('button');
+        card.className = 'overview-item text-left p-4 rounded-2xl bg-slatecard border border-slateborder hover:border-cyan-400 transition flex flex-col justify-between gap-2';
+        card.onclick = () => goToSlide(idx);
+        card.innerHTML = `
+          <div class="flex items-center justify-between w-full">
+            <span class="font-mono text-xs text-cyan-400 font-bold">SLIDE ${String(idx + 1).padStart(2, '0')}</span>
+            <span class="font-mono text-[10px] text-slate-400">${s.dataset.section || ''}</span>
+          </div>
+          <div class="font-bold text-sm text-white">${s.dataset.title || 'Slide'}</div>
+        `;
+        grid.appendChild(card);
+      });
+    }
+
+    // =========================================================================
+    // INTERACTIVE WIDGETS
+    // =========================================================================
+
+    // Slide 1 Poll
+    function votePoll(idx) {
+      pollVotes[idx]++;
+      renderPoll();
+    }
+    function resetPoll() {
+      pollVotes = [0, 0, 0];
+      renderPoll();
+    }
+    function renderPoll() {
+      const total = pollVotes.reduce((a, b) => a + b, 0);
+      pollVotes.forEach((v, i) => {
+        const pct = total === 0 ? 0 : Math.round((v / total) * 100);
+        document.getElementById(`pollBar${i}`).style.width = `${pct}%`;
+        document.getElementById(`pollCount${i}`).textContent = total === 0 ? '0% of room' : `${pct}% (${v} ${v === 1 ? 'vote' : 'votes'})`;
+      });
+    }
+
+    // Slide 4 Clusters
+    function selectCluster(idx) {
+      const tabs = document.querySelectorAll('.cluster-tab');
+      const borderColors = ['border-cyan-400', 'border-emerald-400', 'border-amber-400', 'border-violet-400'];
+      tabs.forEach((t, i) => {
+        t.classList.remove('border-cyan-400', 'border-emerald-400', 'border-amber-400', 'border-violet-400', 'border-slateborder');
+        if (i === idx) {
+          t.classList.add(borderColors[i]);
+        } else {
+          t.classList.add('border-slateborder');
+        }
+      });
+
+      const d = clustersData[idx];
+      const detail = document.getElementById('clusterDetail');
+      detail.innerHTML = `
+        <div class="md:col-span-7 flex flex-col justify-between gap-3">
+          <div>
+            <div class="flex items-center gap-2">
+              <span class="font-mono text-xs px-2 py-0.5 rounded bg-emerald-500/15 text-emerald-300 font-bold">SUPERPOWER</span>
+              <span class="font-mono text-xs text-slate-400">${d.tagline}</span>
+            </div>
+            <h3 class="text-xl font-bold text-white mt-2">${d.code}: ${d.title}</h3>
+            <ul class="mt-3 space-y-2 text-xs sm:text-sm text-slate-200">
+              ${d.superpower.map(item => `<li class="flex items-start gap-2"><span class="text-emerald-400 font-bold">+</span><span>${item}</span></li>`).join('')}
+            </ul>
+          </div>
+        </div>
+        <div class="md:col-span-5 p-4 rounded-xl bg-rose-950/30 border border-rose-500/40 flex flex-col justify-between">
+          <div>
+            <span class="font-mono text-xs px-2 py-0.5 rounded bg-rose-500/20 text-rose-300 font-bold">THE EVIL TWIN</span>
+            <h4 class="text-lg font-bold text-rose-200 mt-2">${d.reversalTitle}</h4>
+            <p class="text-xs sm:text-sm text-rose-100/90 mt-2 leading-relaxed">${d.reversalDesc}</p>
+          </div>
+          <div class="mt-4 pt-2.5 border-t border-rose-500/20 font-mono text-[11px] text-rose-300">
+            Design rule: Harness the cluster; bound the reversal.
+          </div>
+        </div>
+      `;
+    }
+
+    // Slide 5 Paradoxes
+    function selectParadox(idx) {
+      const tabs = document.querySelectorAll('.paradox-tab');
+      const borderColors = ['border-coralaccent', 'border-amber-400', 'border-cyan-400', 'border-violet-400'];
+      tabs.forEach((t, i) => {
+        t.classList.remove('border-coralaccent', 'border-amber-400', 'border-cyan-400', 'border-violet-400', 'border-slateborder');
+        if (i === idx) {
+          t.classList.add(borderColors[i]);
+          t.setAttribute('aria-pressed', 'true');
+        } else {
+          t.classList.add('border-slateborder');
+          t.setAttribute('aria-pressed', 'false');
+        }
+      });
+
+      const d = paradoxesData[idx];
+      const detail = document.getElementById('paradoxDetail');
+      detail.innerHTML = `
+        <div class="md:col-span-6 p-4 rounded-xl bg-rose-950/25 border border-rose-500/35 flex flex-col justify-between gap-3">
+          <div>
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <span class="font-mono text-xs px-2 py-0.5 rounded bg-rose-500/20 text-rose-300 font-bold">FAILURE MODE // ${d.badge}</span>
+              <span class="font-mono text-xs text-slate-400">${d.code}</span>
+            </div>
+            <h3 class="text-lg sm:text-xl font-bold text-white mt-2">${d.title}</h3>
+            <p class="text-sm sm:text-base font-semibold text-rose-200 italic mt-1">${d.aphorism}</p>
+            <ul class="mt-3 space-y-2 text-xs sm:text-sm text-slate-200">
+              ${d.manifestations.map(item => `<li class="flex items-start gap-2"><span class="text-coralaccent font-mono font-bold">&times;</span><span>${item}</span></li>`).join('')}
+            </ul>
+          </div>
+        </div>
+
+        <div class="md:col-span-6 p-4 rounded-xl bg-emerald-950/25 border border-emerald-500/40 flex flex-col justify-between gap-3">
+          <div>
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <span class="font-mono text-xs px-2 py-0.5 rounded bg-emerald-500/20 text-emerald-300 font-bold">THE ENGINEERED CONTROL</span>
+              <span class="font-mono text-[11px] text-emerald-300">${d.controlLoop}</span>
+            </div>
+            <h4 class="text-lg sm:text-xl font-bold text-emerald-200 mt-2">${d.controlTitle}</h4>
+            <ul class="mt-3 space-y-2 text-xs sm:text-sm text-slate-200">
+              ${d.controls.map(item => `<li class="flex items-start gap-2"><span class="text-emerald-400 font-mono font-bold">&check;</span><span>${item}</span></li>`).join('')}
+            </ul>
+          </div>
+          <div class="mt-2 pt-2.5 border-t border-emerald-500/20 font-mono text-[11px] text-emerald-300">
+            Structural guardrail: Replace vibes with an enforceable artefact boundary.
+          </div>
+        </div>
+      `;
+    }
+
+    // Slide 9 Mission Tabs
+    function selectMissionTab(idx) {
+      const tabs = document.querySelectorAll('.mission-tab');
+      tabs.forEach((t, i) => {
+        if (i === idx) {
+          t.classList.add('bg-cyan-500/20', 'text-cyan-300', 'font-bold');
+          t.classList.remove('text-slate-400');
+        } else {
+          t.classList.remove('bg-cyan-500/20', 'text-cyan-300', 'font-bold');
+          t.classList.add('text-slate-400');
+        }
+      });
+
+      const d = missionTabsData[idx];
+      const panel = document.getElementById('missionPanel');
+      panel.innerHTML = `
+        <div class="flex flex-col justify-between gap-4 h-full">
+          <div>
+            <span class="font-mono text-xs px-2.5 py-1 rounded bg-cyan-500/15 text-cyan-300 font-bold">${d.badge}</span>
+            <h3 class="text-xl sm:text-2xl font-bold text-white mt-2.5">${d.title}</h3>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 mt-4">
+              ${d.points.map(p => `
+                <div class="p-3.5 rounded-xl bg-slate-900/90 border border-slate-800">
+                  <div class="font-mono text-xs text-cyan-300 font-bold">${p.label}</div>
+                  <p class="text-xs sm:text-sm text-slate-300 mt-1">${p.text}</p>
+                </div>
+              `).join('')}
+            </div>
+          </div>
+          <div class="p-3.5 rounded-xl bg-cyan-950/35 border border-cyan-500/35 font-mono text-xs text-cyan-200">
+            ${d.callout}
+          </div>
+        </div>
+      `;
+    }
+
+    // Slide 10 Runtime Tabs
+    function selectRuntimeTab(idx) {
+      const tabs = document.querySelectorAll('.runtime-tab');
+      tabs.forEach((t, i) => {
+        if (i === idx) {
+          t.classList.add('bg-amber-500/20', 'text-amber-300', 'font-bold');
+          t.classList.remove('text-slate-400');
+        } else {
+          t.classList.remove('bg-amber-500/20', 'text-amber-300', 'font-bold');
+          t.classList.add('text-slate-400');
+        }
+      });
+
+      const d = runtimeTabsData[idx];
+      const panel = document.getElementById('runtimePanel');
+      panel.innerHTML = `
+        <div class="flex flex-col justify-between gap-4 h-full">
+          <div>
+            <span class="font-mono text-xs px-2.5 py-1 rounded bg-amber-500/15 text-amber-300 font-bold">${d.badge}</span>
+            <h3 class="text-xl sm:text-2xl font-bold text-white mt-2.5">${d.title}</h3>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 mt-4">
+              ${d.points.map(p => `
+                <div class="p-3.5 rounded-xl bg-slate-900/90 border border-slate-800">
+                  <div class="font-mono text-xs text-amber-300 font-bold">${p.label}</div>
+                  <p class="text-xs sm:text-sm text-slate-300 mt-1">${p.text}</p>
+                </div>
+              `).join('')}
+            </div>
+          </div>
+          <div class="p-3.5 rounded-xl bg-amber-950/35 border border-amber-500/35 font-mono text-xs text-amber-200">
+            ${d.callout}
+          </div>
+        </div>
+      `;
+    }
+
+    // Slide 12 Timeline (Dual-Track Horizontal Animation)
+    function stepTimeline(delta) {
+      activeTimelineStep = (activeTimelineStep + delta + timelineSteps.length) % timelineSteps.length;
+      renderTimeline();
+    }
+
+    function setTimelineStep(idx) {
+      activeTimelineStep = idx;
+      renderTimeline();
+    }
+
+    function updateTimelineTransform() {
+      const humanStrip = document.getElementById('humanTrackStrip');
+      const agentStrip = document.getElementById('agentTrackStrip');
+      if (!humanStrip || !agentStrip) return;
+
+      const activeSlot = humanStrip.querySelector(`[data-step-slot="${activeTimelineStep}"]`);
+      if (!activeSlot) return;
+
+      // Measure exact offsetLeft (accounts for variable-width vertical dividers like CP & FIN!)
+      // Strip has px-3 (12px) initial padding; leave ~62px clickable overspill peek when step > 0
+      const basePadding = 12;
+      const overspillPeek = activeTimelineStep > 0 ? 62 : basePadding;
+      const translateX = activeTimelineStep === 0
+        ? 0
+        : -(activeSlot.offsetLeft - overspillPeek);
+
+      humanStrip.style.transform = `translate3d(${translateX}px, 0, 0)`;
+      agentStrip.style.transform = `translate3d(${translateX}px, 0, 0)`;
+    }
+
+    function renderVerticalDivider(divider, lane) {
+      if (!divider) return '';
+      const isHumanLane = lane === 'human';
+      return `
+        <div class="w-36 sm:w-40 shrink-0 flex items-center justify-center">
+          <div class="w-full h-full rounded-xl border-2 border-dashed border-amber-400/60 bg-amber-950/35 px-2.5 py-2 flex flex-col items-center justify-center text-center shadow-inner relative">
+            <span class="font-mono text-[9px] px-1.5 py-0.5 rounded bg-amber-500/25 text-amber-300 font-bold tracking-wider">
+              ${divider.badge}
+            </span>
+            <div class="font-bold text-xs text-amber-200 mt-1 leading-tight">
+              ${isHumanLane ? '📦 ' + divider.title : '🔄 ' + divider.title}
+            </div>
+            <div class="font-mono text-[10px] text-amber-100/80 mt-0.5 leading-tight">
+              ${divider.subtitle}
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderFinBlock(lane) {
+      const isHumanLane = lane === 'human';
+      return `
+        <div class="w-32 sm:w-36 shrink-0 flex items-center justify-center">
+          <div class="w-full h-full rounded-xl border-2 border-emerald-400/80 bg-gradient-to-b from-emerald-950/75 to-cyan-950/75 px-3 py-2 flex flex-col items-center justify-center text-center shadow-lg shadow-emerald-500/15">
+            <span class="text-lg leading-none mb-1">${isHumanLane ? '🏁' : '✨'}</span>
+            <div class="font-mono text-base sm:text-lg font-extrabold tracking-widest text-emerald-300">
+              FIN!
+            </div>
+            <div class="font-mono text-[9px] text-slate-300 uppercase mt-0.5">
+              ${isHumanLane ? 'Mission Closed' : 'Merged & Done'}
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderTimeline() {
+      const humanStrip = document.getElementById('humanTrackStrip');
+      const agentStrip = document.getElementById('agentTrackStrip');
+      if (!humanStrip || !agentStrip) return;
+
+      humanStrip.innerHTML = timelineSteps.map((s, idx) => {
+        const isActive = idx === activeTimelineStep;
+        const isPrevOverspill = idx === activeTimelineStep - 1;
+        const isHumanFirst = s.initiator === 'human';
+        const showEntryFromPrev = idx > 0 && s.entryFrom === 'human';
+        const prevStep = idx > 0 ? timelineSteps[idx - 1] : null;
+        const isCrossLaneEntry = prevStep && prevStep.initiator === 'agent' && s.entryFrom === 'human';
+
+        return `
+          <div data-step-slot="${idx}" class="relative w-60 sm:w-64 shrink-0 flex">
+            ${showEntryFromPrev ? `
+              <!-- 90-degree (horizontal right) entry-point arrow from previous step into Human lane -->
+              <div title="${isCrossLaneEntry ? 'Handoff from Agent Step ' + prevStep.num : 'Continues from Human Step ' + prevStep.num}"
+                   class="absolute -left-3.5 top-1/2 -translate-y-1/2 z-30 flex items-center justify-center w-6 h-6 rounded-full border shadow-md pointer-events-none ${
+                     isActive
+                       ? 'bg-emerald-500 text-slate-950 border-emerald-300 scale-110'
+                       : 'bg-slate-900 text-emerald-400 border-emerald-500/50'
+                   }">
+                <span class="text-xs font-extrabold leading-none">&rarr;</span>
+              </div>
+            ` : ''}
+
+            <button
+              type="button"
+              onclick="setTimelineStep(${idx})"
+              title="Step ${s.num}: ${s.label}"
+              class="w-full text-left p-3 sm:p-3.5 rounded-xl border transition-all duration-300 flex flex-col justify-between gap-2 cursor-pointer relative ${
+                isActive
+                  ? 'bg-emerald-950/65 border-emerald-400 shadow-lg shadow-emerald-500/15 ring-1 ring-emerald-400/40'
+                  : isPrevOverspill
+                    ? 'bg-slate-900/95 border-slate-700 hover:border-emerald-500/60 opacity-85 hover:opacity-100'
+                    : 'bg-slate-900/85 border-slate-800 hover:border-slate-600 opacity-75 hover:opacity-100'
+              }">
+              <div class="flex items-center justify-between gap-1.5">
+                <span class="font-mono text-[11px] px-2 py-0.5 rounded font-bold ${
+                  isActive ? 'bg-emerald-400 text-slate-950' : 'bg-slate-800 text-emerald-300'
+                }">
+                  ${String(s.num).padStart(2, '0')} &middot; ${s.label}
+                </span>
+                <div class="flex items-center gap-1">
+                  ${s.missionParty ? `<span class="font-mono text-[9px] px-1.5 py-0.5 rounded bg-violet-500/20 border border-violet-400/40 text-violet-200 font-bold" title="Mission Party Mob">🎉 MOB</span>` : ''}
+                  <span class="font-mono text-[10px] px-1.5 py-0.5 rounded border ${
+                    isHumanFirst
+                      ? (isActive ? 'bg-emerald-500/20 border-emerald-400/60 text-emerald-200 font-bold' : 'bg-slate-800/90 border-slate-700 text-emerald-300')
+                      : 'bg-slate-900/80 border-slate-800 text-slate-400'
+                  }">
+                    ${isHumanFirst ? '1st &middot; &darr;' : '2nd'}
+                  </span>
+                </div>
+              </div>
+              <p class="text-xs sm:text-[13px] leading-snug ${isActive ? 'text-white font-medium' : 'text-slate-300'}">
+                ${s.human}
+              </p>
+            </button>
+
+            <!-- Inter-lane vertical handoff arrow between Human and Agent cards -->
+            <div class="absolute -bottom-3.5 left-1/2 -translate-x-1/2 z-30 pointer-events-none">
+              <div class="px-2 py-0.5 rounded-full border text-[10px] font-mono font-bold shadow-md flex items-center gap-1 ${
+                isActive
+                  ? (isHumanFirst ? 'bg-emerald-500 text-slate-950 border-emerald-300' : 'bg-cyan-500 text-slate-950 border-cyan-300')
+                  : 'bg-slate-900 text-slate-400 border-slate-700'
+              }">
+                <span>${isHumanFirst ? '&darr;' : '&uarr;'}</span>
+              </div>
+            </div>
+          </div>
+          ${renderVerticalDivider(s.postDivider, 'human')}
+          ${s.finalFin ? renderFinBlock('human') : ''}
+        `;
+      }).join('');
+
+      agentStrip.innerHTML = timelineSteps.map((s, idx) => {
+        const isActive = idx === activeTimelineStep;
+        const isPrevOverspill = idx === activeTimelineStep - 1;
+        const isAgentFirst = s.initiator === 'agent';
+        const showEntryFromPrev = idx > 0 && s.entryFrom === 'agent';
+        const prevStep = idx > 0 ? timelineSteps[idx - 1] : null;
+        const isCrossLaneEntry = prevStep && prevStep.initiator === 'human' && s.entryFrom === 'agent';
+        const isBoundaryHit = Boolean(s.boundaryHit);
+
+        // Card border & background classes (special dotted red surround for Boundary HIT!)
+        let agentCardStyle = '';
+        if (isBoundaryHit) {
+          agentCardStyle = isActive
+            ? 'bg-rose-950/75 border-2 border-dotted border-rose-400 shadow-lg shadow-rose-500/25 ring-2 ring-rose-500/40'
+            : 'bg-rose-950/45 border-2 border-dotted border-rose-500/80 hover:border-rose-400 opacity-95';
+        } else if (isActive) {
+          agentCardStyle = 'bg-cyan-950/65 border border-cyan-400 shadow-lg shadow-cyan-500/15 ring-1 ring-cyan-400/40';
+        } else if (isPrevOverspill) {
+          agentCardStyle = 'bg-slate-900/95 border border-slate-700 hover:border-cyan-500/60 opacity-85 hover:opacity-100';
+        } else {
+          agentCardStyle = 'bg-slate-900/85 border border-slate-800 hover:border-slate-600 opacity-75 hover:opacity-100';
+        }
+
+        return `
+          <div data-step-slot="${idx}" class="relative w-60 sm:w-64 shrink-0 flex">
+            ${showEntryFromPrev ? `
+              <!-- 90-degree (horizontal right) entry-point arrow from previous step into Agent lane -->
+              <div title="${isCrossLaneEntry ? 'Handoff from Human Step ' + prevStep.num : 'Continues from Agent Step ' + prevStep.num}"
+                   class="absolute -left-3.5 top-1/2 -translate-y-1/2 z-30 flex items-center justify-center w-6 h-6 rounded-full border shadow-md pointer-events-none ${
+                     isActive
+                       ? 'bg-cyan-400 text-slate-950 border-cyan-200 scale-110'
+                       : 'bg-slate-900 text-cyan-400 border-cyan-500/50'
+                   }">
+                <span class="text-xs font-extrabold leading-none">&rarr;</span>
+              </div>
+            ` : ''}
+
+            ${isBoundaryHit ? `
+              <!-- Bullhorn Boundary HIT! Overlay Badge -->
+              <div class="absolute -top-2.5 -right-2 z-30 px-2 py-0.5 rounded-full bg-rose-500 text-white border-2 border-obsidian font-mono text-[10px] font-extrabold shadow-lg flex items-center gap-1 animate-pulse pointer-events-none">
+                <span role="img" aria-label="Bullhorn">📢</span>
+                <span>BOUNDARY HIT!</span>
+              </div>
+            ` : ''}
+
+            <button
+              type="button"
+              onclick="setTimelineStep(${idx})"
+              title="Step ${s.num}: ${s.label}"
+              class="w-full text-left p-3 sm:p-3.5 rounded-xl transition-all duration-300 flex flex-col justify-between gap-2 cursor-pointer relative ${agentCardStyle}">
+              <div class="flex items-center justify-between gap-1.5">
+                <span class="font-mono text-[11px] px-2 py-0.5 rounded font-bold ${
+                  isBoundaryHit
+                    ? 'bg-rose-500 text-white'
+                    : isActive
+                      ? 'bg-cyan-400 text-slate-950'
+                      : 'bg-slate-800 text-cyan-300'
+                }">
+                  ${String(s.num).padStart(2, '0')} &middot; ${s.label}
+                </span>
+                <span class="font-mono text-[10px] px-1.5 py-0.5 rounded border ${
+                  isAgentFirst
+                    ? (isBoundaryHit
+                        ? 'bg-rose-500/20 border-rose-400/60 text-rose-200 font-bold'
+                        : isActive
+                          ? 'bg-cyan-500/20 border-cyan-400/60 text-cyan-200 font-bold'
+                          : 'bg-slate-800/90 border-slate-700 text-cyan-300')
+                    : 'bg-slate-900/80 border-slate-800 text-slate-400'
+                }">
+                  ${isAgentFirst ? '1st &middot; &uarr;' : '2nd'}
+                </span>
+              </div>
+              <p class="text-xs sm:text-[13px] leading-snug ${isActive ? 'text-white font-medium' : 'text-slate-300'}">
+                ${s.agent}
+              </p>
+            </button>
+          </div>
+          ${renderVerticalDivider(s.postDivider, 'agent')}
+          ${s.finalFin ? renderFinBlock('agent') : ''}
+        `;
+      }).join('');
+
+      const step = timelineSteps[activeTimelineStep];
+      const turnLabel = step.initiator === 'human' ? 'Human &rarr; Agent' : 'Agent &rarr; Human';
+      document.getElementById('timelineStepBadge').innerHTML = `Step ${step.num} / 14 &mdash; ${step.label} (${turnLabel})`;
+
+      // Update dynamic step detail & engineering notes panel underneath
+      const detailPanel = document.getElementById('timelineStepDetailPanel');
+      if (detailPanel) {
+        detailPanel.innerHTML = `
+          <div class="flex items-start sm:items-center gap-2.5">
+            <span class="shrink-0 font-mono text-[11px] px-2.5 py-1 rounded-lg font-bold ${
+              step.missionParty
+                ? 'bg-violet-500/20 border border-violet-400/50 text-violet-200'
+                : step.boundaryHit
+                  ? 'bg-rose-500/20 border border-rose-400/50 text-rose-200'
+                  : 'bg-cyan-500/15 border border-cyan-500/40 text-cyan-300'
+            }">
+              ${step.missionParty ? '🎉 MISSION PARTY!!! (STEPS 1–5 MOB)' : step.boundaryHit ? '📢 BOUNDARY HIT // CRP' : `STEP ${String(step.num).padStart(2, '0')} // ${step.beat.toUpperCase()}`}
+            </span>
+            <p class="text-xs sm:text-sm text-slate-200 leading-snug">
+              ${step.note}
+            </p>
+          </div>
+          <span class="shrink-0 font-mono text-[11px] px-2.5 py-1 rounded-md bg-slate-900 border border-slate-700 text-emerald-300 flex items-center gap-1.5">
+            <span>⎇</span> git commit checkpoint
+          </span>
+        `;
+      }
+
+      updateTimelineTransform();
+    }
+
+    window.addEventListener('resize', updateTimelineTransform);
+
+    // =========================================================================
+    // KEYBOARD & TOUCH GESTURES
+    // =========================================================================
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && overviewVisible) {
+        toggleOverview();
+        return;
+      }
+      if (e.key.toLowerCase() === 'm') {
+        toggleOverview();
+        return;
+      }
+      if (e.key.toLowerCase() === 's') {
+        toggleNotes();
+        return;
+      }
+      if (overviewVisible) return;
+
+      if (e.key === 'ArrowRight' || e.key === ' ') {
+        // Avoid spacebar scrolling if not focused on button
+        if (document.activeElement.tagName !== 'BUTTON') {
+          e.preventDefault();
+          changeSlide(1);
+        }
+      } else if (e.key === 'ArrowLeft') {
+        e.preventDefault();
+        changeSlide(-1);
+      }
+    });
+
+    // Touch swipe navigation
+    let touchStartX = 0;
+    let touchEndX = 0;
+    const stage = document.getElementById('deckStage');
+    stage.addEventListener('touchstart', (e) => {
+      touchStartX = e.changedTouches[0].screenX;
+    }, { passive: true });
+
+    stage.addEventListener('touchend', (e) => {
+      touchEndX = e.changedTouches[0].screenX;
+      const diff = touchStartX - touchEndX;
+      if (Math.abs(diff) > 55) {
+        if (diff > 0) changeSlide(1);
+        else changeSlide(-1);
+      }
+    }, { passive: true });
+
+    window.addEventListener('DOMContentLoaded', initPresentation);
+  </script>
+</body>
+</html>

@@ -9,9 +9,9 @@ Schemas follow the book's Appendix A reference tables. This repo covers **what**
 [SpecKit](https://github.com/ase-spec/speckit) is a framework for building and maintaining software specifications. It provides a structured approach to defining, managing, and evolving software specifications. However, it absolutely sucks at handling unknown unknowns; the process of feedback, dealing with those spanners and 11th hour cock ups that define engineering in complex systems. It smells of waterfall, grounded in a fiction of how non-engineers *think software* should be built, and engineers intuit this (correctly in the authors view).
 ASE provides a feedback orientated, bounded mechanism that builds reliable trust at scale. More importantly (probably), its actually engaging for the engineer to take part in the process. Agents are given autonomy and freedom (unless speckit tasks) while providing clear constraints and validations, that are checked throughout. Engineers are involved when it matters and are key players in critical mission breaking decisions. They aren't sidelined.
 
-Read [Spec Kit PDLC](./background/Spec%20Kit%20PDLC.md) for a quick comparison between ASE and Spec Kit.
-Read [Paradoxes](./background/Paradoxes.md) for a deeper dive into the paradoxes of agent driven software engineering.
-Read [Clusters](./background/Clusters.md) for an overview of the powers of agents and how we can use them.
+Read [Spec Kit PDLC](./docs/Spec%20Kit%20PDLC.md) for a quick comparison between ASE and Spec Kit.
+Read [Paradoxes](./docs/Paradoxes.md) for a deeper dive into the paradoxes of agent driven software engineering.
+Read [Clusters](./docs/Clusters.md) for an overview of the powers of agents and how we can use them.
 
 ## Artifacts
 

@@ -7,6 +7,7 @@ owner: Sam
 approver: Sam
 approved: 2026-10-28
 risk_tier: medium
+challenge_status: satisfied
 mentorship: ase/missions/MB-0001/mentorship/MP-MB-0001.md
 mentorship_packs:
   - MP-catalog-general@1
@@ -36,6 +37,15 @@ created: 2026-10-28
   3. Land migration and dual-read with the flag defaulting off, then the query param and scoring SQL, then the idempotent backfill job.
   4. Assemble the Merge-Readiness Pack. Merge only after the reviewer accepts it.
 - **Slow-mode triggers / decision boundaries:** A new column, a backfill, or a locking migration. Any design whose staging p95 exceeds the budget. Any temptation to change weights or the default sort.
+
+### Risk basis and challenge analysis [core]
+
+- **Risk-tier basis:** `WR-catalog-default@1` classifies query behavior and an additive flagged column as medium; `MP-catalog-general@1#R-2` requires schema escalation. No high-risk destructive migration, public break, secret or billing change is in scope.
+
+| Version | Challenger | Model | Counterargument, assumptions and evidence checked | Disposition / residual risk |
+|---|---|---|---|---|
+| 1 | Priya | n/a | A weak relevance proxy could harm search and grow into ranking infrastructure. Checked product-owned weights, keeping created-at order and deferring design until a latency probe. | Product accepted v1 proxy risk; personalization and ML excluded. AC-2 and AC-5 make the assumptions testable. |
+| 2 | Alex | n/a | A stored column may be unnecessary operational risk versus on-read scoring. Checked both latency probes, cold-cache behavior, rollback and partially populated rows. | Stored score approved through CRP/RR; dual-read and flag-off rollout required. Residual staging backfill exercise stays open. |
 
 ## 3. Success criteria [core]
 
@@ -102,10 +112,10 @@ created: 2026-10-28
 
 Clarifications land as deltas linked to a Resolution Record. This file is the rolled-up canonical brief.
 
-| Version | Date | Change | Resolution Record |
-|---|---|---|---|
-| 1 | 2026-10-28 | Initial brief. Relevance v1 defined as recency plus purchase count. Schema left undecided pending a probe. | — |
-| 1 | 2026-10-28 | Sam approved the brief and mentorship selection. | — |
-| 1 | 2026-10-28 | Sam ordered execution. Brief active. | — |
-| 2 | 2026-10-29 | Stored `relevance_score`, phased backfill behind a flag, dual-read for one release. AC-4 added. | RR-MB-0001-01 |
-| 2 | 2026-11-02 | Alex accepted `7f3c21a` after verification. Mission `done`. https://example.org/catalog-api/pull/42 | RR-MB-0001-02 |
+| Version | Date | Change | Author | Model | Resolution Record |
+|---|---|---|---|---|---|
+| 1 | 2026-10-28 | Initial brief. Relevance v1 defined as recency plus purchase count. Schema left undecided pending a probe. | Cursor Agent | unknown | — |
+| 1 | 2026-10-28 | Sam approved the brief and mentorship selection after Priya's challenge. | Sam | n/a | — |
+| 1 | 2026-10-28 | Sam ordered execution. Brief active. | Sam | n/a | — |
+| 2 | 2026-10-29 | Stored `relevance_score`, phased backfill behind a flag, dual-read for one release. AC-4 added; Alex challenged v2. | Cursor Agent | unknown | RR-MB-0001-01 |
+| 2 | 2026-11-02 | Alex accepted `7f3c21a` after verification. Mission `done`. https://example.org/catalog-api/pull/42 | Alex | n/a | RR-MB-0001-02 |

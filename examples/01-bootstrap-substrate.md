@@ -83,6 +83,7 @@ Sam + Alex briefly in PR or chat:
 - Cap parallel agent streams at 3 (attention cost).
 - Exploration policy: at most 3 disposable bets; define discriminating check before generating options.
 - Required reviewers stay human for `risk_tier: high`.
+- Risk tiers use observable change classes; the highest match wins and uncertainty asks the human rather than defaulting to low.
 
 Sam:
 

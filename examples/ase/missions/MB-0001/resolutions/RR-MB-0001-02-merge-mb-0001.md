@@ -25,7 +25,7 @@ superseded_by: none
 
 - **Why chosen:** AC-1 through AC-5 are `pass`. The schema path matches RR-MB-0001-01. The missing tie-break contract test was added before accept.
 - **Key trade-offs accepted:** Integration-ready still depends on exercising the backfill flag on staging. That is rollout work, not a reason to reject the merge.
-- **Rejected and why:** Rejecting the merge was not proposed. A second round of review was not required after the contract test landed and the verification bundle was updated.
+- **Rejected and why:** Accepting before the tie-break and flag-off countercase was resolved would leave AC-3/4 under-proven. The final evidence at `7f3c21a` resolved that objection; the staging flag exercise remains outside merge approval.
 
 ## 3. Constraints and follow-on rules [core]
 

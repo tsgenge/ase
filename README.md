@@ -66,6 +66,8 @@ flowchart LR
 6. **At final acceptance** require an active review RR for the reviewed revision, passing delivery gates and empty queues. Set the brief to `done`, close the Continuity and mission Mentorship Packs and record the PR URL or branch and reviewed commit. Merge separately under repo policy.
 7. **Roll-back** proposals in the RR require separate approval. Apply reusable edits to the source Mentorship Pack, repo runbook or brief template. Refresh affected active missions and preserve closed packs.
 
+**Proportional challenge.** Low-risk MBs/MRPs may skip challenge. Medium risk requires a recorded challenge and recommends another model; high risk requires a different model or a human other than the change author. Classify from the highest matching runbook/MP definition—never default to low—and recheck the delivered diff. `selfApproval` controls only whether one human can hold approval roles; it never relaxes challenge.
+
 ## Example Lifecycle
 | Step | Owner | Action | Conditional |
 |---|---|---|--|
@@ -137,6 +139,7 @@ Each skill can carry per-repo options in `references/options.json` inside its ow
 | Option | Declared by | Effect |
 |---|---|---|
 | `commitAfterAseAction` | all artifact skills | Commit after each stage / ASE action (default: off) |
+| `selfApproval` | `ase-mission-brief`, `ase-merge-readiness`, `ase-resolution-record` | Let the same human hold approval roles (default: `true`, solo-friendly); never permits agent approval or changes challenge rules |
 | `mentorshipPackPath` | `ase-mission-brief`, `ase-mentorship-pack` | Repo-relative path to source Mentorship Packs (default `docs/constitution`) |
 | `workflowRunbookPath` | `ase-mission-brief`, `ase-workflow-runbook` | Repo-relative path to repo Workflow Runbooks (default `docs/runbooks`) |
 | `missionsPath` | all artifact skills | Repo-relative root for `MB-NNNN/` mission folders (default `ase/missions`) |

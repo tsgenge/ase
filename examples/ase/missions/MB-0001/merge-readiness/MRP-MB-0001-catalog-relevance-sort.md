@@ -14,6 +14,7 @@ branch: mb-0001/relevance-impl
 reviewed_commit: 7f3c21a
 pr: https://example.org/catalog-api/pull/42
 risk_tier: medium
+challenge_status: satisfied
 created: 2026-11-02
 review_outcome: accepted
 review_resolution: RR-MB-0001-02
@@ -23,7 +24,7 @@ review_resolution: RR-MB-0001-02
 
 ## Summary [core]
 
-Merge-ready. AC-1 through AC-5 are `pass` after the tie-break contract test landed. Open operational risk: backfill flag stays off until staging exercise. No further product decision. Reviewer accepted via RR-MB-0001-02. Integration-ready is the rollout note, not a merge blocker.
+Merge-ready. AC-1 through AC-5 are `pass` after the tie-break contract test landed. Alex satisfied the medium-risk Case Against Merge at `7f3c21a`. Open operational risk: backfill flag stays off until staging exercise. No further product decision. Reviewer accepted via RR-MB-0001-02. Integration-ready is the rollout note, not a merge blocker.
 
 ## Review history [core]
 
@@ -68,6 +69,12 @@ Merge-ready. AC-1 through AC-5 are `pass` after the tie-break contract test land
 - **What was done:** Optional `sort=relevance`, stored `relevance_score`, B-tree on `(relevance_score, id)`, dual-read, flagged backfill.
 - **Why this approach:** RR-MB-0001-01. The index probe met AC-5. On-read scoring did not.
 - **Alternatives considered and why rejected:** See the exploration archive. Losers were discarded. The winning spike was rewritten as the migration and query that this pack covers.
+
+### Case Against Merge [core]
+
+| Reviewed commit | Challenger | Model | Counterargument, missing ACs and evidence checked | Disposition / residual risk |
+|---|---|---|---|---|
+| 7f3c21a | Alex | n/a | The strongest merge objection was incorrect ordering for tied or unscored rows despite green aggregate tests. Checked AC-1/3/4, flag-off reads, migration dry-run and the explicit tie-break fixture. | Tie-break test added and C-1–C-5 rerun at this commit. Accept with flag off and dual-read retained; staging exercise remains rollout work. |
 
 ## 5. Plan ledger [extend]
 
@@ -141,3 +148,9 @@ evidence:
 - **Compatibility notes:** Unknown `sort` values keep the previous error behavior.
 - **Recommended sequencing:** Deploy migration and dual-read first. Run the flagged backfill second. Do not flip the default sort in this change.
 - **Flags:** Backfill flag, default off.
+
+## 12. Revision history [core]
+
+| Reviewed commit | Date | Pack change | Author | Model |
+|---|---|---|---|---|
+| 7f3c21a | 2026-11-02 | Assembled evidence, added tie-break proof and refreshed after challenge | Cursor Agent | unknown |

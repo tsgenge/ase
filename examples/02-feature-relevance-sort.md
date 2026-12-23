@@ -65,6 +65,8 @@ Sam:
 
 Agent revises: objective, non-goals (no personalization, no ML ranker), ACs with check methods, curated context pointers (not pasted schemas), autonomy envelope (allowed: add query param + indexes on existing columns; must-escalate: new columns / backfills → Alex; forbidden: breaking default sort, touching billing). It does not change `status`.
 
+The agent records why the runbook makes this **medium** risk and asks Priya to challenge version 1. Her strongest counterargument is that a weak relevance proxy could harm search while scope grows into ranking infrastructure. The brief disposes of this through product-owned weights, non-goals, a latency probe before design and explicit default-sort protection; it records her as challenger with `model: n/a` and sets `challenge_status: satisfied`. A human challenge is valid here; another model is recommended but not required for medium risk.
+
 Sam reviews the file in the editor:
 
 > Looks good, let's go.
@@ -144,6 +146,8 @@ Sam forwards the CRP path (or opens it in the PR draft) to Alex. Alex reads the 
 Alex in Cursor chat (or PR comment Sam pastes back):
 
 > Decision on CRP-MB-0001-01: option A. Phased rollout, backfill behind flag, dual-read for one release. Record it.
+
+His comparison of stored versus on-read scoring, cold-cache evidence and partially populated rows also supplies the required challenge to MB-0001@2 before the RR is approved.
 
 ---
 
@@ -255,6 +259,8 @@ Alex spots a gap while checking the evidence.
 > Can we add the tie-break contract test?
 
 The expected order already appears in AC-3. The agent logs the request against AC-3 in Continuity, adds the test within the approved envelope, reruns the required checks and refreshes the MRP and PR evidence at `7f3c21a`. A request to change tie-break order would instead stop that path for consultation.
+
+Alex records the Case Against Merge for `7f3c21a`: tied or unscored rows could still be wrong despite aggregate green checks. He disposes of that objection through the new tie-break fixture and flag-off evidence, records `challenge_status: satisfied` with `model: n/a`, and leaves the staging exercise as residual rollout risk. The refreshed revision history names Cursor Agent as pack author with `model: unknown`.
 
 If Alex reports that the team already agreed to change the default sort on a call, the agent records the speaker, meeting date, words and any work already done in a retrospective CRP. It asks Alex to confirm the outcome against the new ID, keeps the path blocked through RR approval and reconciles any existing changes against the revised brief.
 

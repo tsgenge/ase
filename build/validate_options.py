@@ -17,6 +17,7 @@ SKILLS_DIR = REPO_ROOT / "skills"
 SCHEMAS = {
     "ase-mission-brief": {
         "commitAfterAseAction": "bool",
+        "selfApproval": "bool",
         "mentorshipPackPath": "path",
         "workflowRunbookPath": "path",
         "missionsPath": "path",
@@ -33,6 +34,7 @@ SCHEMAS = {
     },
     "ase-merge-readiness": {
         "commitAfterAseAction": "bool",
+        "selfApproval": "bool",
         "createPrAtMergeReadiness": "bool",
         "mergePrOnAccept": "bool",
         "missionsPath": "path",
@@ -47,6 +49,7 @@ SCHEMAS = {
     },
     "ase-resolution-record": {
         "commitAfterAseAction": "bool",
+        "selfApproval": "bool",
         "missionsPath": "path",
     },
 }

@@ -15,7 +15,7 @@ risk_tiers:
 
 ## 1. Entry gate [core]
 
-- [x] Mission Brief active (`status: active`)
+- [x] Mission Brief active (`status: active`) and current required challenge satisfied
 - [x] Listed Mentorship Packs and Resolution Records loaded
 - [x] On resume, CP open, affected path unblocked and execution authority checked for each queued RR being applied
 - [x] Environment ready: `npm ci`
